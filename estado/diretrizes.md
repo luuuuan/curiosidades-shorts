@@ -4,3 +4,4 @@ Aprendidas com os seus pedidos de ajuste no Telegram. Pode editar ou apagar linh
 
 - Utilizar imagens mais realistas e voz com sonoridade mais humana em todos os vídeos.
 - Use imagens de alta qualidade e mais atraentes visualmente em todos os vídeos.
+- Deixe um respiro visual ou pausa no final do vídeo após a última fala para suavizar a transição em loop.
