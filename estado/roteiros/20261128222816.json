@@ -1,0 +1,40 @@
+{
+  "tema": "Comparacao de velocidade entre a velocidade do som e a velocidade de rotacao da Terra",
+  "titulo": "A velocidade da Terra supera o som",
+  "descricao": "Descubra como a velocidade de rotacao da Terra na linha do equador e surpreendentemente muito mais rapida do que a velocidade do som no ar.",
+  "tags": [
+    "ciencia",
+    "espacio",
+    "terra",
+    "curiosidades",
+    "fisica"
+  ],
+  "estilo_voz": "dynamic, engaging, and slightly mysterious, with a fast-paced yet clear delivery",
+  "cenas": [
+    {
+      "narracao": "A Terra gira mais rápido que a velocidade do som.",
+      "visual": "video",
+      "prompt_imagem": "Cinematic vertical view of planet Earth rotating in space, highly detailed, realistic lighting",
+      "busca": "earth rotating space"
+    },
+    {
+      "narracao": "Na linha do equador, o nosso planeta se desloca pelo espaço a cerca de mil e seiscentos quilômetros por hora.",
+      "visual": "video",
+      "prompt_imagem": "Cinematic vertical shot of the equator line glowing on a realistic globe, highly detailed",
+      "busca": "globe equator line"
+    },
+    {
+      "narracao": "Enquanto isso, a velocidade padrão do som na atmosfera terrestre não passa de mil duzentos e vinte e quatro quilômetros por hora.",
+      "visual": "video",
+      "prompt_imagem": "Cinematic vertical shot of a jet breaking the sound barrier with a sonic boom cloud, realistic",
+      "busca": "jet sound barrier"
+    },
+    {
+      "narracao": "Isso significa que, se você ficasse parado no mesmo lugar, a superfície estaria se movendo super rápido, exatamente porque...",
+      "visual": "video",
+      "prompt_imagem": "Cinematic vertical view of clouds rushing fast over the planet surface, timelapse style, realistic",
+      "busca": "clouds timelapse earth"
+    }
+  ],
+  "formato": "COMPARAÇÃO"
+}
