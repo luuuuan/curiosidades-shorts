@@ -180,3 +180,26 @@ para usar o Telegram no Render seria preciso um segundo cron job rodando `python
 - O upload já marca o vídeo como conteúdo sintético (IA), como o YouTube exige.
 - De vez em quando, assista aos vídeos e ajuste o prompt em `roteiro.py`. Um canal que
   evolui não parece fábrica de vídeo.
+
+## 7. Segundo canal: cortes
+
+O robô também faz cortes de vídeos longos. A fonte é sempre um vídeo **Creative Commons**
+(o dono liberou reutilizar, com crédito) ou um vídeo seu/autorizado.
+
+1. **Token do segundo canal:** rode `py get_token.py` de novo, escolha o canal de cortes na
+   tela do Google e salve o refresh token como secret `YT2_REFRESH_TOKEN`
+   (o `YT_CLIENT_ID` e o `YT_CLIENT_SECRET` são os mesmos).
+2. **Nomes dos botões (opcional):** em Settings → Variables, `CANAL1_NOME` e `CANAL2_NOME`.
+3. **Temas da busca (opcional):** variável `CORTES_TEMAS`, separados por vírgula.
+
+Cada vídeo no Telegram vem com um botão por canal (✅ Curiosidades / ✅ Cortes): você escolhe
+onde postar. Os cortes já vêm com o crédito do autor na descrição.
+
+- `/cortes` no Telegram: o robô procura um vídeo CC e manda 2 cortes.
+- `/corte <link>`: corta esse vídeo (só se ele for Creative Commons).
+- Todo dia às 11h o workflow **Gerar cortes** roda sozinho.
+- **Vídeo seu, no PC:** `py main.py cortes C:\caminho\video.mp4 "Crédito: Fulano"`
+  (precisa de ffmpeg, `pip install faster-whisper yt-dlp` e, pra links, o Deno).
+
+Se o YouTube bloquear o download no GitHub ("sign in to confirm you're not a bot"),
+rode o mesmo comando com o link no seu PC: `py main.py cortes <link>`.

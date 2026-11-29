@@ -334,27 +334,29 @@ def _narracao_gemini(texto: str, destino: Path, estilo: str | None = None) -> li
     return _tempos_por_audio(destino, texto)
 
 
+def transcrever(arquivo: Path, idioma: str | None = "pt", vad: bool = False) -> list[tuple[str, float, float]]:
+    """Transcreve áudio ou vídeo com o Whisper local: [(palavra, início, fim), ...]."""
+    import numpy as np
+    from faster_whisper import WhisperModel
+
+    # decodifica com o ffmpeg (16 kHz mono) em vez de deixar o Whisper abrir o arquivo:
+    # versões novas do PyAV quebram a leitura interna do faster-whisper
+    pcm = subprocess.run(
+        ["ffmpeg", "-v", "quiet", "-i", str(arquivo), "-vn", "-f", "s16le", "-ac", "1",
+         "-ar", "16000", "-"],
+        capture_output=True, check=True,
+    ).stdout
+    amostras = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
+    modelo = WhisperModel(config.WHISPER_MODEL, device="cpu", compute_type="int8")
+    segmentos, _ = modelo.transcribe(amostras, language=idioma, word_timestamps=True,
+                                     vad_filter=vad)
+    return [(w.word.strip(), w.start, w.end) for s in segmentos for w in (s.words or [])]
+
+
 def _tempos_por_audio(audio: Path, texto: str) -> list[tuple[str, float, float]]:
     """Marca o tempo das palavras com Whisper local; sem ele, faz uma estimativa."""
     try:
-        from faster_whisper import WhisperModel
-    except ImportError:
-        print("[midia] faster-whisper não instalado: legenda com tempo estimado")
-        return _tempos_estimados(audio, texto)
-
-    try:
-        import numpy as np
-
-        # decodifica com o ffmpeg (16 kHz mono) em vez de deixar o Whisper abrir o arquivo:
-        # versões novas do PyAV quebram a leitura interna do faster-whisper
-        pcm = subprocess.run(
-            ["ffmpeg", "-v", "quiet", "-i", str(audio), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
-            capture_output=True, check=True,
-        ).stdout
-        amostras = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
-        modelo = WhisperModel(config.WHISPER_MODEL, device="cpu", compute_type="int8")
-        segmentos, _ = modelo.transcribe(amostras, language="pt", word_timestamps=True)
-        palavras = [(w.word.strip(), w.start, w.end) for s in segmentos for w in (s.words or [])]
+        palavras = transcrever(audio)
     except Exception as e:  # noqa: BLE001
         print(f"[midia] Whisper falhou ({e}); legenda com tempo estimado")
         palavras = []

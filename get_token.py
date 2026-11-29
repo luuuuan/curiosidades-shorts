@@ -3,8 +3,10 @@
 1. Baixe o client_secret.json do Google Cloud (OAuth, tipo "App para computador")
    e coloque nesta pasta.
 2. pip install google-auth-oauthlib
-3. python get_token.py  -> abre o navegador, entre com a conta do canal.
-4. Copie os 3 valores impressos para o Environment do Render.
+3. python get_token.py  -> abre o navegador, entre com a conta e ESCOLHA O CANAL.
+4. Copie os valores impressos para os Secrets do GitHub.
+   Para o segundo canal (cortes), rode de novo, escolha o outro canal e salve
+   o token como YT2_REFRESH_TOKEN.
 """
 import json
 
@@ -22,7 +24,7 @@ with open("client_secret.json") as f:
     dados = json.load(f)
     dados = dados.get("installed") or dados.get("web")
 
-print("\nCopie para o Render:\n")
+print("\nCopie para os Secrets do GitHub:\n")
 print(f"YT_CLIENT_ID={dados['client_id']}")
 print(f"YT_CLIENT_SECRET={dados['client_secret']}")
-print(f"YT_REFRESH_TOKEN={creds.refresh_token}")
+print(f"YT_REFRESH_TOKEN={creds.refresh_token}   (se for o canal de cortes, salve como YT2_REFRESH_TOKEN)")

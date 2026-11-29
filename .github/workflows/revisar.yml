@@ -19,7 +19,7 @@ concurrency:
 jobs:
   revisar:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     env:
       PYTHONUNBUFFERED: "1" # mostra o log em tempo real
     steps:
@@ -57,6 +57,12 @@ jobs:
           sudo apt-get update || true
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
 
+      - name: Instalar Deno (o yt-dlp precisa pra baixar do YouTube)
+        if: steps.checar.outputs.tem == 'true'
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
       - name: Instalar dependências
         if: steps.checar.outputs.tem == 'true'
         run: pip install -r requirements.txt faster-whisper
@@ -83,6 +89,10 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT2_REFRESH_TOKEN: ${{ secrets.YT2_REFRESH_TOKEN }}
+          CANAL1_NOME: ${{ vars.CANAL1_NOME }}
+          CANAL2_NOME: ${{ vars.CANAL2_NOME }}
+          CORTES_TEMAS: ${{ vars.CORTES_TEMAS }}
           YT_PRIVACY: public
           TELEGRAM_UPDATE: ${{ toJSON(github.event.client_payload.update) }}
         run: python main.py revisar

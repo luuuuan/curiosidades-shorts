@@ -57,6 +57,10 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT2_REFRESH_TOKEN: ${{ secrets.YT2_REFRESH_TOKEN }}
+          CANAL1_NOME: ${{ vars.CANAL1_NOME }}
+          CANAL2_NOME: ${{ vars.CANAL2_NOME }}
+          CORTES_TEMAS: ${{ vars.CORTES_TEMAS }}
           YT_PRIVACY: public
           VIDEOS_POR_EXECUCAO: "1"
         run: python main.py gerar

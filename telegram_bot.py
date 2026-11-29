@@ -33,8 +33,11 @@ def chamar(metodo: str, **params) -> dict:
 
 
 def botoes(video_id: str) -> dict:
-    return {"inline_keyboard": [[
-        {"text": "✅ Aprovar", "callback_data": f"ok:{video_id}"},
+    """Um botão de aprovar para cada canal configurado + refazer."""
+    postar = [{"text": f"✅ {config.CANAL1_NOME}", "callback_data": f"ok:{video_id}:1"}]
+    if config.YOUTUBE2_OK:
+        postar.append({"text": f"✅ {config.CANAL2_NOME}", "callback_data": f"ok:{video_id}:2"})
+    return {"inline_keyboard": [postar, [
         {"text": "✏️ Refazer", "callback_data": f"refazer:{video_id}"},
     ]]}
 
@@ -99,13 +102,14 @@ def confirmar_ate(update_id: int) -> None:
 # ------------------------------------------------- legenda do vídeo no Telegram
 def montar_legenda(roteiro: dict, video_id: str) -> str:
     tags = ", ".join(roteiro.get("tags", []))
-    return (f"🎬 {roteiro['titulo']}\n\n{roteiro['descricao']}\n\n"
+    tipo = "✂️ Corte" if roteiro.get("tipo") == "corte" else "🎬"
+    return (f"{tipo} {roteiro['titulo']}\n\n{roteiro['descricao']}\n\n"
             f"🏷️ {tags}\nid: {video_id}")
 
 
 def ler_legenda(legenda: str) -> dict:
     linhas = legenda.splitlines()
-    titulo = linhas[0].removeprefix("🎬").strip()
+    titulo = linhas[0].removeprefix("🎬").removeprefix("✂️ Corte").strip()
     tags, descricao = [], []
     for linha in linhas[1:]:
         if linha.startswith("🏷️"):
@@ -114,7 +118,10 @@ def ler_legenda(legenda: str) -> dict:
             continue
         elif linha.strip():
             descricao.append(linha.strip())
-    return {"titulo": titulo, "descricao": " ".join(descricao), "tags": tags}
+    dados = {"titulo": titulo, "descricao": "\n".join(descricao), "tags": tags}
+    if linhas and linhas[0].startswith("✂️"):
+        dados["tipo"] = "corte"
+    return dados
 
 
 if __name__ == "__main__":

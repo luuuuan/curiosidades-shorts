@@ -115,6 +115,20 @@ YT_REFRESH_TOKEN = _env("YT_REFRESH_TOKEN", "")
 YOUTUBE_OK = bool(YT_CLIENT_ID and YT_CLIENT_SECRET and YT_REFRESH_TOKEN)
 YT_PRIVACY = _env("YT_PRIVACY", "public")  # public | unlisted | private
 
+# Segundo canal (cortes). Usa o mesmo YT_CLIENT_ID/SECRET; só o refresh token muda.
+YT2_REFRESH_TOKEN = _env("YT2_REFRESH_TOKEN", "")
+YOUTUBE2_OK = bool(YT_CLIENT_ID and YT_CLIENT_SECRET and YT2_REFRESH_TOKEN)
+CANAL1_NOME = _env("CANAL1_NOME", "Curiosidades")
+CANAL2_NOME = _env("CANAL2_NOME", "Cortes")
+
+# Cortes: temas buscados no YouTube (só vídeos Creative Commons) e quantos cortes por vídeo
+CORTES_TEMAS = _env(
+    "CORTES_TEMAS",
+    "palestra ciência,entrevista cientista,astronomia explicada,história do brasil,"
+    "documentário natureza,psicologia explicada,tecnologia explicada,curiosidades história",
+)
+CORTES_POR_VIDEO = int(_env("CORTES_POR_VIDEO", "2"))
+
 # Telegram (aprovação antes de postar). Sem token, posta direto sem aprovação.
 TELEGRAM_BOT_TOKEN = _env("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = _env("TELEGRAM_CHAT_ID", "")

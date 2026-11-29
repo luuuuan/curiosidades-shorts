@@ -92,7 +92,8 @@ def _tempo_ass(s: float) -> str:
     return f"{int(h)}:{int(m):02d}:{s:05.2f}"
 
 
-def gerar_legenda(palavras: list[tuple], destino: Path, max_palavras: int = 3) -> Path:
+def gerar_legenda(palavras: list[tuple], destino: Path, max_palavras: int = 3,
+                  margem: int = 620) -> Path:
     """Legenda estilo Shorts: blocos curtos, caixa alta, contorno grosso."""
     cabecalho = f"""[Script Info]
 ScriptType: v4.00+
@@ -102,7 +103,7 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Padrao,DejaVu Sans,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,3,2,80,80,620,1
+Style: Padrao,DejaVu Sans,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,3,2,80,80,{margem},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

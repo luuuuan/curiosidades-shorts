@@ -2,6 +2,8 @@
 
     py main.py gerar    -> gera um vídeo e manda pro Telegram (ou posta direto, sem Telegram)
     py main.py revisar  -> lê suas respostas no Telegram: aprova/posta ou refaz com o seu pedido
+    py main.py cortes [link ou arquivo.mp4] ["crédito"]
+                        -> faz cortes de um vídeo longo e manda pro Telegram
 
 Com DRY_RUN=true, "gerar" só salva o vídeo na pasta saida/.
 """
@@ -60,19 +62,28 @@ def titulos_existentes(yt=None) -> list[str]:
     return titulos
 
 
-def youtube():
-    if not config.YOUTUBE_OK:
+def youtube(canal: int = 1):
+    if canal == 2:
+        if not config.YOUTUBE2_OK:
+            raise RuntimeError("Falta o secret YT2_REFRESH_TOKEN do segundo canal")
+    elif not config.YOUTUBE_OK:
         raise RuntimeError("Faltam YT_CLIENT_ID, YT_CLIENT_SECRET e YT_REFRESH_TOKEN")
     from youtube_upload import servico
-    return servico()
+    return servico(canal)
 
 
-def postar(video: Path, dados: dict) -> str:
+def youtube_qualquer():
+    """Qualquer canal configurado, só pra buscar vídeos (não posta nada)."""
+    return youtube(2) if config.YOUTUBE2_OK else youtube(1)
+
+
+def postar(video: Path, dados: dict, canal: int = 1) -> str:
     from youtube_upload import enviar
     descricao = dados["descricao"]
     if dados.get("credito_pexels"):
         descricao += "\n\nFotos: Pexels (pexels.com)"
-    video_id = enviar(youtube(), video, dados["titulo"], descricao, dados["tags"])
+    video_id = enviar(youtube(canal), video, dados["titulo"], descricao, dados["tags"],
+                      corte=dados.get("tipo") == "corte")
     return f"https://youtube.com/shorts/{video_id}"
 
 
@@ -115,18 +126,19 @@ def cmd_gerar() -> int:
     return 1 if falhas == config.VIDEOS_POR_EXECUCAO else 0
 
 
-def _aprovar(cq: dict, vid: str) -> None:
+def _aprovar(cq: dict, vid: str, canal: int = 1) -> None:
     import telegram_bot as tg
 
     msg = cq["message"]
-    tg.responder_clique(cq["id"], "Postando...")
+    nome = config.CANAL2_NOME if canal == 2 else config.CANAL1_NOME
+    tg.responder_clique(cq["id"], f"Postando em {nome}...")
     tg.trocar_botoes(msg["message_id"], None)
     try:
         dados = estado.carregar_roteiro(vid) or tg.ler_legenda(msg.get("caption", ""))
         with tempfile.TemporaryDirectory() as tmp:
             video = tg.baixar(msg["video"]["file_id"], Path(tmp) / "short.mp4")
-            link = postar(video, dados)
-        tg.enviar_texto(f"✅ Postado!\n{link}", reply_to=msg["message_id"])
+            link = postar(video, dados, canal)
+        tg.enviar_texto(f"✅ Postado em {nome}!\n{link}", reply_to=msg["message_id"])
     except Exception as e:  # noqa: BLE001
         traceback.print_exc()
         tg.trocar_botoes(msg["message_id"], tg.botoes(vid))
@@ -157,9 +169,60 @@ def _refazer(vid: str, feedback: str) -> None:
         estado.adicionar_regra(regra)
         tg.enviar_texto(f"📝 Anotei pra todos os próximos vídeos: {regra}")
     anterior = estado.carregar_roteiro(vid)
+    if anterior and anterior.get("tipo") == "corte":
+        return _refazer_corte(vid, anterior, feedback)
     with tempfile.TemporaryDirectory() as tmp:
         roteiro, video = produzir(Path(tmp), titulos_existentes(), anterior, feedback)
         mandar_pra_aprovacao(roteiro, video, aviso=f"🔁 Nova versão do #{vid}")
+
+
+# ------------------------------------------------------------------ cortes
+def cmd_cortes(origem: str | None = None, credito: str | None = None) -> int:
+    import cortes
+
+    try:
+        if origem and Path(origem).is_file():
+            arq = Path(origem).resolve()
+            fonte = {"id": f"local-{arq.stem}-{arq.stat().st_size}", "titulo": arq.stem,
+                     "arquivo": str(arq), "credito": credito or ""}
+        elif origem:
+            fonte = cortes.fonte_do_link(youtube_qualquer(), origem)
+        else:
+            fonte = cortes.buscar_fonte(youtube_qualquer())
+        with tempfile.TemporaryDirectory() as tmp:
+            for dados, video in cortes.produzir(fonte, Path(tmp), config.CORTES_POR_VIDEO):
+                if config.DRY_RUN or not config.APROVACAO:
+                    saida = Path("saida")
+                    saida.mkdir(exist_ok=True)
+                    destino = saida / f"corte_{estado.novo_id()}.mp4"
+                    shutil.copy(video, destino)
+                    estado.salvar_roteiro(estado.novo_id(), dados)
+                    print(f"[cortes] salvo em {destino}")
+                else:
+                    mandar_pra_aprovacao(dados, video)
+        return 0
+    except Exception as e:  # noqa: BLE001
+        traceback.print_exc()
+        if config.APROVACAO and not config.DRY_RUN:
+            import telegram_bot as tg
+            tg.enviar_texto(f"❌ Não consegui fazer os cortes: {config.ocultar(e)}")
+        return 1
+
+
+def _refazer_corte(vid: str, anterior: dict, feedback: str) -> None:
+    import cortes
+    import telegram_bot as tg
+
+    fonte = anterior["fonte"]
+    if fonte.get("arquivo") and not Path(fonte["arquivo"]).is_file():
+        tg.enviar_texto("Esse corte veio de um arquivo do seu PC. Pra refazer, rode lá: "
+                        f"py main.py cortes \"{fonte['arquivo']}\"")
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        novos = cortes.produzir(fonte, Path(tmp), 1,
+                                evitar=[(anterior["inicio"], anterior["fim"])], feedback=feedback)
+        for dados, video in novos:
+            mandar_pra_aprovacao(dados, video, aviso=f"🔁 Novo corte no lugar do #{vid}")
 
 
 def _id_do_pedido(texto: str) -> str | None:
@@ -194,9 +257,11 @@ def cmd_revisar() -> int:
                 continue  # ignora qualquer outra pessoa que fale com o bot
 
             if cq:
-                acao, _, vid = (cq.get("data") or "").partition(":")
+                partes = (cq.get("data") or "").split(":")
+                acao, vid = partes[0], (partes[1] if len(partes) > 1 else "")
                 if acao == "ok":
-                    _aprovar(cq, vid)
+                    canal = int(partes[2]) if len(partes) > 2 and partes[2].isdigit() else 1
+                    _aprovar(cq, vid, canal)
                 elif acao == "refazer":
                     _pedir_ajuste(cq, vid)
 
@@ -209,11 +274,17 @@ def cmd_revisar() -> int:
                 elif texto.lower() in ("/novo", "/gerar", "novo"):
                     tg.enviar_texto("🎬 Gerando um vídeo novo, já te mando.")
                     cmd_gerar()
+                elif texto.lower().startswith(("/cortes", "/corte")):
+                    link = texto.split(maxsplit=1)[1].strip() if " " in texto else None
+                    tg.enviar_texto("✂️ Procurando trechos" + (" nesse vídeo" if link else
+                                    " num vídeo Creative Commons") + ". Pode levar uns 10 min.")
+                    cmd_cortes(link)
                 else:
                     tg.enviar_texto(
                         "Use os botões embaixo do vídeo.\n"
                         "Para pedir ajuste, responda a mensagem '✏️ O que precisa melhorar'.\n"
-                        "Para um vídeo novo agora, mande /novo."
+                        "Para um vídeo novo agora, mande /novo.\n"
+                        "Para cortes: /cortes (eu procuro um vídeo) ou /corte <link do YouTube>."
                     )
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
@@ -231,4 +302,7 @@ if __name__ == "__main__":
     comando = sys.argv[1] if len(sys.argv) > 1 else "gerar"
     if comando == "revisar":
         sys.exit(cmd_revisar())
+    if comando == "cortes":
+        sys.exit(cmd_cortes(sys.argv[2] if len(sys.argv) > 2 else None,
+                            sys.argv[3] if len(sys.argv) > 3 else None))
     sys.exit(cmd_gerar())

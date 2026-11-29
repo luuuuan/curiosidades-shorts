@@ -13,10 +13,11 @@ SCOPES = [
 ]
 
 
-def servico():
+def servico(canal: int = 1):
+    token = config.YT2_REFRESH_TOKEN if canal == 2 else config.YT_REFRESH_TOKEN
     creds = Credentials(
         None,
-        refresh_token=config.YT_REFRESH_TOKEN,
+        refresh_token=token,
         token_uri="https://oauth2.googleapis.com/token",
         client_id=config.YT_CLIENT_ID,
         client_secret=config.YT_CLIENT_SECRET,
@@ -40,12 +41,15 @@ def titulos_recentes(yt, limite: int = 50) -> list[str]:
     return [i["snippet"]["title"] for i in r.get("items", [])]
 
 
-def enviar(yt, video: Path, titulo: str, descricao: str, tags: list[str]) -> str:
+def enviar(yt, video: Path, titulo: str, descricao: str, tags: list[str],
+           corte: bool = False) -> str:
     titulo_final = f"{titulo} #shorts"[:100]
-    descricao_final = (
-        f"{descricao}\n\n#curiosidades #vocesabia #shorts\n\n"
-        "Vídeo produzido com auxílio de inteligência artificial."
-    )
+    if corte:
+        # filmagem real de outra pessoa (Creative Commons), só recortada e legendada
+        descricao_final = f"{descricao}\n\n#cortes #shorts"
+    else:
+        # o aviso de IA fica só no selo oficial do YouTube (containsSyntheticMedia)
+        descricao_final = f"{descricao}\n\n#curiosidades #vocesabia #shorts"
     corpo = {
         "snippet": {
             "title": titulo_final,
@@ -58,7 +62,7 @@ def enviar(yt, video: Path, titulo: str, descricao: str, tags: list[str]) -> str
         "status": {
             "privacyStatus": config.YT_PRIVACY,
             "selfDeclaredMadeForKids": False,
-            "containsSyntheticMedia": True,
+            "containsSyntheticMedia": not corte,
         },
     }
     req = yt.videos().insert(
