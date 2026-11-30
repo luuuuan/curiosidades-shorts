@@ -53,8 +53,8 @@ def post(caminho: str, corpo: dict, timeout: int = 180, tentativas: int = 3) -> 
     raise GeminiErro("Gemini não respondeu")
 
 
-def _uma_chamada(modelo: str, prompt: str, json_saida: bool) -> str:
-    geracao = {"temperature": 1.0, "thinkingConfig": {"thinkingLevel": "low"}}
+def _uma_chamada(modelo: str, prompt: str, json_saida: bool, temperatura: float = 1.0) -> str:
+    geracao = {"temperature": temperatura, "thinkingConfig": {"thinkingLevel": "low"}}
     if json_saida:
         geracao["responseMimeType"] = "application/json"
     corpo = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -73,16 +73,17 @@ def _uma_chamada(modelo: str, prompt: str, json_saida: bool) -> str:
     return "".join(p.get("text", "") for p in partes if not p.get("thought"))
 
 
-def texto(prompt: str, json_saida: bool = True, voltas: int = 2) -> str:
+def texto(prompt: str, json_saida: bool = True, voltas: int = 2,
+          modelos: str | None = None, temperatura: float = 1.0) -> str:
     """Pede texto ao Gemini. Passa por cada modelo de GEMINI_MODEL (separados por vírgula):
     se um estiver ocupado (503), no limite (429), travado ou fora do ar, vai direto pro próximo.
     Se todos falharem, espera um pouco e dá mais uma volta na lista."""
-    modelos = [m.strip() for m in config.GEMINI_MODEL.split(",") if m.strip()]
+    modelos = [m.strip() for m in (modelos or config.GEMINI_MODEL).split(",") if m.strip()]
     ultimo = None
     for volta in range(1, voltas + 1):
         for modelo in modelos:
             try:
-                return _uma_chamada(modelo, prompt, json_saida)
+                return _uma_chamada(modelo, prompt, json_saida, temperatura)
             except (GeminiErro, KeyError, IndexError) as e:
                 ultimo = e
                 print(f"[gemini] {modelo} falhou ({str(e)[:120].strip()}); indo pro próximo")

@@ -15,20 +15,24 @@ Regras:
 - Evite saúde/medicina, política, religião, tragédias recentes e pessoas reais vivas.
 - Varie a área: ciência, animais, espaço, história, geografia, corpo humano (sem conselho
   médico), tecnologia, idiomas, comida, objetos do dia a dia.
-- TAMANHO: narração total entre 75 e 105 palavras (uns 30 a 40 segundos). A cena 1 (gancho)
-  é curta, e CADA UMA das outras cenas tem de 11 a 16 palavras (uma ideia por cena). Conte antes de
-  responder: menos de 75 palavras no total é rejeitado.
+- TAMANHO: narração total entre 155 e 185 palavras (uns 62 a 70 segundos: o vídeo PRECISA
+  passar de 1 minuto). A cena 1 (gancho) é curta, e CADA UMA das outras cenas tem de 12 a 17
+  palavras (uma ideia por cena). Conte antes de responder: menos de 155 palavras no total é
+  rejeitado. Para render 1 minuto sem enrolar, aprofunde: o porquê, um número concreto, uma
+  comparação do dia a dia e um detalhe que quase ninguém conhece.
 - FORMATO deste vídeo: {formato}
 - GANCHO (cena 1): no máximo 12 palavras, já com a parte mais chocante do fato. Proibido
   começar com 'Você sabia', 'Olá', 'Hoje', 'Neste vídeo', 'Vamos' ou qualquer apresentação.
   Bons exemplos: 'Existe um animal que nunca morre de velhice.' / 'O Brasil já teve dois
   imperadores e nenhum nasceu aqui.'
+- CENA 2: segura quem passou do gancho. Abra uma dúvida ou uma virada ('Mas o motivo é ainda
+  mais estranho.', 'E não é exagero:') e só responda nas cenas seguintes.
 - Cada cena seguinte traz uma informação nova que aumenta a curiosidade; nada de repetir.
 - FINAL: termine com uma frase curta de impacto que FECHA a história (uma conclusão ou um
   detalhe surpreendente). NUNCA repita no final palavras, frases ou a ideia do gancho, e não
   termine com reticências. NÃO termine pedindo para seguir, curtir ou comentar.
 - Linguagem falada, frases curtas, sem emoji, sem hashtag na narração.
-- Entre 6 e 8 cenas (a imagem troca a cada 3 a 5 segundos, ritmo rápido). Cada cena tem a narração e um prompt de imagem EM INGLÊS: imagem vertical,
+- Entre 10 e 14 cenas (a imagem troca a cada 4 a 6 segundos, ritmo rápido). Cada cena tem a narração e um prompt de imagem EM INGLÊS: imagem vertical,
   cinematográfica, detalhada, SEM texto escrito, sem logotipos, sem pessoas famosas.
 - Em cada cena escolha o "visual":
   "video" SÓ quando uma filmagem real mostra exatamente o que a frase diz (ex.: a frase fala de
@@ -37,9 +41,16 @@ Regras:
   "imagem" para tudo que é histórico, antigo, abstrato, específico demais ou impossível de
   filmar (ex.: soldados persas, um imperador, uma ideia, uma estatística).
   Na dúvida, use "imagem": clipe que não combina com a fala estraga o vídeo.
-- "busca": 2 ou 3 palavras em inglês do OBJETO principal que aparece na tela, bem concreto
-  (ex.: 'high heel shoes', 'great white shark', 'night city aerial'). Nada abstrato como
-  'power', 'trend' ou 'history'.
+- "busca": 2 ou 3 palavras em inglês do OBJETO principal que aparece na tela, bem concreto.
+  Ela procura FOTOS REAIS (Wikimedia, NASA) e filmagens, então use o NOME PRÓPRIO sempre que
+  existir: o lugar, o monumento, a espécie, o planeta, o objeto histórico ou a pessoa histórica
+  já falecida (ex.: 'Colosseum Rome', 'tardigrade', 'Saturn rings', 'Titanic ship',
+  'Napoleon portrait'). Sem nome próprio, o objeto concreto ('great white shark', 'high heel
+  shoes'). Nada abstrato como 'power', 'trend' ou 'history'. (A proibição de pessoas famosas
+  vale só para o prompt_imagem, que é gerado por IA.)
+- "fonte": de onde vem o fato, de um jeito que dê para conferir (instituição, estudo com
+  revista e ano, enciclopédia, museu). Ex.: 'Estudo da PNAS (2022), Universidade de Hong Kong'.
+  Se você não consegue citar uma fonte real e específica, escolha outro fato. Nunca invente.
 - Dentro dos textos, use aspas simples (') em vez de aspas duplas.
 
 NÃO repita nenhum destes temas já publicados:
@@ -50,6 +61,7 @@ Responda SOMENTE com JSON válido neste formato:
   "tema": "resumo do tema em poucas palavras",
   "titulo": "título chamativo, até 70 caracteres, sem hashtag",
   "descricao": "2 ou 3 frases explicando o fato",
+  "fonte": "fonte real e conferível do fato",
   "tags": ["tag1", "tag2", "tag3", "tag4", "tag5"],
   "estilo_voz": "how the narrator should sound, IN ENGLISH (energy, pace, tone)",
   "cenas": [
@@ -58,6 +70,10 @@ Responda SOMENTE com JSON válido neste formato:
       "busca": "2-3 simple english keywords to find real stock footage of this scene"}}
   ]
 }}"""
+
+# ~155-185 palavras = 62 a 70 s de narração (o TikTok só paga vídeo com mais de 1 minuto).
+# A validação aceita uma folga em volta.
+MIN_PALAVRAS, MAX_PALAVRAS = 140, 210
 
 FORMATOS = [
     "FATO ÚNICO: um fato surpreendente explicado do gancho ao porquê.",
@@ -73,6 +89,12 @@ FORMATOS = [
 PROMPT_CHECAGEM = """Você é um checador de fatos rigoroso. Verifique se TODAS as afirmações do
 roteiro abaixo são verdadeiras, precisas e bem estabelecidas (sem exagero, sem número errado,
 sem mito popular apresentado como fato).
+
+Confira frase por frase, principalmente números, comparações ('quase o mesmo que', 'maior
+que', 'o único') e superlativos. Arredondar é aceitável; mudar a conclusão não é (ex.: dizer
+'pesam quase o mesmo' quando o estudo diz 20% é ERRO). Confira também se a "fonte" existe de
+verdade e se ela sustenta o que a narração diz. Fonte vaga ('cientistas dizem'), inventada ou
+que diz outra coisa = reprovar.
 
 Roteiro:
 {roteiro}
@@ -110,21 +132,30 @@ def _claude(prompt: str) -> str:
     return "".join(b.text for b in msg.content if b.type == "text")
 
 
-def _perguntar(prompt: str) -> dict:
-    texto = _claude(prompt) if config.LLM_PROVIDER == "claude" else _gemini(prompt)
+def _perguntar(prompt: str, checagem: bool = False) -> dict:
+    if config.LLM_PROVIDER == "claude":
+        texto = _claude(prompt)
+    elif checagem:
+        # checagem: modelo mais forte e criatividade baixa (quer precisão, não variedade)
+        import gemini
+        texto = gemini.texto(prompt, modelos=config.GEMINI_CHECK_MODEL, temperatura=0.2)
+    else:
+        texto = _gemini(prompt)
     return _extrair_json(texto)
 
 
 def _validar(r: dict) -> None:
-    for campo in ("tema", "titulo", "descricao", "tags", "cenas"):
+    for campo in ("tema", "titulo", "descricao", "fonte", "tags", "cenas"):
         if campo not in r:
             raise ValueError(f"Roteiro sem o campo {campo}")
-    if not 5 <= len(r["cenas"]) <= 9:
-        raise ValueError(f"{len(r['cenas'])} cenas (esperado 6 a 8)")
+    if not 9 <= len(r["cenas"]) <= 15:
+        raise ValueError(f"{len(r['cenas'])} cenas (esperado 10 a 14)")
     palavras = sum(len(c["narracao"].split()) for c in r["cenas"])
-    if not 55 <= palavras <= 125:
+    if not MIN_PALAVRAS <= palavras <= MAX_PALAVRAS:
         raise ValueError(f"Narração com {palavras} palavras")
     gancho = len(r["cenas"][0]["narracao"].split())
+    if not str(r.get("fonte", "")).strip():
+        raise ValueError("Roteiro sem fonte")
     if gancho > 16:
         raise ValueError(f"Gancho com {gancho} palavras (máximo 12)")
     inicio = r["cenas"][0]["narracao"].strip().lower()
@@ -195,7 +226,8 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
             )
             _validar(roteiro)
             checagem = _perguntar(
-                PROMPT_CHECAGEM.format(roteiro=json.dumps(roteiro, ensure_ascii=False))
+                PROMPT_CHECAGEM.format(roteiro=json.dumps(roteiro, ensure_ascii=False)),
+                checagem=True,
             )
             if checagem.get("aprovado"):
                 roteiro["formato"] = formato.split(":")[0]
@@ -212,9 +244,15 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
             if ultimo_erro.startswith("Narração"):
                 correcao = (
                     f"\n\nATENÇÃO: a versão anterior saiu com {ultimo_erro.split()[2]} palavras. "
-                    "A narração TOTAL (somando todas as cenas) precisa ter entre 75 e 105 "
-                    "palavras. Mantenha o gancho curto, mas escreva 5 a 7 cenas depois dele "
-                    "com 11 a 16 palavras CADA, em 6 a 8 cenas no total.\n"
+                    "A narração TOTAL (somando todas as cenas) precisa ter entre 155 e 185 "
+                    "palavras, para o vídeo passar de 1 minuto. Mantenha o gancho curto, mas "
+                    "escreva 9 a 13 cenas depois dele com 12 a 17 palavras CADA, em 10 a 14 "
+                    "cenas no total.\n"
+                )
+            elif "cenas (esperado" in ultimo_erro:
+                correcao = (
+                    f"\n\nATENÇÃO: a versão anterior saiu com {ultimo_erro.split()[0]} cenas. "
+                    "Escreva entre 10 e 14 cenas, com 155 a 185 palavras no total.\n"
                 )
             elif ultimo_erro.startswith("Gancho"):
                 correcao = (

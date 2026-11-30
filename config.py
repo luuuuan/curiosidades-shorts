@@ -56,6 +56,13 @@ GEMINI_MODEL = _env(
     "gemini-flash-lite-latest,gemini-3.5-flash-lite,gemini-3.1-flash-lite,"
     "gemini-2.5-flash-lite,gemini-flash-latest,gemini-3.5-flash,gemini-2.5-flash",
 )
+# Modelos da checagem de fatos: os mais fortes primeiro (é só 1 chamada por vídeo);
+# os "lite" ficam no fim como reserva se a cota dos outros acabar
+GEMINI_CHECK_MODEL = _env(
+    "GEMINI_CHECK_MODEL",
+    "gemini-flash-latest,gemini-3.5-flash,gemini-2.5-flash,gemini-flash-lite-latest,"
+    "gemini-2.5-flash-lite",
+)
 GEMINI_TIMEOUT = int(_env("GEMINI_TIMEOUT", "90"))  # segundos esperando cada resposta
 
 # Claude (só se LLM_PROVIDER=claude)

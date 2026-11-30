@@ -16,7 +16,7 @@ concurrency:
 jobs:
   gerar:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60 # vídeos de ~1 min têm o dobro de cenas
     env:
       PYTHONUNBUFFERED: "1" # mostra o log em tempo real
     steps:
