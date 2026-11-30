@@ -42,6 +42,10 @@ def botoes(video_id: str) -> dict:
     ]]}
 
 
+def botao_tentar(pid: str) -> dict:
+    return {"inline_keyboard": [[{"text": "🔁 Tentar de novo", "callback_data": f"tentar:{pid}"}]]}
+
+
 def enviar_video(caminho: Path, legenda: str, markup: dict | None = None) -> dict:
     import requests
 
@@ -57,13 +61,14 @@ def enviar_video(caminho: Path, legenda: str, markup: dict | None = None) -> dic
     return resposta["result"]
 
 
-def enviar_texto(texto: str, reply_to: int | None = None, forcar_resposta: bool = False) -> dict:
+def enviar_texto(texto: str, reply_to: int | None = None, forcar_resposta: bool = False,
+                 markup: dict | None = None) -> dict:
     return chamar(
         "sendMessage",
         chat_id=config.TELEGRAM_CHAT_ID,
         text=texto,
         reply_to_message_id=reply_to,
-        reply_markup={"force_reply": True} if forcar_resposta else None,
+        reply_markup={"force_reply": True} if forcar_resposta else markup,
         disable_web_page_preview="true",
     )
 

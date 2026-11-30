@@ -122,6 +122,43 @@ def mandar_pra_aprovacao(roteiro: dict, video: Path, aviso: str = "") -> None:
     print(f"[main] enviado pro Telegram (id {vid})")
 
 
+def avisar_falha(o_que: str, erro: Exception, tarefa: dict | None = None) -> None:
+    """Manda o erro pro Telegram com um botão 🔁 Tentar de novo (quando dá pra repetir)."""
+    import telegram_bot as tg
+
+    texto = f"❌ {o_que}: {config.ocultar(erro)}"
+    if midia.cota_esgotada(erro) or "Nenhuma fonte de imagem" in str(erro):
+        texto = (f"❌ {o_que}: a cota grátis de imagens acabou por hoje.\n\n"
+                 "A da Cloudflare volta às 21h (horário de Brasília). Depois disso, toque em "
+                 "🔁 Tentar de novo.\n\nDetalhe: " + config.ocultar(erro)[:300])
+    markup = tg.botao_tentar(estado.salvar_pendente(tarefa)) if tarefa else None
+    tg.enviar_texto(texto, markup=markup)
+
+
+def _tentar_de_novo(cq: dict, pid: str) -> None:
+    import telegram_bot as tg
+
+    tarefa = estado.pegar_pendente(pid)
+    tg.trocar_botoes(cq["message"]["message_id"], None)
+    if not tarefa:
+        tg.responder_clique(cq["id"], "Essa tarefa já foi refeita")
+        return
+    tg.responder_clique(cq["id"], "Tentando de novo...")
+    acao = tarefa.get("acao")
+    if acao == "gerar":
+        tg.enviar_texto("🎬 Tentando gerar o vídeo de novo, já te mando.")
+        cmd_gerar()
+    elif acao == "refazer":
+        try:
+            _refazer(tarefa["vid"], tarefa["feedback"], aprender=False)
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            avisar_falha(f"Não consegui refazer o vídeo #{tarefa['vid']}", e, tarefa)
+    elif acao == "cortes":
+        tg.enviar_texto("✂️ Tentando os cortes de novo. Pode levar uns 10 min.")
+        cmd_cortes(tarefa.get("link"))
+
+
 # ------------------------------------------------------------------ comandos
 def cmd_gerar() -> int:
     yt = youtube() if config.YOUTUBE_OK and not config.DRY_RUN else None
@@ -146,8 +183,7 @@ def cmd_gerar() -> int:
             falhas += 1
             traceback.print_exc()
             if config.APROVACAO and not config.DRY_RUN:
-                import telegram_bot as tg
-                tg.enviar_texto(f"❌ Não consegui gerar o vídeo: {config.ocultar(e)}")
+                avisar_falha("Não consegui gerar o vídeo", e, {"acao": "gerar"})
     return 1 if falhas == config.VIDEOS_POR_EXECUCAO else 0
 
 
@@ -185,11 +221,11 @@ def _pedir_ajuste(cq: dict, vid: str) -> None:
     )
 
 
-def _refazer(vid: str, feedback: str) -> None:
+def _refazer(vid: str, feedback: str, aprender: bool = True) -> None:
     import telegram_bot as tg
 
     tg.enviar_texto(f"🔄 Refazendo o vídeo #{vid} com o seu pedido. Já te mando.")
-    regra = extrair_regra(feedback)
+    regra = extrair_regra(feedback) if aprender else None
     if regra:
         estado.adicionar_regra(regra)
         tg.enviar_texto(f"📝 Anotei pra todos os próximos vídeos: {regra}")
@@ -229,8 +265,7 @@ def cmd_cortes(origem: str | None = None, credito: str | None = None) -> int:
     except Exception as e:  # noqa: BLE001
         traceback.print_exc()
         if config.APROVACAO and not config.DRY_RUN:
-            import telegram_bot as tg
-            tg.enviar_texto(f"❌ Não consegui fazer os cortes: {config.ocultar(e)}")
+            avisar_falha("Não consegui fazer os cortes", e, {"acao": "cortes", "link": origem})
         return 1
 
 
@@ -274,6 +309,7 @@ def cmd_revisar() -> int:
         updates = sorted(tg.novidades(), key=lambda u: u["update_id"])
     print(f"[revisar] {len(updates)} novidade(s){' (via Worker)' if via_webhook else ''}")
     for u in updates:
+        tarefa = None  # o que repetir se der erro (botão 🔁 Tentar de novo)
         try:
             cq = u.get("callback_query")
             msg = u.get("message")
@@ -289,12 +325,15 @@ def cmd_revisar() -> int:
                     _aprovar(cq, vid, canal)
                 elif acao == "refazer":
                     _pedir_ajuste(cq, vid)
+                elif acao == "tentar":
+                    _tentar_de_novo(cq, vid)
 
             elif msg and msg.get("text"):
                 texto = msg["text"].strip()
                 pergunta = (msg.get("reply_to_message") or {}).get("text", "")
                 vid = _id_do_pedido(pergunta)
                 if vid:
+                    tarefa = {"acao": "refazer", "vid": vid, "feedback": texto}
                     _refazer(vid, texto)
                 elif texto.lower() in ("/novo", "/gerar", "novo"):
                     tg.enviar_texto("🎬 Gerando um vídeo novo, já te mando.")
@@ -314,7 +353,8 @@ def cmd_revisar() -> int:
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
             try:
-                tg.enviar_texto(f"❌ Deu erro: {config.ocultar(e)}")
+                rotulo = f"Não consegui refazer o vídeo #{tarefa['vid']}" if tarefa else "Deu erro"
+                avisar_falha(rotulo, e, tarefa)
             except Exception:  # noqa: BLE001
                 pass
         finally:
