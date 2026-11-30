@@ -225,9 +225,15 @@ def _imagem_wikimedia(prompt: str, destino: Path, busca: str | None = None) -> P
             continue
         destino.write_bytes(imagem)
         if not re.match(r"^(public domain|pd|cc0)", licenca, re.I):
-            autor = _sem_html((meta.get("Artist") or {}).get("value", "")) or "autor desconhecido"
+            autor = _sem_html((meta.get("Artist") or {}).get("value", ""))
+            if not autor or autor.lower().startswith(("file:", "arquivo:")) or len(autor) > 60:
+                # obra derivada ou autor sem nome: credita pelo link do arquivo
+                pagina = "commons.wikimedia.org/wiki/" + urllib.parse.quote(titulo.replace(" ", "_"))
+                credito = f"{pagina} ({licenca})"
+            else:
+                credito = f"{autor} ({licenca}), via Wikimedia Commons"
             with _trava_reais:
-                creditos.append(f"{autor[:60]} ({licenca}), via Wikimedia Commons")
+                creditos.append(credito)
         print(f"[midia] Wikimedia: {titulo} [{licenca}] para '{busca}'")
         return destino
     raise _nao_achou(f"Wikimedia sem foto boa para '{busca}'")
