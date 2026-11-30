@@ -95,6 +95,9 @@ jobs:
           CORTES_TEMAS: ${{ vars.CORTES_TEMAS }}
           YT_PRIVACY: public
           TELEGRAM_UPDATE: ${{ toJSON(github.event.client_payload.update) }}
+          WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
+          WINDSOR_FACEBOOK_ID: ${{ vars.WINDSOR_FACEBOOK_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python main.py revisar
 
       - name: Salvar regras e roteiros

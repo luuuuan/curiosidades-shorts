@@ -1,0 +1,136 @@
+"""Postagem nas outras redes depois que você aprova no Telegram.
+
+- Facebook: Reel pela API do Windsor.ai (WINDSOR_API_KEY + WINDSOR_FACEBOOK_ID).
+  O Facebook baixa o vídeo de um link público, então o vídeo aprovado é guardado
+  numa Release do próprio GitHub ("videos") antes.
+- TikTok: a API (do Windsor ou a oficial) só publica como privado até o TikTok aprovar
+  o app, então o bot te manda a legenda pronta pra postar pelo app do celular.
+"""
+import json
+import os
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+import config
+
+WINDSOR = "https://connectors.windsor.ai"
+TAG_RELEASE = "videos"
+
+
+# ------------------------------------------------------------------ textos
+def descricao_completa(dados: dict) -> str:
+    """Descrição com fonte e créditos (a mesma para YouTube e Facebook)."""
+    descricao = dados["descricao"]
+    if dados.get("fonte"):
+        descricao += f"\n\nFonte: {dados['fonte']}"
+    if dados.get("credito_pexels"):
+        descricao += "\n\nFotos: Pexels (pexels.com)"
+    if dados.get("creditos"):
+        descricao += "\n\nImagens: " + "; ".join(dados["creditos"])
+    return descricao
+
+
+def hashtags(tags: list[str], limite: int = 8) -> str:
+    """Hashtags do canal + as do tema (as 3 primeiras aparecem em cima do título)."""
+    import re
+    import unicodedata
+
+    def limpa(t: str) -> str:
+        t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
+        return re.sub(r"[^a-z0-9]", "", t.lower())
+
+    todas = ["curiosidades", "vocesabia"] + [limpa(t) for t in tags]
+    unicas = list(dict.fromkeys(t for t in todas if 2 < len(t) <= 30))[: limite - 1]
+    return " ".join(f"#{t}" for t in unicas + ["shorts"])
+
+
+def _hashtags(dados: dict) -> str:
+    return hashtags(dados.get("tags", []))
+
+
+def texto_tiktok(dados: dict) -> str:
+    """Legenda pronta pro TikTok (limite de 2.200 caracteres)."""
+    texto = f"{dados['titulo']}\n\n{dados['descricao']}"
+    if dados.get("fonte"):
+        texto += f"\n\nFonte: {dados['fonte']}"
+    texto += "\n\n" + _hashtags(dados).replace("#shorts", "#fyp")
+    return texto[:2200]
+
+
+# ------------------------------------------------------------------ link público do vídeo
+def _github(metodo: str, url: str, dados: bytes | None = None, tipo: str = "application/json"):
+    req = urllib.request.Request(url, data=dados, method=metodo, headers={
+        "Authorization": f"Bearer {config.GITHUB_TOKEN}",
+        "Accept": "application/vnd.github+json",
+        "Content-Type": tipo,
+        "User-Agent": "curiosidades-shorts",
+    })
+    with urllib.request.urlopen(req, timeout=300) as r:
+        return json.loads(r.read() or b"{}")
+
+
+def link_publico(video: Path, nome: str) -> str:
+    """Sobe o vídeo como anexo da Release "videos" do repositório e devolve o link."""
+    repo = config.GITHUB_REPOSITORY
+    api = f"https://api.github.com/repos/{repo}"
+    try:
+        release = _github("GET", f"{api}/releases/tags/{TAG_RELEASE}")
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        release = _github("POST", f"{api}/releases", json.dumps({
+            "tag_name": TAG_RELEASE, "name": "Vídeos aprovados",
+            "body": "Guardados aqui só para o Facebook baixar o vídeo (link público).",
+        }).encode())
+    # mesmo nome já existe (ex.: aprovou de novo depois de um erro): apaga o antigo
+    for anexo in release.get("assets", []):
+        if anexo["name"] == nome:
+            _github("DELETE", f"{api}/releases/assets/{anexo['id']}")
+    envio = (f"https://uploads.github.com/repos/{repo}/releases/{release['id']}/assets?"
+             + urllib.parse.urlencode({"name": nome}))
+    anexo = _github("POST", envio, video.read_bytes(), "video/mp4")
+    return anexo["browser_download_url"]
+
+
+# ------------------------------------------------------------------ Windsor
+def _windsor(conector: str, conta: str, acao: str, params: dict) -> dict:
+    url = f"{WINDSOR}/{conector}/actions?" + urllib.parse.urlencode(
+        {"api_key": config.WINDSOR_API_KEY})
+    corpo = json.dumps({"account": conta, "action": acao, "params": params}).encode()
+    req = urllib.request.Request(url, data=corpo, method="POST",
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            return json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        detalhe = e.read().decode(errors="ignore")[:400]
+        if e.code == 403:
+            detalhe = ("as ações de escrita não estão ligadas no Windsor. Ative em "
+                       "onboard.windsor.ai/app/team-management. " + detalhe)
+        raise RuntimeError(f"Windsor {e.code}: {detalhe}") from e
+
+
+def postar_facebook(video: Path, dados: dict, vid: str) -> str:
+    """Publica o vídeo como Reel na Página do Facebook. Devolve o resultado do Windsor."""
+    url = link_publico(video, f"short_{vid}.mp4")
+    print(f"[redes] vídeo público em {url}")
+    texto = f"{dados['titulo']}\n\n{descricao_completa(dados)}\n\n{_hashtags(dados)}"
+    resposta = _windsor("facebook_organic", config.WINDSOR_FACEBOOK_ID, "create_reel",
+                        {"video_url": url, "description": texto[:60000]})
+    print(f"[redes] Facebook: {resposta}")
+    return str(resposta.get("result") or resposta)[:300]
+
+
+def facebook_ok() -> bool:
+    return bool(config.WINDSOR_API_KEY and config.WINDSOR_FACEBOOK_ID
+                and config.GITHUB_TOKEN and config.GITHUB_REPOSITORY)
+
+
+if __name__ == "__main__":
+    # Teste rápido da chave: lista as ações do Facebook no Windsor
+    url = f"{WINDSOR}/facebook_organic/actions?" + urllib.parse.urlencode(
+        {"api_key": os.environ["WINDSOR_API_KEY"]})
+    with urllib.request.urlopen(url, timeout=60) as r:
+        print([a["id"] for a in json.loads(r.read())])

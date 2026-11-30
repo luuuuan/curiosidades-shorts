@@ -99,14 +99,9 @@ def youtube_qualquer():
 
 
 def postar(video: Path, dados: dict, canal: int = 1) -> str:
+    from redes import descricao_completa
     from youtube_upload import enviar
-    descricao = dados["descricao"]
-    if dados.get("fonte"):
-        descricao += f"\n\nFonte: {dados['fonte']}"
-    if dados.get("credito_pexels"):
-        descricao += "\n\nFotos: Pexels (pexels.com)"
-    if dados.get("creditos"):
-        descricao += "\n\nImagens: " + "; ".join(dados["creditos"])
+    descricao = descricao_completa(dados)
     video_id = enviar(youtube(canal), video, dados["titulo"], descricao, dados["tags"],
                       corte=dados.get("tipo") == "corte")
     return f"https://youtube.com/shorts/{video_id}"
@@ -154,6 +149,17 @@ def _tentar_de_novo(cq: dict, pid: str) -> None:
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
             avisar_falha(f"Não consegui refazer o vídeo #{tarefa['vid']}", e, tarefa)
+    elif acao == "facebook":
+        import redes
+        try:
+            dados = estado.carregar_roteiro(tarefa["vid"])
+            with tempfile.TemporaryDirectory() as tmp:
+                video = tg.baixar(tarefa["file_id"], Path(tmp) / "short.mp4")
+                redes.postar_facebook(video, dados, tarefa["vid"])
+            tg.enviar_texto("✅ Reel postado no Facebook!")
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            avisar_falha("O Facebook deu erro de novo", e, tarefa)
     elif acao == "cortes":
         tg.enviar_texto("✂️ Tentando os cortes de novo. Pode levar uns 10 min.")
         cmd_cortes(tarefa.get("link"))
@@ -194,17 +200,48 @@ def _aprovar(cq: dict, vid: str, canal: int = 1) -> None:
     nome = config.CANAL2_NOME if canal == 2 else config.CANAL1_NOME
     tg.responder_clique(cq["id"], f"Postando em {nome}...")
     tg.trocar_botoes(msg["message_id"], None)
+    youtube_ok, dados = False, {}
     try:
         dados = estado.carregar_roteiro(vid) or tg.ler_legenda(msg.get("caption", ""))
         with tempfile.TemporaryDirectory() as tmp:
             video = tg.baixar(msg["video"]["file_id"], Path(tmp) / "short.mp4")
             link = postar(video, dados, canal)
-        tg.enviar_texto(f"✅ Postado em {nome}!\n{link}", reply_to=msg["message_id"])
+            tg.enviar_texto(f"✅ Postado em {nome}!\n{link}", reply_to=msg["message_id"])
+            youtube_ok = True
     except Exception as e:  # noqa: BLE001
         traceback.print_exc()
         tg.trocar_botoes(msg["message_id"], tg.botoes(vid))
         tg.enviar_texto(f"❌ Erro ao postar: {config.ocultar(e)}\nPode tentar Aprovar de novo.",
                         reply_to=msg["message_id"])
+        return
+    # já está no YouTube: daqui pra frente nenhum erro volta os botões de aprovar
+    if youtube_ok and canal == 1 and dados.get("tipo") != "corte":
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                video = tg.baixar(msg["video"]["file_id"], Path(tmp) / "short.mp4")
+                _outras_redes(video, dados, vid, msg["message_id"], msg["video"]["file_id"])
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            tg.enviar_texto(f"⚠️ Postei no YouTube, mas não consegui seguir pras outras redes: "
+                            f"{config.ocultar(e)}", reply_to=msg["message_id"])
+
+
+def _outras_redes(video: Path, dados: dict, vid: str, msg_id: int, file_id: str) -> None:
+    """Depois do YouTube: Reel no Facebook (Windsor) e legenda pronta pro TikTok.
+    Um erro aqui não desfaz o que já foi postado no YouTube."""
+    import redes
+    import telegram_bot as tg
+
+    if redes.facebook_ok():
+        try:
+            redes.postar_facebook(video, dados, vid)
+            tg.enviar_texto("✅ Reel postado no Facebook!", reply_to=msg_id)
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            avisar_falha("Postei no YouTube, mas o Facebook deu erro", e,
+                         {"acao": "facebook", "vid": vid, "file_id": file_id})
+    tg.enviar_texto("📱 Legenda pronta pro TikTok (é só copiar e postar o vídeo acima "
+                    "pelo app):\n\n" + redes.texto_tiktok(dados), reply_to=msg_id)
 
 
 def _pedir_ajuste(cq: dict, vid: str) -> None:
