@@ -8,3 +8,4 @@ Aprendidas com os seus pedidos de ajuste no Telegram. Pode editar ou apagar linh
 - Deixar um breve intervalo de silêncio entre o início do vídeo e a primeira fala.
 - Deixar um intervalo de tempo no início do vídeo antes da primeira fala.
 - Manter a proporção original das imagens sem achatá-las
+- Incluir todas as hashtags recomendadas nos próximos vídeos, e não apenas #shorts.
