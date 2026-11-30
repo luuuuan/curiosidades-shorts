@@ -68,10 +68,19 @@ def produzir(pasta: Path, titulos: list[str], anterior: dict | None = None,
     print(f"[main] narração com {total:.1f}s")
 
     duracoes = tempos_das_cenas(cenas, palavras, total)
-    legenda = gerar_legenda(palavras, pasta / "legenda.ass", titulo=roteiro["titulo"])
+    legenda = gerar_legenda(palavras, pasta / "legenda.ass", titulo=roteiro["titulo"],
+                            titulo_inicio=PAUSA_INICIO)
+
+    capa = None
+    try:
+        from capa import escolher_origem, gerar_capa
+        capa = gerar_capa(escolher_origem(imagens), roteiro["titulo"], pasta / "capa.jpg")
+    except Exception as e:  # noqa: BLE001  (sem capa o vídeo sai do mesmo jeito)
+        print(f"[main] não consegui gerar a capa: {e}")
 
     print("[main] montando vídeo...")
-    video = montar_video(imagens, duracoes, audio, legenda, pasta / "short.mp4", pasta)
+    video = montar_video(imagens, duracoes, audio, legenda, pasta / "short.mp4", pasta,
+                         capa=capa, capa_segundos=PAUSA_INICIO)
     return roteiro, video
 
 
@@ -100,10 +109,13 @@ def youtube_qualquer():
 
 def postar(video: Path, dados: dict, canal: int = 1) -> str:
     from redes import descricao_completa
-    from youtube_upload import enviar
+    from youtube_upload import definir_capa, enviar
     descricao = descricao_completa(dados)
-    video_id = enviar(youtube(canal), video, dados["titulo"], descricao, dados["tags"],
+    yt = youtube(canal)
+    video_id = enviar(yt, video, dados["titulo"], descricao, dados["tags"],
                       corte=dados.get("tipo") == "corte")
+    if dados.get("tipo") != "corte":
+        definir_capa(yt, video_id, video)
     return f"https://youtube.com/shorts/{video_id}"
 
 

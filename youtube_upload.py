@@ -76,3 +76,30 @@ def enviar(yt, video: Path, titulo: str, descricao: str, tags: list[str],
     while resposta is None:
         _, resposta = req.next_chunk()
     return resposta["id"]
+
+
+def definir_capa(yt, video_id: str, video: Path) -> bool:
+    """Coloca a capa (1º instante do vídeo) como miniatura. O YouTube só aceita depois
+    do processamento e, para Shorts, só em canal verificado/do Programa de Parcerias.
+    Qualquer erro aqui só vai pro log: o vídeo já está postado."""
+    import tempfile
+    import time
+
+    from capa import capa_do_video
+
+    try:
+        for _ in range(16):  # espera o processamento (até ~4 min)
+            itens = yt.videos().list(part="processingDetails", id=video_id).execute()["items"]
+            status = (itens[0].get("processingDetails") or {}).get("processingStatus") if itens else None
+            if status in ("succeeded", "failed", "terminated"):
+                break
+            time.sleep(15)
+        with tempfile.TemporaryDirectory() as tmp:
+            capa = capa_do_video(video, Path(tmp) / "capa.jpg")
+            yt.thumbnails().set(videoId=video_id,
+                                media_body=MediaFileUpload(str(capa), mimetype="image/jpeg")).execute()
+        print(f"[youtube] capa definida em {video_id}")
+        return True
+    except Exception as e:  # noqa: BLE001
+        print(f"[youtube] não deu para definir a capa ({str(e)[:200]}); o YouTube usa um quadro do vídeo")
+        return False
