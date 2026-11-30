@@ -47,7 +47,7 @@ def produzir(pasta: Path, titulos: list[str], anterior: dict | None = None,
     print(f"[main] narração com {total:.1f}s")
 
     duracoes = tempos_das_cenas(cenas, palavras, total)
-    legenda = gerar_legenda(palavras, pasta / "legenda.ass")
+    legenda = gerar_legenda(palavras, pasta / "legenda.ass", titulo=roteiro["titulo"])
 
     print("[main] montando vídeo...")
     video = montar_video(imagens, duracoes, audio, legenda, pasta / "short.mp4", pasta)

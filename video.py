@@ -1,10 +1,15 @@
 """Monta o Short (1080x1920) com FFmpeg: clipes reais e imagens com movimento, transições,
 narração e legenda."""
 import json
+import random
 import subprocess
 from pathlib import Path
 
 LARGURA, ALTURA, FPS = 1080, 1920, 30
+RAIZ = Path(__file__).parent
+LOGO = RAIZ / "assets" / "logo.png"     # marca d'água (PNG com fundo transparente)
+PASTA_MUSICA = RAIZ / "musica"           # coloque aqui MP3s sem direitos autorais
+VOLUME_MUSICA = 0.12
 
 
 def _rodar(cmd: list[str]) -> None:
@@ -93,7 +98,7 @@ def _tempo_ass(s: float) -> str:
 
 
 def gerar_legenda(palavras: list[tuple], destino: Path, max_palavras: int = 3,
-                  margem: int = 620) -> Path:
+                  margem: int = 620, titulo: str | None = None) -> Path:
     """Legenda estilo Shorts: blocos curtos, caixa alta, contorno grosso."""
     cabecalho = f"""[Script Info]
 ScriptType: v4.00+
@@ -103,7 +108,8 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Padrao,DejaVu Sans,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,3,2,80,80,{margem},1
+Style: Padrao,DejaVu Sans,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,8,3,2,70,70,{margem},1
+Style: Titulo,DejaVu Sans,66,&H00FFFFFF,&H00FFFFFF,&H28F65C8B,&H00000000,-1,0,0,0,100,100,0,0,3,16,0,8,90,90,330,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -117,21 +123,36 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     if atual:
         blocos.append(atual)
 
+    def limpo(w: str) -> str:
+        return w.upper().replace("{", "").replace("}", "")
+
     linhas = []
     for i, bloco in enumerate(blocos):
-        inicio = bloco[0][1]
-        fim = blocos[i + 1][0][1] if i + 1 < len(blocos) else bloco[-1][2] + 0.3
-        texto = " ".join(w for w, _, _ in bloco).upper().replace("{", "").replace("}", "")
-        texto = texto.rstrip(",.")
-        linhas.append(
-            f"Dialogue: 0,{_tempo_ass(inicio)},{_tempo_ass(fim)},Padrao,,0,0,0,,{texto}"
-        )
+        fim_bloco = blocos[i + 1][0][1] if i + 1 < len(blocos) else bloco[-1][2] + 0.3
+        palavras_bloco = [limpo(w) for w, _, _ in bloco]
+        palavras_bloco[-1] = palavras_bloco[-1].rstrip(",.")
+        # a palavra que está sendo falada fica amarela (estilo karaokê)
+        for k, (_, ini, _) in enumerate(bloco):
+            fim = bloco[k + 1][1] if k + 1 < len(bloco) else fim_bloco
+            if fim <= ini:
+                continue
+            texto = " ".join(
+                "{\\c&H00E5FF&\\fscx108\\fscy108}" + w + "{\\r}" if j == k else w
+                for j, w in enumerate(palavras_bloco)
+            )
+            linhas.append(
+                f"Dialogue: 0,{_tempo_ass(ini)},{_tempo_ass(fim)},Padrao,,0,0,0,,{texto}"
+            )
+    if titulo and palavras:
+        fim_video = palavras[-1][2] + 0.5
+        linhas.append(f"Dialogue: 1,{_tempo_ass(0)},{_tempo_ass(fim_video)},Titulo,,0,0,0,,"
+                      f"{limpo(titulo)}")
     destino.write_text(cabecalho + "\n".join(linhas) + "\n", encoding="utf-8")
     return destino
 
 
 def montar_video(visuais: list[Path], duracoes: list[float], audio: Path,
-                 legenda: Path, destino: Path, pasta: Path) -> Path:
+                 legenda: Path, destino: Path, pasta: Path, marca: bool = True) -> Path:
     n = len(visuais)
     clipes = []
     for i, (vis, seg) in enumerate(zip(visuais, duracoes)):
@@ -159,11 +180,32 @@ def montar_video(visuais: list[Path], duracoes: list[float], audio: Path,
         )
         atual = saida
     legenda_esc = str(legenda.resolve()).replace("\\", "/").replace(":", "\\:")
-    partes.append(f"{atual}ass='{legenda_esc}'[final]")
+    partes.append(f"{atual}ass='{legenda_esc}'[leg]")
+
+    entradas += ["-i", str(audio)]
+    idx = n + 1
+    if marca and LOGO.exists():
+        entradas += ["-i", str(LOGO)]
+        partes.append(f"[{idx}:v]scale=260:-1,format=rgba,colorchannelmixer=aa=0.92[logo]")
+        partes.append("[leg][logo]overlay=30:110[final]")
+        idx += 1
+    else:
+        partes.append("[leg]null[final]")
+
+    musicas = sorted(PASTA_MUSICA.glob("*.mp3")) if PASTA_MUSICA.exists() else []
+    if musicas:
+        musica = random.choice(musicas)
+        print(f"[video] música de fundo: {musica.name}")
+        entradas += ["-stream_loop", "-1", "-i", str(musica)]
+        partes.append(f"[{idx}:a]volume={VOLUME_MUSICA}[mus]")
+        partes.append(f"[{n}:a][mus]amix=inputs=2:duration=first:normalize=0,"
+                      "loudnorm=I=-14:TP=-1.5:LRA=11[som]")
+    else:
+        partes.append(f"[{n}:a]loudnorm=I=-14:TP=-1.5:LRA=11[som]")
 
     _rodar([
-        "ffmpeg", "-y", *entradas, "-i", str(audio),
-        "-filter_complex", ";".join(partes), "-map", "[final]", "-map", f"{n}:a",
+        "ffmpeg", "-y", *entradas,
+        "-filter_complex", ";".join(partes), "-map", "[final]", "-map", "[som]",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart",
         str(destino),

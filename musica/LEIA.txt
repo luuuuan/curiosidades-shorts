@@ -1,0 +1,2 @@
+Coloque aqui MP3s de música de fundo SEM direitos autorais (ex.: Biblioteca de Áudio do YouTube, Pixabay Music).
+O robô sorteia uma por vídeo e deixa baixinha atrás da narração. Sem MP3 aqui, o vídeo sai sem música.

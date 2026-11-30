@@ -203,3 +203,9 @@ onde postar. Os cortes já vêm com o crédito do autor na descrição.
 
 Se o YouTube bloquear o download no GitHub ("sign in to confirm you're not a bot"),
 rode o mesmo comando com o link no seu PC: `py main.py cortes <link>`.
+
+## 8. Marca d'água e música
+- **Marca d'água:** o robô usa `assets/logo.png` (PNG com fundo transparente) no canto de cima.
+  Pra trocar, substitua esse arquivo. Os cortes não recebem a marca.
+- **Música de fundo:** coloque MP3s sem direitos autorais na pasta `musica/` (Biblioteca de
+  Áudio do YouTube ou Pixabay Music). Ele sorteia uma por vídeo e deixa baixinha.

@@ -16,7 +16,7 @@ Regras:
 - Varie a área: ciência, animais, espaço, história, geografia, corpo humano (sem conselho
   médico), tecnologia, idiomas, comida, objetos do dia a dia.
 - TAMANHO: narração total entre 75 e 105 palavras (uns 30 a 40 segundos). A cena 1 (gancho)
-  é curta, mas CADA UMA das outras cenas precisa ter de 18 a 25 palavras. Conte antes de
+  é curta, e CADA UMA das outras cenas tem de 11 a 16 palavras (uma ideia por cena). Conte antes de
   responder: menos de 75 palavras no total é rejeitado.
 - FORMATO deste vídeo: {formato}
 - GANCHO (cena 1): no máximo 12 palavras, já com a parte mais chocante do fato. Proibido
@@ -28,7 +28,7 @@ Regras:
   recomeçasse (ex.: termina com '...e é por isso que' e o gancho completa a ideia). NÃO
   termine pedindo para seguir, curtir ou comentar.
 - Linguagem falada, frases curtas, sem emoji, sem hashtag na narração.
-- Entre 4 e 6 cenas. Cada cena tem a narração e um prompt de imagem EM INGLÊS: imagem vertical,
+- Entre 6 e 8 cenas (a imagem troca a cada 3 a 5 segundos, ritmo rápido). Cada cena tem a narração e um prompt de imagem EM INGLÊS: imagem vertical,
   cinematográfica, detalhada, SEM texto escrito, sem logotipos, sem pessoas famosas.
 - Em cada cena escolha o "visual":
   "video" quando dá para mostrar com uma filmagem real e genérica de banco de vídeos
@@ -112,8 +112,8 @@ def _validar(r: dict) -> None:
     for campo in ("tema", "titulo", "descricao", "tags", "cenas"):
         if campo not in r:
             raise ValueError(f"Roteiro sem o campo {campo}")
-    if not 3 <= len(r["cenas"]) <= 7:
-        raise ValueError(f"{len(r['cenas'])} cenas (esperado 4 a 6)")
+    if not 5 <= len(r["cenas"]) <= 9:
+        raise ValueError(f"{len(r['cenas'])} cenas (esperado 6 a 8)")
     palavras = sum(len(c["narracao"].split()) for c in r["cenas"])
     if not 55 <= palavras <= 125:
         raise ValueError(f"Narração com {palavras} palavras")
@@ -198,8 +198,8 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
                 correcao = (
                     f"\n\nATENÇÃO: a versão anterior saiu com {ultimo_erro.split()[2]} palavras. "
                     "A narração TOTAL (somando todas as cenas) precisa ter entre 75 e 105 "
-                    "palavras. Mantenha o gancho curto, mas escreva 4 ou 5 cenas depois dele "
-                    "com 18 a 25 palavras CADA, trazendo mais detalhes do fato.\n"
+                    "palavras. Mantenha o gancho curto, mas escreva 5 a 7 cenas depois dele "
+                    "com 11 a 16 palavras CADA, em 6 a 8 cenas no total.\n"
                 )
             elif ultimo_erro.startswith("Gancho"):
                 correcao = (
