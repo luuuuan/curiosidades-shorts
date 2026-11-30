@@ -10,6 +10,7 @@ from pathlib import Path
 PASTA = Path(__file__).with_name("estado")
 ROTEIROS = PASTA / "roteiros"
 DIRETRIZES = PASTA / "diretrizes.md"
+PENDENTES = PASTA / "pendentes"  # tarefas que falharam e esperam o botão "Tentar de novo"
 
 
 def novo_id() -> str:
@@ -64,3 +65,23 @@ def adicionar_regra(regra: str) -> None:
         )
     with open(DIRETRIZES, "a", encoding="utf-8") as f:
         f.write(f"- {regra.strip()}\n")
+
+
+def salvar_pendente(tarefa: dict) -> str:
+    """Guarda o que falhou (ex.: {"acao": "refazer", "vid": ..., "feedback": ...})."""
+    PENDENTES.mkdir(parents=True, exist_ok=True)
+    pid = novo_id()
+    while (PENDENTES / f"{pid}.json").exists():
+        pid = str(int(pid) + 1)
+    (PENDENTES / f"{pid}.json").write_text(json.dumps(tarefa, ensure_ascii=False), encoding="utf-8")
+    return pid
+
+
+def pegar_pendente(pid: str) -> dict | None:
+    """Lê e apaga a tarefa (cada botão só roda uma vez)."""
+    arquivo = PENDENTES / f"{pid}.json"
+    if not arquivo.exists():
+        return None
+    tarefa = json.loads(arquivo.read_text(encoding="utf-8"))
+    arquivo.unlink()
+    return tarefa

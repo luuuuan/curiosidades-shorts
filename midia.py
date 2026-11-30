@@ -318,6 +318,30 @@ def _imagem_nasa(prompt: str, destino: Path, busca: str | None = None) -> Path:
     raise _nao_achou(f"NASA sem foto para '{busca}'")
 
 
+def _imagem_pixabay(prompt: str, destino: Path, busca: str | None = None) -> Path:
+    """Foto do Pixabay (grátis, sem crédito obrigatório), com a mesma chave dos clipes."""
+    import json
+    import random
+
+    termo = busca or " ".join(prompt.replace(",", " ").split()[:4])
+    url = "https://pixabay.com/api/?" + urllib.parse.urlencode({
+        "key": config.PIXABAY_API_KEY, "q": termo[:100], "image_type": "photo",
+        "orientation": "vertical", "per_page": 20, "safesearch": "true",
+    })
+    dados, _ = _baixar(url, timeout=30)
+    with _trava_reais:
+        fotos = [h for h in json.loads(dados).get("hits", [])
+                 if f"pixabay-{h['id']}" not in _reais_usadas]
+        if not fotos:
+            raise _nao_achou(f"Pixabay sem foto para '{termo}'")
+        foto = random.choice(fotos[:5])
+        _reais_usadas.add(f"pixabay-{foto['id']}")
+    imagem, _ = _baixar(foto["largeImageURL"])
+    destino.write_bytes(imagem)
+    print(f"[midia] Pixabay foto #{foto['id']} para '{termo}'")
+    return destino
+
+
 # ---------------------------------------------------------------- clipes de vídeo
 _pixabay_usados: set = set()
 _trava_pixabay = __import__("threading").Lock()
@@ -377,20 +401,31 @@ def _provedores_imagem() -> list:
         "wikimedia": (_imagem_wikimedia, True),
         "cloudflare": (_imagem_cloudflare, bool(config.CLOUDFLARE_ACCOUNT_ID and config.CLOUDFLARE_API_TOKEN)),
         "pexels": (_imagem_pexels, bool(config.PEXELS_API_KEY)),
+        "pixabay": (_imagem_pixabay, bool(config.PIXABAY_API_KEY)),
         "openai": (lambda p, d, b=None: _imagem_openai(p, d), bool(config.OPENAI_API_KEY)),
         "pollinations": (lambda p, d, b=None: _imagem_pollinations(p, d), True),
     }
     ordem = [n.strip() for n in config.IMAGE_PROVIDER.split(",") if n.strip()]
-    lista = [(n, disponiveis[n][0]) for n in ordem if n in disponiveis and disponiveis[n][1]]
+    lista = [(n, disponiveis[n][0]) for n in ordem
+             if n in disponiveis and disponiveis[n][1] and n not in _esgotadas]
     if not lista:
         raise RuntimeError(
-            "Nenhuma fonte de imagem configurada. Coloque CLOUDFLARE_ACCOUNT_ID + "
-            "CLOUDFLARE_API_TOKEN e/ou PEXELS_API_KEY."
+            "Nenhuma fonte de imagem disponível (a cota do dia pode ter acabado). Configure "
+            "CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN, PEXELS_API_KEY ou PIXABAY_API_KEY."
         )
     return lista
 
 
 usou_pexels = False
+
+
+_esgotadas: set[str] = set()  # fontes cuja cota do dia acabou: nem tenta de novo nesta execução
+
+
+def cota_esgotada(erro) -> bool:
+    texto = str(erro).lower()
+    return any(p in texto for p in ("daily free allocation", "quota", "insufficient_quota",
+                                    "credits"))
 
 
 def gerar_imagem(prompt: str, destino: Path, busca: str | None = None) -> Path:
@@ -405,6 +440,9 @@ def gerar_imagem(prompt: str, destino: Path, busca: str | None = None) -> Path:
             return resultado
         except Exception as e:  # noqa: BLE001
             ultimo = e
+            if cota_esgotada(e):
+                _esgotadas.add(nome)
+                print(f"[midia] cota do dia de {nome} acabou; pulando essa fonte até a próxima execução")
             print(f"[midia] imagem via {nome} falhou ({config.ocultar(e)[:150]}); tentando a próxima fonte")
     raise RuntimeError(f"Nenhuma fonte de imagem funcionou. Último erro: {config.ocultar(ultimo)}")
 

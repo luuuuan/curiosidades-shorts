@@ -31,6 +31,11 @@ Se a voz do Gemini falhar ou bater o limite, o edge-tts entra no lugar automatic
   (acervo da Wikipédia, só licenças livres). Quando a licença pede, o crédito do autor entra
   sozinho na descrição. Se não achar nada que combine, segue para Cloudflare e Pexels.
 
+- **Fotos do Pixabay:** a mesma `PIXABAY_API_KEY` dos clipes também serve de reserva de fotos
+  quando a cota diária da Cloudflare acaba.
+- **Cota acabou?** A mensagem de erro no Telegram vem com o botão **🔁 Tentar de novo**. A cota
+  grátis da Cloudflare volta às 21h (horário de Brasília).
+
 Precisa de pelo menos uma das duas fontes de imagem; com as duas, se uma falhar, a outra assume.
 
 ## 2. YouTube (feito uma vez só)
@@ -169,7 +174,7 @@ resposta dispara a revisão na hora.
 | `VIDEOS_POR_EXECUCAO` | 1 | Vídeos por execução |
 | `YT_PRIVACY` | public | public, unlisted ou private |
 | `TTS_PROVIDER` | gemini | gemini, edge ou openai |
-| `IMAGE_PROVIDER` | nasa,wikimedia,cloudflare,pexels | Ordem das fontes de imagem |
+| `IMAGE_PROVIDER` | nasa,wikimedia,cloudflare,pexels,pixabay | Ordem das fontes de imagem |
 | `LLM_PROVIDER` | gemini | gemini ou claude |
 
 **Limite do YouTube:** a cota padrão da API (10.000 unidades/dia) dá uns 6 uploads por dia.
