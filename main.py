@@ -95,6 +95,8 @@ def youtube_qualquer():
 def postar(video: Path, dados: dict, canal: int = 1) -> str:
     from youtube_upload import enviar
     descricao = dados["descricao"]
+    if dados.get("fonte"):
+        descricao += f"\n\nFonte: {dados['fonte']}"
     if dados.get("credito_pexels"):
         descricao += "\n\nFotos: Pexels (pexels.com)"
     if dados.get("creditos"):

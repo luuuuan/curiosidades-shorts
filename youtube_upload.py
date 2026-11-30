@@ -41,6 +41,20 @@ def titulos_recentes(yt, limite: int = 50) -> list[str]:
     return [i["snippet"]["title"] for i in r.get("items", [])]
 
 
+def hashtags(tags: list[str], limite: int = 8) -> str:
+    """Hashtags do canal + as do tema (as 3 primeiras aparecem em cima do título)."""
+    import re
+    import unicodedata
+
+    def limpa(t: str) -> str:
+        t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
+        return re.sub(r"[^a-z0-9]", "", t.lower())
+
+    todas = ["curiosidades", "vocesabia"] + [limpa(t) for t in tags]
+    unicas = list(dict.fromkeys(t for t in todas if 2 < len(t) <= 30))[: limite - 1]
+    return " ".join(f"#{t}" for t in unicas + ["shorts"])
+
+
 def enviar(yt, video: Path, titulo: str, descricao: str, tags: list[str],
            corte: bool = False) -> str:
     titulo_final = f"{titulo} #shorts"[:100]
@@ -49,7 +63,7 @@ def enviar(yt, video: Path, titulo: str, descricao: str, tags: list[str],
         descricao_final = f"{descricao}\n\n#cortes #shorts"
     else:
         # o aviso de IA fica só no selo oficial do YouTube (containsSyntheticMedia)
-        descricao_final = f"{descricao}\n\n#curiosidades #vocesabia #shorts"
+        descricao_final = f"{descricao}\n\n{hashtags(tags)}"
     corpo = {
         "snippet": {
             "title": titulo_final,
