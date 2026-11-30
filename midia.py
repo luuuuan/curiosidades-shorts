@@ -5,6 +5,7 @@ Modo grátis (padrão):
   - Narração: Gemini TTS (reserva: edge-tts)
 Modo pago (opcional): OpenAI para imagem e/ou voz.
 """
+import re
 import asyncio
 import base64
 import subprocess
@@ -172,6 +173,10 @@ def buscar_clipe(busca: str, destino: Path) -> Path:
     })
     dados, _ = _baixar(url, timeout=30)
     hits = [h for h in json.loads(dados).get("hits", []) if h.get("duration", 0) >= 4]
+    # só aceita clipe cujas tags tenham alguma palavra da busca (evita clipe aleatório)
+    termos = [t for t in re.findall(r"[a-z]+", busca.lower()) if len(t) > 3]
+    if termos:
+        hits = [h for h in hits if any(t in h.get("tags", "").lower() for t in termos)]
     with _trava_pixabay:
         livres = [h for h in hits if h["id"] not in _pixabay_usados]
         if not livres:
