@@ -39,7 +39,8 @@ DRY_RUN = _env("DRY_RUN", "false").lower() in ("1", "true", "sim", "yes")
 
 # Claude (roteiro + checagem dos fatos)
 # Quem gera imagem e voz
-IMAGE_PROVIDER = _env("IMAGE_PROVIDER", "cloudflare,pexels").lower()  # ordem de tentativa
+# ordem de tentativa: primeiro foto real do tema (NASA, Wikimedia), depois IA, depois Pexels
+IMAGE_PROVIDER = _env("IMAGE_PROVIDER", "nasa,wikimedia,cloudflare,pexels").lower()
 TTS_PROVIDER = _env("TTS_PROVIDER", "gemini").lower()  # gemini | edge | openai
 
 # Quem escreve o roteiro: "gemini" (grátis) ou "claude" (pago)

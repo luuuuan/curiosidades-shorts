@@ -35,12 +35,15 @@ def produzir(pasta: Path, titulos: list[str], anterior: dict | None = None,
 
     print(f"[main] gerando {len(cenas)} cenas (clipes e imagens)...")
     midia.usou_pexels = False
+    midia.creditos.clear()
     with ThreadPoolExecutor(max_workers=3) as ex:
         imagens = list(ex.map(
             lambda par: midia.visual_da_cena(par[1], pasta, par[0]), enumerate(cenas)
         ))
     if midia.usou_pexels:
         roteiro["credito_pexels"] = True
+    if midia.creditos:
+        roteiro["creditos"] = list(dict.fromkeys(midia.creditos))
 
     print("[main] gerando narração...")
     texto = " ".join(c["narracao"].strip() for c in cenas)
@@ -94,6 +97,8 @@ def postar(video: Path, dados: dict, canal: int = 1) -> str:
     descricao = dados["descricao"]
     if dados.get("credito_pexels"):
         descricao += "\n\nFotos: Pexels (pexels.com)"
+    if dados.get("creditos"):
+        descricao += "\n\nImagens: " + "; ".join(dados["creditos"])
     video_id = enviar(youtube(canal), video, dados["titulo"], descricao, dados["tags"],
                       corte=dados.get("tipo") == "corte")
     return f"https://youtube.com/shorts/{video_id}"
