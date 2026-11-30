@@ -164,6 +164,13 @@ _UA_WIKI = "curiosidades-shorts/1.0 (https://github.com/luuuuan/curiosidades-sho
 # arquivos que quase nunca ficam bons como cena de vídeo
 _EVITAR = re.compile(r"\b(map|mapa|flag|logo|coat of arms|diagram|chart|graph|signature|icon|"
                      r"seal|stamp|banknote|coin|plan|scheme|svg|text|page|document)\b", re.I)
+# NASA: o acervo tem muita foto de evento, gente, laboratório e gráfico; nada disso serve
+_EVITAR_NASA = re.compile(
+    r"\b(administrator|ceremony|award|premiere|visit|visits|event|tour|briefing|conference|"
+    r"speaks|speech|meeting|interview|hearing|portrait|headshot|crew|team|employees|students|"
+    r"guests?|celebrity|actor|actress|lab|laboratory|test|testing|facility|engineer|technician|"
+    r"plot|data|illustration of data|poster|press|panel|signing|reception)\b", re.I)
+MAX_CHECAGENS = 3  # imagens conferidas pelo Gemini por cena e por fonte (poupa a cota grátis)
 _LICENCAS_LIVRES = re.compile(r"^(public domain|pd|cc0|cc by(-sa)? [\d.]+|cc by(-sa)?)", re.I)
 
 
@@ -185,6 +192,26 @@ def _relevante(texto: str, termos: list[str]) -> bool:
     return bool(termos) and acertos >= max(1, (len(termos) + 1) // 2)
 
 
+def _todos_no_titulo(titulo: str, termos: list[str]) -> bool:
+    titulo = titulo.lower()
+    return bool(termos) and all(t in titulo for t in termos)
+
+
+def _aprovada(imagem: bytes, prompt: str, busca: str) -> bool:
+    """O Gemini olha a imagem e diz se ela combina com a cena (e não é gráfico nem
+    rosto de gente real). Se a checagem falhar, a imagem é descartada por segurança."""
+    import gemini
+
+    try:
+        ok, motivo = gemini.imagem_serve(imagem, prompt, busca)
+    except Exception as e:  # noqa: BLE001
+        print(f"[midia] não consegui conferir a imagem ({str(e)[:100]}); descartando")
+        return False
+    if not ok:
+        print(f"[midia] imagem recusada para '{busca}': {motivo[:120]}")
+    return ok
+
+
 def _sem_html(texto: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", texto or "")).strip()
 
@@ -204,6 +231,7 @@ def _imagem_wikimedia(prompt: str, destino: Path, busca: str | None = None) -> P
     dados, _ = _baixar(url, {"User-Agent": _UA_WIKI}, timeout=30)
     paginas = sorted((json.loads(dados).get("query") or {}).get("pages", {}).values(),
                      key=lambda p: p.get("index", 999))
+    checagens = 0
     for p in paginas:
         info = (p.get("imageinfo") or [{}])[0]
         meta = info.get("extmetadata") or {}
@@ -222,6 +250,11 @@ def _imagem_wikimedia(prompt: str, destino: Path, busca: str | None = None) -> P
             _reais_usadas.add(titulo)
         imagem, tipo = _baixar(info.get("thumburl") or info["url"], {"User-Agent": _UA_WIKI})
         if not tipo.startswith("image/"):
+            continue
+        checagens += 1
+        if not _aprovada(imagem, prompt, busca):
+            if checagens >= MAX_CHECAGENS:
+                break
             continue
         destino.write_bytes(imagem)
         if not re.match(r"^(public domain|pd|cc0)", licenca, re.I):
@@ -249,11 +282,15 @@ def _imagem_nasa(prompt: str, destino: Path, busca: str | None = None) -> Path:
     url = "https://images-api.nasa.gov/search?" + urllib.parse.urlencode(
         {"q": busca, "media_type": "image", "page_size": 25})
     dados, _ = _baixar(url, timeout=30)
+    checagens = 0
     for item in (json.loads(dados).get("collection") or {}).get("items", []):
         info = (item.get("data") or [{}])[0]
-        texto = f"{info.get('title', '')} {' '.join(info.get('keywords') or [])}"
+        titulo = info.get("title", "")
+        texto = f"{titulo} {info.get('description', '')[:400]}"
         nasa_id = info.get("nasa_id", "")
-        if not nasa_id or not _relevante(texto, termos) or _EVITAR.search(info.get("title", "")):
+        # todas as palavras da busca no TÍTULO (as keywords da NASA são soltas demais)
+        if (not nasa_id or not _todos_no_titulo(titulo, termos)
+                or _EVITAR.search(titulo) or _EVITAR_NASA.search(texto)):
             continue
         with _trava_reais:
             if nasa_id in _reais_usadas:
@@ -269,6 +306,11 @@ def _imagem_nasa(prompt: str, destino: Path, busca: str | None = None) -> Path:
             continue
         imagem, tipo = _baixar(link.replace("http://", "https://"))
         if not tipo.startswith("image/") or len(imagem) < 30_000:
+            continue
+        checagens += 1
+        if not _aprovada(imagem, prompt, busca):
+            if checagens >= MAX_CHECAGENS:
+                break
             continue
         destino.write_bytes(imagem)
         print(f"[midia] NASA: {info.get('title')} para '{busca}'")
@@ -458,8 +500,13 @@ def _narracao_gemini(texto: str, destino: Path, estilo: str | None = None) -> li
             w.setsampwidth(2)
             w.setframerate(24000)
             w.writeframes(bruto)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav),
-                    "-c:a", "libmp3lame", "-b:a", "160k", str(destino)], check=True)
+    # o Gemini às vezes faz pausas dramáticas de mais de 1 s (o público sai nessa hora):
+    # pausas acima de 0,45 s viram 0,3 s
+    encurtar = ("silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:"
+                "stop_duration=0.45:stop_threshold=-40dB:stop_silence=0.3")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", encurtar,
+                    "-c:a", "libmp3lame", "-b:a", "160k", "-ar", "48000", str(destino)],
+                   check=True)
     return _tempos_por_audio(destino, texto)
 
 
