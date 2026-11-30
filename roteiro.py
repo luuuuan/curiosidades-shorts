@@ -63,7 +63,9 @@ FORMATOS = [
     "FATO ÚNICO: um fato surpreendente explicado do gancho ao porquê.",
     "3 FATOS: três curiosidades curtas sobre o mesmo assunto, da menos para a mais chocante.",
     "MITO OU VERDADE: uma crença popular, o suspense e a resposta com o fato real.",
-    "E SE...: o que aconteceria se algo mudasse, usando só ciência real e bem aceita.",
+    "E SE...: o que aconteceria se algo mudasse, usando só o consenso científico. Diga o PRAZO "
+    "real de cada efeito (horas, séculos, milhões de anos) e nada de exagero dramático como "
+    "'colapso total' ou 'caos imediato'.",
     "ORIGEM: de onde veio algo do dia a dia (palavra, objeto, costume) — história verificada.",
     "COMPARAÇÃO: dois números ou tamanhos reais comparados de um jeito visual e surpreendente.",
 ]
@@ -168,7 +170,7 @@ def extrair_regra(feedback: str) -> str | None:
 
 def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
                   anterior: dict | None = None, feedback: str | None = None,
-                  tentativas: int = 5) -> dict:
+                  tentativas: int = 6) -> dict:
     if anterior:
         titulos_anteriores = [t for t in titulos_anteriores if t != anterior.get("titulo")]
     anteriores = "\n".join(f"- {t}" for t in titulos_anteriores) or "(nenhum ainda)"
@@ -179,7 +181,14 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
     print(f"[roteiro] formato: {formato.split(':')[0]}")
     ultimo_erro = None
     correcao = ""
+    reprovacoes = 0
     for n in range(1, tentativas + 1):
+        # formato que caiu 2x na checagem de fatos é trocado (exceto ao refazer um vídeo)
+        if reprovacoes == 2 and not anterior:
+            formato = random.choice([f for f in FORMATOS if f != formato])
+            print(f"[roteiro] trocando para o formato: {formato.split(':')[0]}")
+            correcao = ""
+            reprovacoes = 0
         try:
             roteiro = _perguntar(
                 PROMPT_ROTEIRO.format(anteriores=anteriores, extras=extras, formato=formato) + correcao
@@ -192,6 +201,7 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
                 roteiro["formato"] = formato.split(":")[0]
                 print(f"[roteiro] aprovado: {roteiro['titulo']}")
                 return roteiro
+            reprovacoes += 1
             ultimo_erro = f"reprovado na checagem: {checagem.get('problemas')}"
             correcao = (
                 "\n\nATENÇÃO: o roteiro anterior foi reprovado na checagem de fatos por isto: "
