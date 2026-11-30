@@ -98,7 +98,8 @@ def _tempo_ass(s: float) -> str:
 
 
 def gerar_legenda(palavras: list[tuple], destino: Path, max_palavras: int = 3,
-                  margem: int = 620, titulo: str | None = None) -> Path:
+                  margem: int = 620, titulo: str | None = None,
+                  titulo_inicio: float = 0.0) -> Path:
     """Legenda estilo Shorts: blocos curtos, caixa alta, contorno grosso."""
     cabecalho = f"""[Script Info]
 ScriptType: v4.00+
@@ -145,14 +146,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             )
     if titulo and palavras:
         fim_video = palavras[-1][2] + 0.5
-        linhas.append(f"Dialogue: 1,{_tempo_ass(0)},{_tempo_ass(fim_video)},Titulo,,0,0,0,,"
+        linhas.append(f"Dialogue: 1,{_tempo_ass(titulo_inicio)},{_tempo_ass(fim_video)},Titulo,,0,0,0,,"
                       f"{limpo(titulo)}")
     destino.write_text(cabecalho + "\n".join(linhas) + "\n", encoding="utf-8")
     return destino
 
 
 def montar_video(visuais: list[Path], duracoes: list[float], audio: Path,
-                 legenda: Path, destino: Path, pasta: Path, marca: bool = True) -> Path:
+                 legenda: Path, destino: Path, pasta: Path, marca: bool = True,
+                 capa: Path | None = None, capa_segundos: float = 0.4) -> Path:
     n = len(visuais)
     clipes = []
     for i, (vis, seg) in enumerate(zip(visuais, duracoes)):
@@ -184,13 +186,23 @@ def montar_video(visuais: list[Path], duracoes: list[float], audio: Path,
 
     entradas += ["-i", str(audio)]
     idx = n + 1
+    if capa and capa.exists():
+        # a capa fica no respiro antes da 1ª fala: vira a capa padrão no Facebook/TikTok
+        entradas += ["-loop", "1", "-t", f"{capa_segundos:.2f}", "-i", str(capa)]
+        partes.append(f"[{idx}:v]scale={LARGURA}:{ALTURA},setsar=1,format=yuv420p[capa]")
+        partes.append(f"[leg][capa]overlay=0:0:eof_action=pass:"
+                      f"enable='lt(t,{capa_segundos:.2f})'[leg2]")
+        atual_leg = "[leg2]"
+        idx += 1
+    else:
+        atual_leg = "[leg]"
     if marca and LOGO.exists():
         entradas += ["-i", str(LOGO)]
         partes.append(f"[{idx}:v]scale=260:-1,format=rgba,colorchannelmixer=aa=0.92[logo]")
-        partes.append("[leg][logo]overlay=30:110[final]")
+        partes.append(f"{atual_leg}[logo]overlay=30:110[final]")
         idx += 1
     else:
-        partes.append("[leg]null[final]")
+        partes.append(f"{atual_leg}null[final]")
 
     musicas = sorted(PASTA_MUSICA.glob("*.mp3")) if PASTA_MUSICA.exists() else []
     if musicas:
