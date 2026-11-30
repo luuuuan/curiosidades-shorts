@@ -180,6 +180,20 @@ resposta dispara a revisão na hora.
 **Limite do YouTube:** a cota padrão da API (10.000 unidades/dia) dá uns 6 uploads por dia.
 Começar com 1 ou 2 por dia é o ideal até ver o que performa.
 
+## Facebook e TikTok
+
+Quando você toca em **Aprovar**, depois do YouTube o robô:
+
+- **Facebook:** posta o vídeo como **Reel** na Página pelo Windsor.ai. Precisa:
+  1. No Windsor: **Settings → API Access**, copie a chave e salve no GitHub como secret
+     `WINDSOR_API_KEY`.
+  2. No Windsor: ligue as ações de escrita em **onboard.windsor.ai/app/team-management**.
+  3. (Opcional) variável `WINDSOR_FACEBOOK_ID` se a Página mudar.
+  O Facebook baixa o vídeo de um link público: o vídeo aprovado fica guardado na Release
+  **videos** do repositório. Se der erro, a mensagem vem com **🔁 Tentar de novo**.
+- **TikTok:** te manda a legenda pronta pra copiar. A API do TikTok (direto ou pelo Windsor)
+  só publica como **privado** até o app ser aprovado pelo TikTok, então o post é pelo app.
+
 ## Alternativa: Render
 O `Dockerfile` e o `render.yaml` continuam na pasta, caso prefira rodar como Cron Job no
 Render (pago, mínimo de US$ 1/mês). Ele está configurado só para o modo sem aprovação;

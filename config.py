@@ -127,6 +127,14 @@ YT_PRIVACY = _env("YT_PRIVACY", "public")  # public | unlisted | private
 YT2_REFRESH_TOKEN = _env("YT2_REFRESH_TOKEN", "")
 YOUTUBE2_OK = bool(YT_CLIENT_ID and YT_CLIENT_SECRET and YT2_REFRESH_TOKEN)
 CANAL1_NOME = _env("CANAL1_NOME", "Curiosidades")
+
+# Windsor.ai: posta o Reel no Facebook quando você aprova (chave em Settings → API Access).
+# WINDSOR_FACEBOOK_ID é o número da Página no Windsor. Vazio = não posta no Facebook.
+WINDSOR_API_KEY = _env("WINDSOR_API_KEY", "")
+WINDSOR_FACEBOOK_ID = _env("WINDSOR_FACEBOOK_ID", "679734935217167")  # Página do Mundo Curioso
+# No GitHub Actions estes dois já existem (o vídeo vira link público numa Release)
+GITHUB_TOKEN = _env("GITHUB_TOKEN", "")
+GITHUB_REPOSITORY = _env("GITHUB_REPOSITORY", "")
 CANAL2_NOME = _env("CANAL2_NOME", "Cortes")
 
 # Cortes: temas buscados no YouTube (só vídeos Creative Commons) e quantos cortes por vídeo
