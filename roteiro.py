@@ -50,6 +50,8 @@ Regras:
   vale só para o prompt_imagem, que é gerado por IA.)
 - "fonte": de onde vem o fato, de um jeito que dê para conferir (instituição, estudo com
   revista e ano, enciclopédia, museu). Ex.: 'Estudo da PNAS (2022), Universidade de Hong Kong'.
+  Seja específico: 'NASA' ou 'estudos científicos' sozinhos não servem; diga QUAL página,
+  missão, artigo ou verbete.
   Se você não consegue citar uma fonte real e específica, escolha outro fato. Nunca invente.
 - Dentro dos textos, use aspas simples (') em vez de aspas duplas.
 
@@ -90,11 +92,13 @@ PROMPT_CHECAGEM = """Você é um checador de fatos rigoroso. Verifique se TODAS 
 roteiro abaixo são verdadeiras, precisas e bem estabelecidas (sem exagero, sem número errado,
 sem mito popular apresentado como fato).
 
-Confira frase por frase, principalmente números, comparações ('quase o mesmo que', 'maior
-que', 'o único') e superlativos. Arredondar é aceitável; mudar a conclusão não é (ex.: dizer
+Confira frase por frase, principalmente números, PRAZOS ('em poucas horas', 'em séculos',
+'em milhões de anos'), comparações ('quase o mesmo que', 'maior que', 'o único') e
+superlativos. Prazo errado é ERRO (ex.: dizer que algo leva séculos quando leva milhões de
+anos). Arredondar é aceitável; mudar a conclusão não é (ex.: dizer
 'pesam quase o mesmo' quando o estudo diz 20% é ERRO). Confira também se a "fonte" existe de
-verdade e se ela sustenta o que a narração diz. Fonte vaga ('cientistas dizem'), inventada ou
-que diz outra coisa = reprovar.
+verdade e se ela sustenta o que a narração diz. Fonte vaga ('cientistas dizem', 'estudo da
+NASA' sem dizer qual), inventada ou que diz outra coisa = reprovar.
 
 Roteiro:
 {roteiro}

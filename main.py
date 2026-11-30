@@ -25,6 +25,7 @@ from roteiro import extrair_regra, gerar_roteiro
 from video import duracao, gerar_legenda, montar_video, tempos_das_cenas
 
 PAUSA_INICIO, PAUSA_FIM = 0.4, 1.0  # respiro antes da 1ª fala e depois da última (s)
+DURACAO_MINIMA = 61.0  # o TikTok só paga vídeo com mais de 1 minuto
 
 
 # ------------------------------------------------------------------ produção
@@ -51,9 +52,14 @@ def produzir(pasta: Path, titulos: list[str], anterior: dict | None = None,
     palavras = gerar_narracao(texto, audio, roteiro.get("estilo_voz"))
     # respiro: um pouco de silêncio antes da 1ª fala e depois da última
     com_pausa = pasta / "narracao_pausa.mp3"
+    # se a fala ficou um pouco curta, a última imagem segura mais um pouco (com a música)
+    # para o vídeo não ficar abaixo de 1 minuto
+    pausa_fim = min(max(PAUSA_FIM, DURACAO_MINIMA - PAUSA_INICIO - duracao(audio)), 8.0)
+    if pausa_fim > 4:
+        print(f"[main] aviso: narração curta, o final vai segurar {pausa_fim:.1f}s")
     subprocess.run(
         ["ffmpeg", "-y", "-v", "error", "-i", str(audio),
-         "-af", f"adelay={int(PAUSA_INICIO * 1000)}:all=1,apad=pad_dur={PAUSA_FIM}",
+         "-af", f"adelay={int(PAUSA_INICIO * 1000)}:all=1,apad=pad_dur={pausa_fim:.2f}",
          str(com_pausa)], check=True,
     )
     audio = com_pausa

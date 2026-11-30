@@ -91,3 +91,48 @@ def texto(prompt: str, json_saida: bool = True, voltas: int = 2,
             print("[gemini] todos os modelos falharam; esperando 60s pra tentar de novo")
             time.sleep(60)
     raise GeminiErro(f"Nenhum modelo do Gemini respondeu. Último erro: {ultimo}")
+
+
+PROMPT_IMAGEM = """Esta imagem vai ilustrar uma cena de um vídeo curto de curiosidades.
+Cena desejada: {prompt}
+Palavras-chave: {busca}
+
+Aprove SOMENTE se as três coisas forem verdade:
+1. Mostra claramente o assunto da cena (não basta ser do mesmo tema geral).
+2. É uma foto ou ilustração bonita de se ver. Reprove gráfico, diagrama, mapa, tabela,
+   captura de tela, documento, foto de laboratório/equipamento ou imagem com texto grande.
+3. Não aparece rosto de pessoa real reconhecível. Exceção: a cena pede uma figura histórica
+   já falecida pelo nome e a imagem é dela.
+
+Responda SOMENTE com JSON: {{"serve": true ou false, "motivo": "curto"}}"""
+
+
+def imagem_serve(imagem: bytes, prompt: str, busca: str) -> tuple[bool, str]:
+    """Pergunta ao Gemini (modelos de GEMINI_MODEL) se a imagem serve para a cena."""
+    import base64
+    import subprocess
+
+    # reduz para 512 px antes de mandar: mais rápido e gasta menos cota
+    pequena = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", "pipe:0", "-vf", "scale=512:-2", "-frames:v", "1",
+         "-f", "image2", "-c:v", "mjpeg", "-q:v", "5", "pipe:1"],
+        input=imagem, capture_output=True, check=True,
+    ).stdout
+    corpo = {
+        "contents": [{"role": "user", "parts": [
+            {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(pequena).decode()}},
+            {"text": PROMPT_IMAGEM.format(prompt=prompt, busca=busca)},
+        ]}],
+        "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
+    }
+    ultimo = None
+    for modelo in [m.strip() for m in config.GEMINI_MODEL.split(",") if m.strip()]:
+        try:
+            dados = post(f"models/{modelo}:generateContent", corpo, timeout=60, tentativas=1)
+            texto = "".join(p.get("text", "") for p in dados["candidates"][0]["content"]["parts"]
+                            if not p.get("thought"))
+            r = json.loads(texto[texto.find("{"): texto.rfind("}") + 1])
+            return bool(r.get("serve")), str(r.get("motivo", ""))
+        except (GeminiErro, KeyError, IndexError, ValueError) as e:
+            ultimo = e
+    raise GeminiErro(f"Nenhum modelo conferiu a imagem: {ultimo}")
