@@ -1,0 +1,56 @@
+{
+  "tema": "Comparação entre a velocidade da luz e a velocidade do som",
+  "titulo": "A luz é tão rápida que daria sete voltas na Terra num piscar de olhos",
+  "descricao": "Descubra a diferença impressionante entre a velocidade da luz e do som através de uma comparação surpreendente com o nosso planeta.",
+  "tags": [
+    "shorts",
+    "ciencia",
+    "curiosidades",
+    "fisica",
+    "universo"
+  ],
+  "estilo_voz": "dynamic, fast-paced, curious and engaging human tone",
+  "cenas": [
+    {
+      "narracao": "A luz viaja tão rápido que daria sete voltas na Terra em um único segundo.",
+      "visual": "video",
+      "prompt_imagem": "Vertical cinematic shot of planet earth from space with bright light beams wrapping around it, highly detailed, photorealistic.",
+      "busca": "earth from space"
+    },
+    {
+      "narracao": "Para cobrir essa mesma distância, o som levaria mais de trinta horas ininterruptas.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic shot of sound waves rippling across a dark cosmic background, highly detailed, photorealistic.",
+      "busca": "sound waves physics"
+    },
+    {
+      "narracao": "Isso significa que a luz é quase um milhão de vezes mais rápida que o som.",
+      "visual": "video",
+      "prompt_imagem": "Vertical cinematic shot of lightning striking rapidly through clouds at night, highly detailed, photorealistic.",
+      "busca": "lightning strike night"
+    },
+    {
+      "narracao": "É por essa enorme diferença que você vê o raio bem antes de escutar o trovão.",
+      "visual": "video",
+      "prompt_imagem": "Vertical cinematic shot of a powerful thunderstorm over a dark ocean, highly detailed, photorealistic.",
+      "busca": "ocean thunderstorm night"
+    },
+    {
+      "narracao": "Se o som viajasse na velocidade da luz, ouviríamos fogos de artifício no mesmo instante do clarão.",
+      "visual": "video",
+      "prompt_imagem": "Vertical cinematic shot of colorful fireworks exploding in the night sky, highly detailed, photorealistic.",
+      "busca": "colorful fireworks sky"
+    },
+    {
+      "narracao": "Essa desproporção cósmica governa todos os fenômenos estrondosos que observamos no nosso cotidiano.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic shot of starry night sky with glowing constellations, highly detailed, photorealistic.",
+      "busca": "starry night sky"
+    }
+  ],
+  "formato": "COMPARAÇÃO",
+  "creditos": [
+    "Maxime Raynal from France (CC BY 2.0), via Wikimedia Commons",
+    "File:FA-18 Hornet breaking sound barrier (7 July 1999) - fil (CC BY-SA 3.0), via Wikimedia Commons"
+  ]
+}
