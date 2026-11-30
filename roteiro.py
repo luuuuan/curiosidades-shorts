@@ -15,9 +15,9 @@ Regras:
 - Evite saúde/medicina, política, religião, tragédias recentes e pessoas reais vivas.
 - Varie a área: ciência, animais, espaço, história, geografia, corpo humano (sem conselho
   médico), tecnologia, idiomas, comida, objetos do dia a dia.
-- TAMANHO: narração total entre 155 e 185 palavras (uns 62 a 70 segundos: o vídeo PRECISA
-  passar de 1 minuto). A cena 1 (gancho) é curta, e CADA UMA das outras cenas tem de 12 a 17
-  palavras (uma ideia por cena). Conte antes de responder: menos de 155 palavras no total é
+- TAMANHO: narração total entre 130 e 150 palavras (uns 62 a 70 segundos: o vídeo PRECISA
+  passar de 1 minuto). A cena 1 (gancho) é curta, e CADA UMA das outras cenas tem de 11 a 15
+  palavras (uma ideia por cena). Conte antes de responder: menos de 125 palavras no total é
   rejeitado. Para render 1 minuto sem enrolar, aprofunde: o porquê, um número concreto, uma
   comparação do dia a dia e um detalhe que quase ninguém conhece.
 - FORMATO deste vídeo: {formato}
@@ -32,7 +32,7 @@ Regras:
   detalhe surpreendente). NUNCA repita no final palavras, frases ou a ideia do gancho, e não
   termine com reticências. NÃO termine pedindo para seguir, curtir ou comentar.
 - Linguagem falada, frases curtas, sem emoji, sem hashtag na narração.
-- Entre 10 e 14 cenas (a imagem troca a cada 4 a 6 segundos, ritmo rápido). Cada cena tem a narração e um prompt de imagem EM INGLÊS: imagem vertical,
+- Entre 10 e 13 cenas (a imagem troca a cada 4 a 6 segundos, ritmo rápido). Cada cena tem a narração e um prompt de imagem EM INGLÊS: imagem vertical,
   cinematográfica, detalhada, SEM texto escrito, sem logotipos, sem pessoas famosas.
 - Em cada cena escolha o "visual":
   "video" SÓ quando uma filmagem real mostra exatamente o que a frase diz (ex.: a frase fala de
@@ -73,9 +73,10 @@ Responda SOMENTE com JSON válido neste formato:
   ]
 }}"""
 
-# ~155-185 palavras = 62 a 70 s de narração (o TikTok só paga vídeo com mais de 1 minuto).
-# A validação aceita uma folga em volta.
-MIN_PALAVRAS, MAX_PALAVRAS = 140, 210
+# Medido no vídeo da Lua: 144 palavras = 69,8 s com a voz do Gemini (~2,1 palavras/s).
+# Alvo de 130-150 palavras = 62 a 70 s (o TikTok só paga vídeo com mais de 1 minuto).
+# A validação aceita uma folga; se faltar pouco, o main.py segura a última imagem até 61 s.
+MIN_PALAVRAS, MAX_PALAVRAS = 118, 180
 
 FORMATOS = [
     "FATO ÚNICO: um fato surpreendente explicado do gancho ao porquê.",
@@ -153,7 +154,7 @@ def _validar(r: dict) -> None:
         if campo not in r:
             raise ValueError(f"Roteiro sem o campo {campo}")
     if not 9 <= len(r["cenas"]) <= 15:
-        raise ValueError(f"{len(r['cenas'])} cenas (esperado 10 a 14)")
+        raise ValueError(f"{len(r['cenas'])} cenas (esperado 10 a 13)")
     palavras = sum(len(c["narracao"].split()) for c in r["cenas"])
     if not MIN_PALAVRAS <= palavras <= MAX_PALAVRAS:
         raise ValueError(f"Narração com {palavras} palavras")
@@ -166,6 +167,40 @@ def _validar(r: dict) -> None:
     for proibido in ("você sabia", "voce sabia", "olá", "ola,", "hoje", "neste vídeo", "vamos"):
         if inicio.startswith(proibido):
             raise ValueError(f"Gancho começa com '{proibido}'")
+
+
+PROMPT_EXPANDIR = """O roteiro abaixo ficou curto: {palavras} palavras, e precisa de 130 a 150
+(o vídeo tem de passar de 1 minuto). Aumente SEM mudar o tema nem os fatos que já estão lá:
+acrescente 1 a 3 cenas com detalhes VERDADEIROS e conferíveis (o porquê, um número concreto,
+uma comparação do dia a dia) e, se precisar, alongue um pouco as cenas existentes. Mantenha o
+gancho, o final de impacto, os mesmos campos e o mesmo formato JSON. Cada cena nova precisa de
+narracao, visual, prompt_imagem e busca.
+
+Roteiro:
+{roteiro}
+
+Responda SOMENTE com o JSON completo do roteiro aumentado."""
+
+
+def _completar_se_curto(roteiro: dict) -> dict:
+    """Se faltou pouco texto, pede para aumentar este roteiro em vez de jogar fora e
+    escrever outro do zero (é o que mais falhava)."""
+    try:
+        palavras = sum(len(c["narracao"].split()) for c in roteiro["cenas"])
+    except (KeyError, TypeError):
+        return roteiro
+    if palavras >= MIN_PALAVRAS or palavras < 50:
+        return roteiro
+    print(f"[roteiro] {palavras} palavras: pedindo para aumentar este mesmo roteiro")
+    try:
+        maior = _perguntar(PROMPT_EXPANDIR.format(
+            palavras=palavras, roteiro=json.dumps(roteiro, ensure_ascii=False)))
+    except Exception as e:  # noqa: BLE001
+        print(f"[roteiro] não consegui aumentar ({e})")
+        return roteiro
+    for campo in ("tema", "titulo", "descricao", "fonte", "tags", "estilo_voz"):
+        maior.setdefault(campo, roteiro.get(campo))
+    return maior
 
 
 def _extras(diretrizes: str, anterior: dict | None, feedback: str | None) -> str:
@@ -228,6 +263,7 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
             roteiro = _perguntar(
                 PROMPT_ROTEIRO.format(anteriores=anteriores, extras=extras, formato=formato) + correcao
             )
+            roteiro = _completar_se_curto(roteiro)
             _validar(roteiro)
             checagem = _perguntar(
                 PROMPT_CHECAGEM.format(roteiro=json.dumps(roteiro, ensure_ascii=False)),
@@ -248,15 +284,15 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
             if ultimo_erro.startswith("Narração"):
                 correcao = (
                     f"\n\nATENÇÃO: a versão anterior saiu com {ultimo_erro.split()[2]} palavras. "
-                    "A narração TOTAL (somando todas as cenas) precisa ter entre 155 e 185 "
+                    "A narração TOTAL (somando todas as cenas) precisa ter entre 130 e 150 "
                     "palavras, para o vídeo passar de 1 minuto. Mantenha o gancho curto, mas "
-                    "escreva 9 a 13 cenas depois dele com 12 a 17 palavras CADA, em 10 a 14 "
+                    "escreva 9 a 12 cenas depois dele com 11 a 15 palavras CADA, em 10 a 13 "
                     "cenas no total.\n"
                 )
             elif "cenas (esperado" in ultimo_erro:
                 correcao = (
                     f"\n\nATENÇÃO: a versão anterior saiu com {ultimo_erro.split()[0]} cenas. "
-                    "Escreva entre 10 e 14 cenas, com 155 a 185 palavras no total.\n"
+                    "Escreva entre 10 e 13 cenas, com 130 a 150 palavras no total.\n"
                 )
             elif ultimo_erro.startswith("Gancho"):
                 correcao = (
