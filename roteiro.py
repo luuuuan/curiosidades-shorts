@@ -24,9 +24,9 @@ Regras:
   Bons exemplos: 'Existe um animal que nunca morre de velhice.' / 'O Brasil já teve dois
   imperadores e nenhum nasceu aqui.'
 - Cada cena seguinte traz uma informação nova que aumenta a curiosidade; nada de repetir.
-- FINAL EM LOOP: a última frase deve emendar naturalmente com a primeira, como se o vídeo
-  recomeçasse (ex.: termina com '...e é por isso que' e o gancho completa a ideia). NÃO
-  termine pedindo para seguir, curtir ou comentar.
+- FINAL: termine com uma frase curta de impacto que FECHA a história (uma conclusão ou um
+  detalhe surpreendente). NUNCA repita no final palavras, frases ou a ideia do gancho, e não
+  termine com reticências. NÃO termine pedindo para seguir, curtir ou comentar.
 - Linguagem falada, frases curtas, sem emoji, sem hashtag na narração.
 - Entre 6 e 8 cenas (a imagem troca a cada 3 a 5 segundos, ritmo rápido). Cada cena tem a narração e um prompt de imagem EM INGLÊS: imagem vertical,
   cinematográfica, detalhada, SEM texto escrito, sem logotipos, sem pessoas famosas.

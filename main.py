@@ -10,6 +10,7 @@ Com DRY_RUN=true, "gerar" só salva o vídeo na pasta saida/.
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import traceback
@@ -22,6 +23,8 @@ import midia
 from midia import gerar_narracao
 from roteiro import extrair_regra, gerar_roteiro
 from video import duracao, gerar_legenda, montar_video, tempos_das_cenas
+
+PAUSA_INICIO, PAUSA_FIM = 0.4, 1.0  # respiro antes da 1ª fala e depois da última (s)
 
 
 # ------------------------------------------------------------------ produção
@@ -43,6 +46,15 @@ def produzir(pasta: Path, titulos: list[str], anterior: dict | None = None,
     texto = " ".join(c["narracao"].strip() for c in cenas)
     audio = pasta / "narracao.mp3"
     palavras = gerar_narracao(texto, audio, roteiro.get("estilo_voz"))
+    # respiro: um pouco de silêncio antes da 1ª fala e depois da última
+    com_pausa = pasta / "narracao_pausa.mp3"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-i", str(audio),
+         "-af", f"adelay={int(PAUSA_INICIO * 1000)}:all=1,apad=pad_dur={PAUSA_FIM}",
+         str(com_pausa)], check=True,
+    )
+    audio = com_pausa
+    palavras = [(w, a + PAUSA_INICIO, b + PAUSA_INICIO) for w, a, b in palavras]
     total = duracao(audio)
     print(f"[main] narração com {total:.1f}s")
 
