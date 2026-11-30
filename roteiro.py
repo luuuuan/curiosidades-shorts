@@ -31,10 +31,15 @@ Regras:
 - Entre 6 e 8 cenas (a imagem troca a cada 3 a 5 segundos, ritmo rápido). Cada cena tem a narração e um prompt de imagem EM INGLÊS: imagem vertical,
   cinematográfica, detalhada, SEM texto escrito, sem logotipos, sem pessoas famosas.
 - Em cada cena escolha o "visual":
-  "video" quando dá para mostrar com uma filmagem real e genérica de banco de vídeos
-  (natureza, animais, oceano, espaço, cidade, comida, pessoas fazendo algo comum, objetos);
-  "imagem" quando a cena é específica demais, histórica, impossível de filmar ou precisa de
-  ilustração. Use "video" em pelo menos metade das cenas quando o tema permitir.
+  "video" SÓ quando uma filmagem real mostra exatamente o que a frase diz (ex.: a frase fala de
+  tubarões -> filmagem de tubarão nadando). Bom para animais, natureza, espaço, cidades, comida,
+  objetos do dia a dia.
+  "imagem" para tudo que é histórico, antigo, abstrato, específico demais ou impossível de
+  filmar (ex.: soldados persas, um imperador, uma ideia, uma estatística).
+  Na dúvida, use "imagem": clipe que não combina com a fala estraga o vídeo.
+- "busca": 2 ou 3 palavras em inglês do OBJETO principal que aparece na tela, bem concreto
+  (ex.: 'high heel shoes', 'great white shark', 'night city aerial'). Nada abstrato como
+  'power', 'trend' ou 'history'.
 - Dentro dos textos, use aspas simples (') em vez de aspas duplas.
 
 NÃO repita nenhum destes temas já publicados:

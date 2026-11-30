@@ -11,6 +11,7 @@ import json
 import random
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 import config
@@ -121,7 +122,8 @@ def baixar_fonte(fonte: dict, pasta: Path) -> Path:
         return Path(fonte["arquivo"])
     destino = pasta / "fonte.mp4"
     r = subprocess.run(
-        ["yt-dlp", "-q", "--no-warnings", "--no-playlist",
+        # roda pelo próprio Python: funciona mesmo se o yt-dlp.exe não estiver no PATH
+        [sys.executable, "-m", "yt_dlp", "-q", "--no-warnings", "--no-playlist",
          "-f", "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b",
          "--merge-output-format", "mp4", "-o", str(destino), fonte["url"]],
         capture_output=True, text=True,

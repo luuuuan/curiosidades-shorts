@@ -176,10 +176,11 @@ def buscar_clipe(busca: str, destino: Path) -> Path:
         livres = [h for h in hits if h["id"] not in _pixabay_usados]
         if not livres:
             raise RuntimeError(f"Pixabay sem clipe para '{busca}'")
-        # prefere clipes em pé (ficam melhores em 9:16) e depois os mais bem avaliados
-        livres.sort(key=lambda h: (h["videos"]["medium"]["height"] < h["videos"]["medium"]["width"],
-                                   -h.get("likes", 0)))
-        hit = random.choice(livres[:4])
+        # a ordem do Pixabay já é por relevância: fica entre os 3 primeiros,
+        # preferindo os em pé (ficam melhores em 9:16)
+        topo = livres[:3]
+        em_pe = [h for h in topo if h["videos"]["medium"]["height"] > h["videos"]["medium"]["width"]]
+        hit = random.choice(em_pe or topo)
         _pixabay_usados.add(hit["id"])
     versoes = hit["videos"]
     escolha = next((versoes[k] for k in ("large", "medium", "small")
