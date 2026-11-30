@@ -155,6 +155,121 @@ def _imagem_pexels(prompt: str, destino: Path, busca: str | None = None) -> Path
     return destino
 
 
+# ------------------------------------------------- imagens reais do tema (grátis, sem chave)
+# Créditos das imagens com licença que pede atribuição (vão para a descrição do vídeo)
+creditos: list[str] = []
+_reais_usadas: set[str] = set()
+_trava_reais = __import__("threading").Lock()
+_UA_WIKI = "curiosidades-shorts/1.0 (https://github.com/luuuuan/curiosidades-shorts)"
+# arquivos que quase nunca ficam bons como cena de vídeo
+_EVITAR = re.compile(r"\b(map|mapa|flag|logo|coat of arms|diagram|chart|graph|signature|icon|"
+                     r"seal|stamp|banknote|coin|plan|scheme|svg|text|page|document)\b", re.I)
+_LICENCAS_LIVRES = re.compile(r"^(public domain|pd|cc0|cc by(-sa)? [\d.]+|cc by(-sa)?)", re.I)
+
+
+def _nao_achou(msg: str) -> RuntimeError:
+    """Erro de "não tem foto": não adianta tentar de novo, passa direto pra próxima fonte."""
+    erro = RuntimeError(msg)
+    erro.code = 404
+    return erro
+
+
+def _termos(busca: str) -> list[str]:
+    return [t for t in re.findall(r"[a-z]+", busca.lower()) if len(t) > 2]
+
+
+def _relevante(texto: str, termos: list[str]) -> bool:
+    """Pelo menos metade das palavras da busca aparecem no título/descrição do arquivo."""
+    texto = texto.lower()
+    acertos = sum(1 for t in termos if t in texto)
+    return bool(termos) and acertos >= max(1, (len(termos) + 1) // 2)
+
+
+def _sem_html(texto: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", texto or "")).strip()
+
+
+def _imagem_wikimedia(prompt: str, destino: Path, busca: str | None = None) -> Path:
+    """Foto real do Wikimedia Commons (acervo da Wikipédia), só com licença livre."""
+    import json
+
+    if not busca:
+        raise _nao_achou("cena sem 'busca'")
+    termos = _termos(busca)
+    url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
+        "action": "query", "format": "json", "generator": "search",
+        "gsrsearch": f"filetype:bitmap {busca}", "gsrnamespace": 6, "gsrlimit": 25,
+        "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1440,
+    })
+    dados, _ = _baixar(url, {"User-Agent": _UA_WIKI}, timeout=30)
+    paginas = sorted((json.loads(dados).get("query") or {}).get("pages", {}).values(),
+                     key=lambda p: p.get("index", 999))
+    for p in paginas:
+        info = (p.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata") or {}
+        titulo = p.get("title", "")
+        licenca = _sem_html((meta.get("LicenseShortName") or {}).get("value", ""))
+        descricao = _sem_html((meta.get("ImageDescription") or {}).get("value", ""))[:300]
+        if (info.get("mime") not in ("image/jpeg", "image/png")
+                or min(info.get("width", 0), info.get("height", 0)) < 900
+                or _EVITAR.search(titulo)
+                or not _LICENCAS_LIVRES.match(licenca)
+                or not _relevante(f"{titulo} {descricao}", termos)):
+            continue
+        with _trava_reais:
+            if titulo in _reais_usadas:
+                continue
+            _reais_usadas.add(titulo)
+        imagem, tipo = _baixar(info.get("thumburl") or info["url"], {"User-Agent": _UA_WIKI})
+        if not tipo.startswith("image/"):
+            continue
+        destino.write_bytes(imagem)
+        if not re.match(r"^(public domain|pd|cc0)", licenca, re.I):
+            autor = _sem_html((meta.get("Artist") or {}).get("value", "")) or "autor desconhecido"
+            with _trava_reais:
+                creditos.append(f"{autor[:60]} ({licenca}), via Wikimedia Commons")
+        print(f"[midia] Wikimedia: {titulo} [{licenca}] para '{busca}'")
+        return destino
+    raise _nao_achou(f"Wikimedia sem foto boa para '{busca}'")
+
+
+def _imagem_nasa(prompt: str, destino: Path, busca: str | None = None) -> Path:
+    """Foto da NASA (domínio público). Só serve para temas de espaço; nos outros não acha nada."""
+    import json
+
+    if not busca:
+        raise _nao_achou("cena sem 'busca'")
+    termos = _termos(busca)
+    url = "https://images-api.nasa.gov/search?" + urllib.parse.urlencode(
+        {"q": busca, "media_type": "image", "page_size": 25})
+    dados, _ = _baixar(url, timeout=30)
+    for item in (json.loads(dados).get("collection") or {}).get("items", []):
+        info = (item.get("data") or [{}])[0]
+        texto = f"{info.get('title', '')} {' '.join(info.get('keywords') or [])}"
+        nasa_id = info.get("nasa_id", "")
+        if not nasa_id or not _relevante(texto, termos) or _EVITAR.search(info.get("title", "")):
+            continue
+        with _trava_reais:
+            if nasa_id in _reais_usadas:
+                continue
+            _reais_usadas.add(nasa_id)
+        # versão grande da foto (a lista traz só a miniatura)
+        arquivos, _ = _baixar(f"https://images-api.nasa.gov/asset/{urllib.parse.quote(nasa_id)}",
+                              timeout=30)
+        links = [i["href"] for i in json.loads(arquivos)["collection"]["items"]]
+        link = next((l for sufixo in ("~large.jpg", "~medium.jpg", "~orig.jpg")
+                     for l in links if l.endswith(sufixo)), None)
+        if not link:
+            continue
+        imagem, tipo = _baixar(link.replace("http://", "https://"))
+        if not tipo.startswith("image/") or len(imagem) < 30_000:
+            continue
+        destino.write_bytes(imagem)
+        print(f"[midia] NASA: {info.get('title')} para '{busca}'")
+        return destino
+    raise _nao_achou(f"NASA sem foto para '{busca}'")
+
+
 # ---------------------------------------------------------------- clipes de vídeo
 _pixabay_usados: set = set()
 _trava_pixabay = __import__("threading").Lock()
@@ -210,6 +325,8 @@ def visual_da_cena(cena: dict, pasta: Path, n: int) -> Path:
 
 def _provedores_imagem() -> list:
     disponiveis = {
+        "nasa": (_imagem_nasa, True),
+        "wikimedia": (_imagem_wikimedia, True),
         "cloudflare": (_imagem_cloudflare, bool(config.CLOUDFLARE_ACCOUNT_ID and config.CLOUDFLARE_API_TOKEN)),
         "pexels": (_imagem_pexels, bool(config.PEXELS_API_KEY)),
         "openai": (lambda p, d, b=None: _imagem_openai(p, d), bool(config.OPENAI_API_KEY)),
