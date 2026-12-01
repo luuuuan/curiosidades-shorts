@@ -1,0 +1,91 @@
+{
+  "tema": "A cor original da Estátua da Liberdade",
+  "titulo": "A Estátua da Liberdade já foi marrom?",
+  "descricao": "Muitos acham que a Estátua da Liberdade nasceu verde, mas ela era totalmente marrom de cobre brilhante. A cor mudou devido à oxidação ao longo dos anos.",
+  "fonte": "National Park Service (U.S. Department of the Interior), arquivo histórico oficial sobre a construção e restauração do monumento.",
+  "tags": [
+    "shorts",
+    "curiosidades",
+    "historia",
+    "fatos",
+    "viagem"
+  ],
+  "estilo_voz": "curious, engaging, slightly dramatic tone, clear Brazilian Portuguese pronunciation, steady medium pace",
+  "cenas": [
+    {
+      "narracao": "Mito ou verdade: a Estátua da Liberdade sempre foi verde.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of the Statue of Liberty in New York, dramatic lighting, highly detailed",
+      "busca": "Statue of Liberty New York"
+    },
+    {
+      "narracao": "Mas a resposta real esconde uma transformação impressionante que poucos conhecem.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of old copper metal texture changing color, dramatic studio lighting",
+      "busca": "copper metal texture"
+    },
+    {
+      "narracao": "Quando inaugurada em mil oitocentos e oitenta e seis, ela brilhava intensamente.",
+      "visual": "imagem",
+      "prompt_imagem": "Historical vertical illustration of Statue of Liberty during inauguration with brown copper color",
+      "busca": "Statue of Liberty construction"
+    },
+    {
+      "narracao": "Sua imensa estrutura externa era totalmente revestida de placas de puro cobre.",
+      "visual": "video",
+      "prompt_imagem": "Vertical video closeup of shiny copper plates reflecting sunlight",
+      "busca": "shiny copper sheet"
+    },
+    {
+      "narracao": "Isso significava que o monumento exibia uma chamativa cor marrom avermelhada.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of polished brown copper statue detail",
+      "busca": "brown copper metal"
+    },
+    {
+      "narracao": "Parecia uma enorme moeda brilhando intensamente bem no meio de Nova Iorque.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic aerial view of New York harbor with historical tint",
+      "busca": "New York harbor old"
+    },
+    {
+      "narracao": "A mudança de cor aconteceu por causa da maresia e da poluição urbana.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of green patina oxidation on copper surface",
+      "busca": "copper patina oxidation"
+    },
+    {
+      "narracao": "O metal reagiu quimicamente ao longo de trinta anos de exposição ao tempo.",
+      "visual": "video",
+      "prompt_imagem": "Vertical video showing rain falling on old copper statue surface",
+      "busca": "rain copper statue"
+    },
+    {
+      "narracao": "Essa camada verde fina protegeu o cobre contra a corrosão destrutiva do vento.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic macro closeup of protective green patina on metal",
+      "busca": "green patina closeup"
+    },
+    {
+      "narracao": "O governo quase pintou a estátua antes de descobrir essa fantástica proteção natural.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of historical blueprints and old architect tools",
+      "busca": "vintage blueprints architecture"
+    },
+    {
+      "narracao": "Hoje conhecemos o famoso ícone mundial exatamente por essa bela capa esverdeada.",
+      "visual": "video",
+      "prompt_imagem": "Vertical video panning around the green Statue of Liberty against blue sky",
+      "busca": "Statue of Liberty daytime"
+    }
+  ],
+  "formato": "MITO OU VERDADE",
+  "creditos": [
+    "William Warby (CC BY 2.0), via Wikimedia Commons",
+    "Pink Sherbet Photography from Utah, USA (CC BY 2.0), via Wikimedia Commons",
+    "Somerset County Council, Wil Partridge, 2017-09-06 14:55:16 (CC BY 2.0), via Wikimedia Commons",
+    "Kent County Council, Walter (Jo) Ahmet, 2015-04-30 15:32:59 (CC BY 2.0), via Wikimedia Commons",
+    "commons.wikimedia.org/wiki/File%3ABronze_Age_Spearhead_Closeup_%28FindID_879959%29.jpg (CC BY 2.0)",
+    "--Jleon (talk) 06:50, 20 March 2010 (UTC) (CC BY-SA 3.0), via Wikimedia Commons"
+  ]
+}
