@@ -31,7 +31,8 @@ def _com_retry(func, *args, tentativas: int = 3, **kwargs):
             return func(*args, **kwargs)
         except Exception as e:  # noqa: BLE001
             codigo = getattr(e, "code", None)
-            sem_credito = codigo == "insufficient_quota" or "credits" in str(e)
+            # cota do dia acabou: esperar 20 s não adianta, passa direto pra próxima fonte
+            sem_credito = codigo == "insufficient_quota" or cota_esgotada(e)
             definitivo = isinstance(codigo, int) and 400 <= codigo < 500 and codigo != 429
             if n == tentativas or sem_credito or definitivo:
                 raise
