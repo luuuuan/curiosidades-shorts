@@ -1,0 +1,77 @@
+{
+  "tema": "Mito ou Verdade: O ouro da Terra veio de colisões de estrelas de nêutrons",
+  "titulo": "O ouro da Terra veio mesmo do espaço?",
+  "descricao": "Muita gente acha que o ouro é formado no centro da Terra, mas a ciência prova que todo o metal precioso do nosso planeta tem uma origem cósmica muito mais violenta e distante.",
+  "fonte": "Estudo publicado na revista Nature por Abbott et al. (LIGO Scientific Collaboration, 2017)",
+  "tags": [
+    "shorts",
+    "ciencia",
+    "espacio",
+    "astronomia",
+    "curiosidades"
+  ],
+  "estilo_voz": "Enigmatic, engaging, medium pace, mysterious tone with clear articulation",
+  "cenas": [
+    {
+      "narracao": "Mito ou verdade que todo ouro da Terra veio de colisao de estrelas?",
+      "visual": "video",
+      "prompt_imagem": "Cinematic vertical shot of glowing gold nuggets floating in deep space with distant nebulae",
+      "busca": "gold nuggets space"
+    },
+    {
+      "narracao": "A crença popular diz que o metal foi criado no centro do nosso planeta.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical 3D render of planet Earth showing glowing molten core inside",
+      "busca": "Earth core molten"
+    },
+    {
+      "narracao": "Mas a verdadeira origem desse tesouro é bem mais violenta e surpreendente.",
+      "visual": "video",
+      "prompt_imagem": "Vertical space simulation of a massive stellar explosion in a distant galaxy",
+      "busca": "supernova explosion space"
+    },
+    {
+      "narracao": "Pesquisas astronômicas recentes provam que o ouro não nasce em vulcões terrestres.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical detailed shot of a scientific telescope dome open at night under starry sky",
+      "busca": "astronomy telescope observatory"
+    },
+    {
+      "narracao": "Ele é fabricado quando duas estrelas mortas e super densas colidem no espaço.",
+      "visual": "video",
+      "prompt_imagem": "Vertical animation of two massive neutron stars colliding and creating a bright flash",
+      "busca": "neutron stars collision"
+    },
+    {
+      "narracao": "Essa batida cósmica libera tanta energia que funde átomos simples em metais pesados.",
+      "visual": "video",
+      "prompt_imagem": "Vertical vibrant graphic representation of nuclear fusion and particle physics in space",
+      "busca": "particle physics space"
+    },
+    {
+      "narracao": "Quase todo o ouro que usamos hoje viajou milhões de anos luz pelo universo.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical deep space view filled with glowing golden stardust and distant galaxies",
+      "busca": "deep space nebula"
+    },
+    {
+      "narracao": "Esses elementos preciosos caíram aqui através de chuvas intensas de meteoritos antigos.",
+      "visual": "video",
+      "prompt_imagem": "Vertical cinematic shot of meteorites burning through the atmosphere of early Earth",
+      "busca": "meteorite entering atmosphere"
+    },
+    {
+      "narracao": "Portanto, cada anel de ouro carrega literalmente poeira de uma colisão estelar ancestral.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical macro close-up of a shiny gold wedding ring resting on dark reflective surface",
+      "busca": "gold ring macro"
+    },
+    {
+      "narracao": "Uma prova fascinante de que somos literalmente feitos de poeira de estrelas raras.",
+      "visual": "video",
+      "prompt_imagem": "Vertical epic view of the Milky Way galaxy stretching across the night sky",
+      "busca": "Milky Way night sky"
+    }
+  ],
+  "formato": "MITO OU VERDADE"
+}
