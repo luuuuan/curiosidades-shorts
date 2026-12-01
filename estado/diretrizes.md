@@ -7,3 +7,4 @@ Aprendidas com os seus pedidos de ajuste no Telegram. Pode editar ou apagar linh
 - Deixar um breve intervalo de silêncio no início do vídeo, antes da primeira fala.
 - Manter a proporção original das imagens sem achatá-las
 - Incluir todas as hashtags recomendadas nos próximos vídeos, e não apenas #shorts.
+- Garantir que as imagens e vídeos ilustrem fielmente o que está sendo dito na narração em todos os vídeos.
