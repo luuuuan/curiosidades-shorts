@@ -98,7 +98,10 @@ Cena desejada: {prompt}
 Palavras-chave: {busca}
 
 Aprove SOMENTE se as três coisas forem verdade:
-1. Mostra claramente o assunto da cena (não basta ser do mesmo tema geral).
+1. Mostra o ASSUNTO PRINCIPAL das palavras-chave (o objeto, animal, lugar ou época certos).
+   Não exija o mesmo enquadramento, ângulo, iluminação ou "clima" da descrição: é uma foto
+   real de acervo, não a cena exata. Reprove só se mostrar OUTRA coisa (ex.: pediu soldados
+   e mostra gente jogando cartas; pediu a Lua e mostra Saturno).
 2. É uma foto ou ilustração bonita de se ver. Reprove gráfico, diagrama, mapa, tabela,
    captura de tela, documento, foto de laboratório/equipamento ou imagem com texto grande.
 3. Não aparece rosto de pessoa real reconhecível. Exceção: a cena pede uma figura histórica
