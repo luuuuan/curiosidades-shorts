@@ -79,8 +79,8 @@ def produzir(pasta: Path, titulos: list[str], anterior: dict | None = None,
         print(f"[main] não consegui gerar a capa: {e}")
 
     print("[main] montando vídeo...")
-    video = montar_video(imagens, duracoes, audio, legenda, pasta / "short.mp4", pasta,
-                         capa=capa, capa_segundos=PAUSA_INICIO)
+    # a capa NÃO entra no vídeo: vai separada pro Telegram e vira a miniatura no YouTube
+    video = montar_video(imagens, duracoes, audio, legenda, pasta / "short.mp4", pasta)
     return roteiro, video
 
 
@@ -114,8 +114,14 @@ def postar(video: Path, dados: dict, canal: int = 1) -> str:
     yt = youtube(canal)
     video_id = enviar(yt, video, dados["titulo"], descricao, dados["tags"],
                       corte=dados.get("tipo") == "corte")
-    if dados.get("tipo") != "corte":
-        definir_capa(yt, video_id, video)
+    if dados.get("tipo") != "corte" and dados.get("capa_file_id"):
+        import telegram_bot as tg
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                capa = tg.baixar(dados["capa_file_id"], Path(tmp) / "capa.jpg")
+                definir_capa(yt, video_id, capa)
+            except Exception as e:  # noqa: BLE001  (o vídeo já está postado)
+                print(f"[main] não consegui pegar a capa no Telegram: {e}")
     return f"https://youtube.com/shorts/{video_id}"
 
 
@@ -123,6 +129,13 @@ def mandar_pra_aprovacao(roteiro: dict, video: Path, aviso: str = "") -> None:
     import telegram_bot as tg
 
     vid = estado.novo_id()
+    capa = video.parent / "capa.jpg"
+    if roteiro.get("tipo") != "corte" and capa.exists():
+        try:
+            foto = tg.enviar_foto(capa, f"🖼️ Capa do #{vid} (vai como miniatura no YouTube)")
+            roteiro["capa_file_id"] = foto["photo"][-1]["file_id"]
+        except Exception as e:  # noqa: BLE001
+            print(f"[main] não consegui mandar a capa: {e}")
     estado.salvar_roteiro(vid, roteiro)
     legenda = (aviso + "\n\n" if aviso else "") + tg.montar_legenda(roteiro, vid)
     tg.enviar_video(video, legenda, tg.botoes(vid))
