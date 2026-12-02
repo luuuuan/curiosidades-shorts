@@ -45,6 +45,8 @@ def titulos_recentes(yt, limite: int = 50) -> list[str]:
 def enviar(yt, video: Path, titulo: str, descricao: str, tags: list[str],
            corte: bool = False) -> str:
     titulo_final = f"{titulo} #shorts"[:100]
+    if not corte and len(f"{titulo} #curiosidades #shorts") <= 100:
+        titulo_final = f"{titulo} #curiosidades #shorts"
     if corte:
         # filmagem real de outra pessoa (Creative Commons), só recortada e legendada
         descricao_final = f"{descricao}\n\n#cortes #shorts"

@@ -98,7 +98,7 @@ def _tempo_ass(s: float) -> str:
 
 
 def gerar_legenda(palavras: list[tuple], destino: Path, max_palavras: int = 3,
-                  margem: int = 620, titulo: str | None = None,
+                  margem: int = 660, titulo: str | None = None,
                   titulo_inicio: float = 0.0) -> Path:
     """Legenda estilo Shorts: blocos curtos, caixa alta, contorno grosso."""
     cabecalho = f"""[Script Info]
@@ -198,8 +198,9 @@ def montar_video(visuais: list[Path], duracoes: list[float], audio: Path,
         atual_leg = "[leg]"
     if marca and LOGO.exists():
         entradas += ["-i", str(LOGO)]
-        partes.append(f"[{idx}:v]scale=260:-1,format=rgba,colorchannelmixer=aa=0.92[logo]")
-        partes.append(f"{atual_leg}[logo]overlay=30:110[final]")
+        partes.append(f"[{idx}:v]scale=250:-1,format=rgba,colorchannelmixer=aa=0.9[logo]")
+        # centralizada, logo abaixo da legenda e acima da faixa do título/canal do YouTube
+        partes.append(f"{atual_leg}[logo]overlay=(W-w)/2:1290[final]")
         idx += 1
     else:
         partes.append(f"{atual_leg}null[final]")
