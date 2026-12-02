@@ -74,6 +74,17 @@ def enviar_foto(caminho: Path, legenda: str = "") -> dict:
     return resposta["result"]
 
 
+BOTAO_NOVO = "🎬 Novo vídeo"
+BOTAO_CORTES = "✂️ Cortes"
+BOTAO_AJUDA = "❓ Ajuda"
+
+
+def teclado() -> dict:
+    """Teclado fixo embaixo da caixa de mensagem com os comandos do robô."""
+    return {"keyboard": [[{"text": BOTAO_NOVO}, {"text": BOTAO_CORTES}], [{"text": BOTAO_AJUDA}]],
+            "resize_keyboard": True, "is_persistent": True}
+
+
 def enviar_texto(texto: str, reply_to: int | None = None, forcar_resposta: bool = False,
                  markup: dict | None = None) -> dict:
     return chamar(
