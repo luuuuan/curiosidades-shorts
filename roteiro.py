@@ -101,10 +101,21 @@ anos). Arredondar é aceitável; mudar a conclusão não é (ex.: dizer
 verdade e se ela sustenta o que a narração diz. Fonte vaga ('cientistas dizem', 'estudo da
 NASA' sem dizer qual), inventada ou que diz outra coisa = reprovar.
 
+Se você tiver a busca do Google, PESQUISE cada afirmação que não for conhecimento básico
+antes de decidir. Confira com atenção especial:
+- COMO e POR QUE as coisas acontecem (o mecanismo): ex.: dizer que o ouro nasce de "fusão"
+  quando é captura de nêutrons é ERRO, mesmo que o resto esteja certo.
+- Distâncias, tamanhos, locais e épocas (ex.: "viajou milhões de anos-luz" quando veio da
+  nossa própria galáxia é ERRO).
+- Certeza exagerada: "prova", "o único", "sempre", "nunca" quando a ciência ainda debate ou
+  existem outras explicações = ERRO.
+- "Mito" inventado só pra ter o que desmentir (uma crença que quase ninguém tem) = ERRO.
+
 Roteiro:
 {roteiro}
 
-Responda SOMENTE com JSON válido: {{"aprovado": true ou false, "problemas": ["..."]}}"""
+Responda SOMENTE com JSON válido, sem texto antes ou depois:
+{{"aprovado": true ou false, "problemas": ["frase errada -> o que é o certo", "..."]}}"""
 
 
 def _extrair_json(texto: str) -> dict:
@@ -137,13 +148,79 @@ def _claude(prompt: str) -> str:
     return "".join(b.text for b in msg.content if b.type == "text")
 
 
+class ChecagemIndisponivel(RuntimeError):
+    """Nenhuma IA com pesquisa na internet conseguiu conferir o roteiro."""
+
+
+def _checar_openai(prompt: str) -> tuple[str, int]:
+    """Checagem pela OpenAI com a ferramenta de pesquisa na web (pago, centavos por vídeo)."""
+    from openai import OpenAI
+
+    client = OpenAI(api_key=config.OPENAI_API_KEY)
+    ultimo = None
+    for modelo in [m.strip() for m in config.OPENAI_CHECK_MODEL.split(",") if m.strip()]:
+        try:
+            r = client.responses.create(
+                model=modelo, input=prompt, tools=[{"type": "web_search"}],
+                tool_choice="required", max_tool_calls=6, reasoning={"effort": "low"},
+            )
+            fontes = {a.url for item in r.output if getattr(item, "type", "") == "message"
+                      for c in item.content for a in (getattr(c, "annotations", None) or [])
+                      if getattr(a, "type", "") == "url_citation"}
+            buscas = sum(1 for item in r.output if getattr(item, "type", "") == "web_search_call")
+            if not buscas:
+                raise RuntimeError("a OpenAI respondeu sem pesquisar")
+            return r.output_text, max(len(fontes), buscas)
+        except Exception as e:  # noqa: BLE001
+            ultimo = e
+            print(f"[roteiro] OpenAI {modelo} falhou na checagem ({config.ocultar(e)[:150]})")
+    raise RuntimeError(f"OpenAI: {ultimo}")
+
+
+def _checar_pesquisando(prompt: str) -> str:
+    """Confere os fatos SEMPRE pesquisando na internet: primeiro o Gemini com busca no
+    Google (grátis); se falhar, a OpenAI com pesquisa na web (se tiver chave). Sem nenhuma
+    das duas, o roteiro não é aprovado (a IA "de memória" deixava passar erro)."""
+    import gemini
+
+    erros = []
+    if config.CHECAGEM_GOOGLE:
+        try:
+            texto = gemini.texto(prompt, modelos=config.GEMINI_CHECK_MODEL,
+                                 temperatura=0.2, google=True, voltas=1)
+            _extrair_json(texto)
+            if not gemini.ultimas_fontes:
+                raise RuntimeError("o Gemini respondeu sem pesquisar")
+            _checar_pesquisando.fontes = len(gemini.ultimas_fontes)
+            print(f"[roteiro] checagem com busca no Google ({_checar_pesquisando.fontes} fontes)")
+            return texto
+        except Exception as e:  # noqa: BLE001
+            erros.append(f"Gemini+Google: {str(e)[:150]}")
+            print(f"[roteiro] checagem com Google falhou ({str(e)[:150]})")
+    if config.OPENAI_API_KEY:
+        try:
+            texto, n = _checar_openai(prompt)
+            _extrair_json(texto)
+            _checar_pesquisando.fontes = n
+            print(f"[roteiro] checagem com pesquisa da OpenAI ({n} fontes)")
+            return texto
+        except Exception as e:  # noqa: BLE001
+            erros.append(str(e)[:150])
+    raise ChecagemIndisponivel(
+        "não consegui conferir os fatos pesquisando na internet, então não aprovei o roteiro "
+        f"({'; '.join(erros) or 'nenhuma checagem com pesquisa configurada'}). "
+        "Tente de novo daqui a pouco."
+    )
+
+
+_checar_pesquisando.fontes = 0
+
+
 def _perguntar(prompt: str, checagem: bool = False) -> dict:
     if config.LLM_PROVIDER == "claude":
         texto = _claude(prompt)
     elif checagem:
-        # checagem: modelo mais forte e criatividade baixa (quer precisão, não variedade)
-        import gemini
-        texto = gemini.texto(prompt, modelos=config.GEMINI_CHECK_MODEL, temperatura=0.2)
+        texto = _checar_pesquisando(prompt)
     else:
         texto = _gemini(prompt)
     return _extrair_json(texto)
@@ -270,6 +347,7 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
                 checagem=True,
             )
             if checagem.get("aprovado"):
+                roteiro["checado_google"] = _checar_pesquisando.fontes
                 roteiro["formato"] = formato.split(":")[0]
                 print(f"[roteiro] aprovado: {roteiro['titulo']}")
                 return roteiro
