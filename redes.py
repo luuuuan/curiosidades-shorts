@@ -20,15 +20,26 @@ TAG_RELEASE = "videos"
 
 
 # ------------------------------------------------------------------ textos
+def _credito_curto(credito: str) -> str:
+    """'Fulano (CC BY 4.0), via Wikimedia Commons' -> 'Fulano (CC BY 4.0)'.
+    Crédito que é só um link de página vira 'Wikimedia Commons (licença)'."""
+    credito = credito.replace(", via Wikimedia Commons", "").strip()
+    if credito.startswith(("http", "commons.", "www.")):
+        licenca = credito[credito.rfind("("):] if "(" in credito else ""
+        credito = f"Wikimedia Commons {licenca}".strip()
+    return credito
+
+
 def descricao_completa(dados: dict) -> str:
-    """Descrição com fonte e créditos (a mesma para YouTube e Facebook)."""
+    """Descrição pública (YouTube e Facebook): só o texto e, no fim, uma linha curta de
+    créditos das imagens. A fonte do fato fica só no Telegram, pra você conferir; o
+    crédito das fotos fica porque as licenças Creative Commons exigem o nome do autor."""
     descricao = dados["descricao"]
-    if dados.get("fonte"):
-        descricao += f"\n\nFonte: {dados['fonte']}"
+    creditos = list(dict.fromkeys(_credito_curto(c) for c in dados.get("creditos", [])))
     if dados.get("credito_pexels"):
-        descricao += "\n\nFotos: Pexels (pexels.com)"
-    if dados.get("creditos"):
-        descricao += "\n\nImagens: " + "; ".join(dados["creditos"])
+        creditos.append("Pexels")
+    if creditos:
+        descricao += "\n\n📷 " + ", ".join(creditos)
     return descricao
 
 
@@ -42,6 +53,7 @@ def hashtags(tags: list[str], limite: int = 10) -> str:
         return re.sub(r"[^a-z0-9]", "", t.lower())
 
     todas = ["curiosidades", "mundocurioso", "vocesabia"] + [limpa(t) for t in tags]
+    todas = [t for t in todas if t != "shorts"]  # #shorts vai sempre no fim, uma vez só
     unicas = list(dict.fromkeys(t for t in todas if 2 < len(t) <= 30))[: limite - 1]
     return " ".join(f"#{t}" for t in unicas + ["shorts"])
 
@@ -53,8 +65,6 @@ def _hashtags(dados: dict) -> str:
 def texto_tiktok(dados: dict) -> str:
     """Legenda pronta pro TikTok (limite de 2.200 caracteres)."""
     texto = f"{dados['titulo']}\n\n{dados['descricao']}"
-    if dados.get("fonte"):
-        texto += f"\n\nFonte: {dados['fonte']}"
     texto += "\n\n" + _hashtags(dados).replace("#shorts", "#fyp")
     return texto[:2200]
 
@@ -116,7 +126,8 @@ def postar_facebook(video: Path, dados: dict, vid: str) -> str:
     """Publica o vídeo como Reel na Página do Facebook. Devolve o resultado do Windsor."""
     url = link_publico(video, f"short_{vid}.mp4")
     print(f"[redes] vídeo público em {url}")
-    texto = f"{dados['titulo']}\n\n{descricao_completa(dados)}\n\n{_hashtags(dados)}"
+    texto = (f"{dados['titulo']}\n\n{descricao_completa(dados)}\n\n"
+             + _hashtags(dados).replace("#shorts", "#reels"))
     resposta = _windsor("facebook_organic", config.WINDSOR_FACEBOOK_ID, "create_reel",
                         {"video_url": url, "description": texto[:60000]})
     print(f"[redes] Facebook: {resposta}")
