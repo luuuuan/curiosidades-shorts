@@ -32,7 +32,7 @@ def descricao_completa(dados: dict) -> str:
     return descricao
 
 
-def hashtags(tags: list[str], limite: int = 8) -> str:
+def hashtags(tags: list[str], limite: int = 10) -> str:
     """Hashtags do canal + as do tema (as 3 primeiras aparecem em cima do título)."""
     import re
     import unicodedata
@@ -41,7 +41,7 @@ def hashtags(tags: list[str], limite: int = 8) -> str:
         t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
         return re.sub(r"[^a-z0-9]", "", t.lower())
 
-    todas = ["curiosidades", "vocesabia"] + [limpa(t) for t in tags]
+    todas = ["curiosidades", "mundocurioso", "vocesabia"] + [limpa(t) for t in tags]
     unicas = list(dict.fromkeys(t for t in todas if 2 < len(t) <= 30))[: limite - 1]
     return " ".join(f"#{t}" for t in unicas + ["shorts"])
 
