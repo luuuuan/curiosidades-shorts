@@ -259,6 +259,38 @@ Roteiro:
 Responda SOMENTE com o JSON completo do roteiro aumentado."""
 
 
+PROMPT_ENCURTAR = """O roteiro abaixo ficou longo demais: {palavras} palavras, e precisa ter
+entre 155 e 170 no total. Encurte SEM mudar o tema e SEM inventar nada: corte repetições,
+palavras de enchimento e a cena menos interessante, se precisar. Mantenha o gancho, o final de
+impacto, os mesmos campos e o mesmo formato JSON (cada cena com narracao, visual,
+prompt_imagem e busca).
+
+Roteiro:
+{roteiro}
+
+Responda SOMENTE com o JSON completo do roteiro encurtado."""
+
+
+def _encurtar_se_longo(roteiro: dict) -> dict:
+    """Se passou do limite, pede para enxugar este roteiro em vez de jogar fora."""
+    try:
+        palavras = sum(len(c["narracao"].split()) for c in roteiro["cenas"])
+    except (KeyError, TypeError):
+        return roteiro
+    if palavras <= MAX_PALAVRAS:
+        return roteiro
+    print(f"[roteiro] {palavras} palavras: pedindo para encurtar este mesmo roteiro")
+    try:
+        menor = _perguntar(PROMPT_ENCURTAR.format(
+            palavras=palavras, roteiro=json.dumps(roteiro, ensure_ascii=False)))
+    except Exception as e:  # noqa: BLE001
+        print(f"[roteiro] não consegui encurtar ({e})")
+        return roteiro
+    for campo in ("tema", "titulo", "descricao", "fonte", "tags", "estilo_voz"):
+        menor.setdefault(campo, roteiro.get(campo))
+    return menor
+
+
 def _completar_se_curto(roteiro: dict) -> dict:
     """Se faltou pouco texto, pede para aumentar este roteiro em vez de jogar fora e
     escrever outro do zero (é o que mais falhava)."""
@@ -341,6 +373,7 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
                 PROMPT_ROTEIRO.format(anteriores=anteriores, extras=extras, formato=formato) + correcao
             )
             roteiro = _completar_se_curto(roteiro)
+            roteiro = _encurtar_se_longo(roteiro)
             _validar(roteiro)
             checagem = _perguntar(
                 PROMPT_CHECAGEM.format(roteiro=json.dumps(roteiro, ensure_ascii=False)),
