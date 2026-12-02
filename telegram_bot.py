@@ -122,6 +122,8 @@ def montar_legenda(roteiro: dict, video_id: str) -> str:
     tags = ", ".join(roteiro.get("tags", []))
     tipo = "✂️ Corte" if roteiro.get("tipo") == "corte" else "🎬"
     fonte = f"📚 Fonte: {roteiro['fonte']}\n\n" if roteiro.get("fonte") else ""
+    if roteiro.get("checado_google"):
+        fonte += f"🔎 Fatos conferidos no Google ({roteiro['checado_google']} fontes)\n\n"
     return (f"{tipo} {roteiro['titulo']}\n\n{roteiro['descricao']}\n\n{fonte}"
             f"🏷️ {tags}\nid: {video_id}")
 
@@ -135,7 +137,7 @@ def ler_legenda(legenda: str) -> dict:
             fonte = linha.removeprefix("📚 Fonte:").strip()
         elif linha.startswith("🏷️"):
             tags = [t.strip() for t in linha.removeprefix("🏷️").split(",") if t.strip()]
-        elif linha.startswith("id: "):
+        elif linha.startswith(("id: ", "🔎")):
             continue
         elif linha.strip():
             descricao.append(linha.strip())

@@ -63,6 +63,8 @@ GEMINI_CHECK_MODEL = _env(
     "gemini-flash-latest,gemini-3.5-flash,gemini-2.5-flash,gemini-flash-lite-latest,"
     "gemini-2.5-flash-lite",
 )
+# checagem de fatos pesquisando no Google (Gemini com "grounding"); 0 desliga
+CHECAGEM_GOOGLE = _env("CHECAGEM_GOOGLE", "1") != "0"
 GEMINI_TIMEOUT = int(_env("GEMINI_TIMEOUT", "90"))  # segundos esperando cada resposta
 
 # Claude (só se LLM_PROVIDER=claude)

@@ -53,12 +53,20 @@ def post(caminho: str, corpo: dict, timeout: int = 180, tentativas: int = 3) -> 
     raise GeminiErro("Gemini não respondeu")
 
 
-def _uma_chamada(modelo: str, prompt: str, json_saida: bool, temperatura: float = 1.0) -> str:
+# fontes que a busca do Google usou na última chamada com google=True
+ultimas_fontes: list[str] = []
+
+
+def _uma_chamada(modelo: str, prompt: str, json_saida: bool, temperatura: float = 1.0,
+                 google: bool = False) -> str:
+    global ultimas_fontes
     geracao = {"temperature": temperatura, "thinkingConfig": {"thinkingLevel": "low"}}
-    if json_saida:
+    if json_saida and not google:  # com a busca ligada, a saída JSON forçada não é aceita
         geracao["responseMimeType"] = "application/json"
     corpo = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
              "generationConfig": geracao}
+    if google:
+        corpo["tools"] = [{"google_search": {}}]
     try:
         dados = post(f"models/{modelo}:generateContent", corpo,
                      timeout=config.GEMINI_TIMEOUT, tentativas=1)
@@ -69,12 +77,17 @@ def _uma_chamada(modelo: str, prompt: str, json_saida: bool, temperatura: float 
         geracao.pop("thinkingConfig", None)
         dados = post(f"models/{modelo}:generateContent", corpo,
                      timeout=config.GEMINI_TIMEOUT, tentativas=1)
-    partes = dados["candidates"][0]["content"]["parts"]
+    candidato = dados["candidates"][0]
+    if google:
+        pedacos = (candidato.get("groundingMetadata") or {}).get("groundingChunks") or []
+        ultimas_fontes = [c["web"].get("title") or c["web"].get("uri", "")
+                          for c in pedacos if c.get("web")]
+    partes = candidato["content"]["parts"]
     return "".join(p.get("text", "") for p in partes if not p.get("thought"))
 
 
 def texto(prompt: str, json_saida: bool = True, voltas: int = 2,
-          modelos: str | None = None, temperatura: float = 1.0) -> str:
+          modelos: str | None = None, temperatura: float = 1.0, google: bool = False) -> str:
     """Pede texto ao Gemini. Passa por cada modelo de GEMINI_MODEL (separados por vírgula):
     se um estiver ocupado (503), no limite (429), travado ou fora do ar, vai direto pro próximo.
     Se todos falharem, espera um pouco e dá mais uma volta na lista."""
@@ -83,7 +96,7 @@ def texto(prompt: str, json_saida: bool = True, voltas: int = 2,
     for volta in range(1, voltas + 1):
         for modelo in modelos:
             try:
-                return _uma_chamada(modelo, prompt, json_saida, temperatura)
+                return _uma_chamada(modelo, prompt, json_saida, temperatura, google)
             except (GeminiErro, KeyError, IndexError) as e:
                 ultimo = e
                 print(f"[gemini] {modelo} falhou ({str(e)[:120].strip()}); indo pro próximo")

@@ -101,10 +101,21 @@ anos). Arredondar é aceitável; mudar a conclusão não é (ex.: dizer
 verdade e se ela sustenta o que a narração diz. Fonte vaga ('cientistas dizem', 'estudo da
 NASA' sem dizer qual), inventada ou que diz outra coisa = reprovar.
 
+Se você tiver a busca do Google, PESQUISE cada afirmação que não for conhecimento básico
+antes de decidir. Confira com atenção especial:
+- COMO e POR QUE as coisas acontecem (o mecanismo): ex.: dizer que o ouro nasce de "fusão"
+  quando é captura de nêutrons é ERRO, mesmo que o resto esteja certo.
+- Distâncias, tamanhos, locais e épocas (ex.: "viajou milhões de anos-luz" quando veio da
+  nossa própria galáxia é ERRO).
+- Certeza exagerada: "prova", "o único", "sempre", "nunca" quando a ciência ainda debate ou
+  existem outras explicações = ERRO.
+- "Mito" inventado só pra ter o que desmentir (uma crença que quase ninguém tem) = ERRO.
+
 Roteiro:
 {roteiro}
 
-Responda SOMENTE com JSON válido: {{"aprovado": true ou false, "problemas": ["..."]}}"""
+Responda SOMENTE com JSON válido, sem texto antes ou depois:
+{{"aprovado": true ou false, "problemas": ["frase errada -> o que é o certo", "..."]}}"""
 
 
 def _extrair_json(texto: str) -> dict:
@@ -141,9 +152,21 @@ def _perguntar(prompt: str, checagem: bool = False) -> dict:
     if config.LLM_PROVIDER == "claude":
         texto = _claude(prompt)
     elif checagem:
-        # checagem: modelo mais forte e criatividade baixa (quer precisão, não variedade)
+        # checagem: modelo mais forte, criatividade baixa e, se der, pesquisando no Google
         import gemini
-        texto = gemini.texto(prompt, modelos=config.GEMINI_CHECK_MODEL, temperatura=0.2)
+        texto = None
+        if config.CHECAGEM_GOOGLE:
+            try:
+                texto = gemini.texto(prompt, modelos=config.GEMINI_CHECK_MODEL,
+                                     temperatura=0.2, google=True, voltas=1)
+                _extrair_json(texto)  # resposta sem JSON? refaz sem a busca
+                print(f"[roteiro] checagem com busca no Google ({len(gemini.ultimas_fontes)} fontes)")
+            except Exception as e:  # noqa: BLE001
+                print(f"[roteiro] checagem com Google falhou ({str(e)[:120]}); checando sem busca")
+                texto = None
+                gemini.ultimas_fontes = []
+        if texto is None:
+            texto = gemini.texto(prompt, modelos=config.GEMINI_CHECK_MODEL, temperatura=0.2)
     else:
         texto = _gemini(prompt)
     return _extrair_json(texto)
@@ -270,6 +293,8 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
                 checagem=True,
             )
             if checagem.get("aprovado"):
+                import gemini
+                roteiro["checado_google"] = len(gemini.ultimas_fontes) if config.LLM_PROVIDER != "claude" else 0
                 roteiro["formato"] = formato.split(":")[0]
                 print(f"[roteiro] aprovado: {roteiro['titulo']}")
                 return roteiro
