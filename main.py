@@ -26,6 +26,8 @@ from video import duracao, gerar_legenda, montar_video, tempos_das_cenas
 
 PAUSA_INICIO, PAUSA_FIM = 0.4, 1.0  # respiro antes da 1ª fala e depois da última (s)
 DURACAO_MINIMA = 61.0  # o TikTok só paga vídeo com mais de 1 minuto
+VELOCIDADE_MINIMA = 0.92  # o quanto dá pra desacelerar a voz sem soar estranho
+PAUSA_FIM_MAXIMA = 2.5  # nunca mais que isso de silêncio no final
 
 
 # ------------------------------------------------------------------ produção
@@ -50,20 +52,26 @@ def produzir(pasta: Path, titulos: list[str], anterior: dict | None = None,
     texto = " ".join(c["narracao"].strip() for c in cenas)
     audio = pasta / "narracao.mp3"
     palavras = gerar_narracao(texto, audio, roteiro.get("estilo_voz"))
-    # respiro: um pouco de silêncio antes da 1ª fala e depois da última
+    # respiro: um pouco de silêncio antes da 1ª fala e depois da última.
+    # Se a fala ficou curta pra passar de 1 minuto, desacelera a voz de leve (até 8%, quase
+    # imperceptível) em vez de deixar a última imagem parada em silêncio no final.
     com_pausa = pasta / "narracao_pausa.mp3"
-    # se a fala ficou um pouco curta, a última imagem segura mais um pouco (com a música)
-    # para o vídeo não ficar abaixo de 1 minuto
-    pausa_fim = min(max(PAUSA_FIM, DURACAO_MINIMA - PAUSA_INICIO - duracao(audio)), 8.0)
-    if pausa_fim > 4:
-        print(f"[main] aviso: narração curta, o final vai segurar {pausa_fim:.1f}s")
+    fala = duracao(audio)
+    falta = DURACAO_MINIMA - PAUSA_INICIO - PAUSA_FIM - fala
+    fator = max(VELOCIDADE_MINIMA, fala / (fala + falta)) if falta > 0 else 1.0
+    pausa_fim = PAUSA_FIM
+    if fator < 1.0:
+        pausa_fim = min(PAUSA_FIM + max(0.0, DURACAO_MINIMA - PAUSA_INICIO - PAUSA_FIM
+                                        - fala / fator), PAUSA_FIM_MAXIMA)
+        print(f"[main] narração curta ({fala:.1f}s): voz a {fator:.0%} da velocidade")
+    filtros = (f"atempo={fator:.3f}," if fator < 1.0 else "") + \
+        f"adelay={int(PAUSA_INICIO * 1000)}:all=1,apad=pad_dur={pausa_fim:.2f},asetpts=N/SR/TB"
     subprocess.run(
-        ["ffmpeg", "-y", "-v", "error", "-i", str(audio),
-         "-af", f"adelay={int(PAUSA_INICIO * 1000)}:all=1,apad=pad_dur={pausa_fim:.2f}",
-         str(com_pausa)], check=True,
+        ["ffmpeg", "-y", "-v", "error", "-i", str(audio), "-af", filtros, str(com_pausa)],
+        check=True,
     )
     audio = com_pausa
-    palavras = [(w, a + PAUSA_INICIO, b + PAUSA_INICIO) for w, a, b in palavras]
+    palavras = [(w, a / fator + PAUSA_INICIO, b / fator + PAUSA_INICIO) for w, a, b in palavras]
     total = duracao(audio)
     print(f"[main] narração com {total:.1f}s")
 
