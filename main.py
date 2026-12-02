@@ -200,6 +200,14 @@ def _tentar_de_novo(cq: dict, pid: str) -> None:
 
 # ------------------------------------------------------------------ comandos
 def cmd_gerar() -> int:
+    # disparado na hora (botão/comando no Telegram ou "Run workflow"): avisa que começou
+    if (os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" and config.APROVACAO
+            and not config.DRY_RUN):
+        try:
+            import telegram_bot as tg
+            tg.enviar_texto("🎬 Gerando um vídeo novo, já te mando (leva uns 5 minutos).")
+        except Exception as e:  # noqa: BLE001
+            print(f"[main] não consegui avisar no Telegram: {e}")
     yt = youtube() if config.YOUTUBE_OK and not config.DRY_RUN else None
     falhas = 0
     for i in range(config.VIDEOS_POR_EXECUCAO):
