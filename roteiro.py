@@ -111,11 +111,34 @@ antes de decidir. Confira com atenção especial:
   existem outras explicações = ERRO.
 - "Mito" inventado só pra ter o que desmentir (uma crença que quase ninguém tem) = ERRO.
 
+O que NÃO é erro (não reprove por isso):
+- Frases de gancho e de efeito que não afirmam fato: "vai te surpreender", "poucos sabem",
+  "muitos acham que..." (quando a crença é comum de verdade), "incrível", "bizarro".
+- Simplificação de divulgação científica para leigos, desde que a pessoa não saia
+  acreditando em algo FALSO (ex.: "a rotação empurra o equador para fora" está ok).
+- Arredondamentos e palavras de intensidade quando a ordem de grandeza está certa.
+- Detalhes técnicos que um vídeo de 1 minuto não precisa ter.
+Pergunte-se: quem assistir vai sair acreditando em alguma coisa errada? Só reprove se sim.
+
 Roteiro:
 {roteiro}
 
 Responda SOMENTE com JSON válido, sem texto antes ou depois:
-{{"aprovado": true ou false, "problemas": ["frase errada -> o que é o certo", "..."]}}"""
+{{"aprovado": true ou false, "problemas": ["frase errada -> o que é o certo", "..."]}}
+Liste no máximo os 5 problemas mais graves; se aprovado, "problemas" fica vazio."""
+
+PROMPT_CORRIGIR = """O roteiro abaixo foi reprovado na checagem de fatos por estes problemas:
+{problemas}
+
+Corrija APENAS esses trechos, usando a informação certa indicada, e mantenha todo o resto:
+tema, gancho (cena 1), número de cenas, tamanho total (~mesma quantidade de palavras), final,
+campos e formato JSON. Se um trecho não tiver como ser corrigido, troque por outro fato
+verdadeiro e simples sobre o mesmo tema. Não invente nada.
+
+Roteiro:
+{roteiro}
+
+Responda SOMENTE com o JSON completo do roteiro corrigido."""
 
 
 def _extrair_json(texto: str) -> dict:
@@ -250,8 +273,8 @@ PROMPT_EXPANDIR = """O roteiro abaixo ficou curto: {palavras} palavras, e precis
 (o vídeo tem de passar de 1 minuto). Aumente SEM mudar o tema nem os fatos que já estão lá:
 acrescente 1 a 3 cenas com detalhes VERDADEIROS e conferíveis (o porquê, um número concreto,
 uma comparação do dia a dia) e, se precisar, alongue um pouco as cenas existentes. Mantenha o
-gancho, o final de impacto, os mesmos campos e o mesmo formato JSON. Cada cena nova precisa de
-narracao, visual, prompt_imagem e busca.
+gancho (NÃO mexa na cena 1), o final de impacto, os mesmos campos e o mesmo formato JSON.
+Cada cena nova precisa de narracao, visual, prompt_imagem e busca.
 
 Roteiro:
 {roteiro}
@@ -261,14 +284,28 @@ Responda SOMENTE com o JSON completo do roteiro aumentado."""
 
 PROMPT_ENCURTAR = """O roteiro abaixo ficou longo demais: {palavras} palavras, e precisa ter
 entre 155 e 170 no total. Encurte SEM mudar o tema e SEM inventar nada: corte repetições,
-palavras de enchimento e a cena menos interessante, se precisar. Mantenha o gancho, o final de
-impacto, os mesmos campos e o mesmo formato JSON (cada cena com narracao, visual,
+palavras de enchimento e a cena menos interessante, se precisar. Mantenha o gancho (NÃO mexa
+na cena 1), o final de impacto, os mesmos campos e o mesmo formato JSON (cada cena com narracao, visual,
 prompt_imagem e busca).
 
 Roteiro:
 {roteiro}
 
 Responda SOMENTE com o JSON completo do roteiro encurtado."""
+
+
+def _manter_base(original: dict, novo: dict) -> dict:
+    """Depois de aumentar/encurtar/corrigir: garante os campos e não deixa o Gemini estragar
+    o gancho (ele costumava alongar a cena 1 e o roteiro era descartado por isso)."""
+    for campo in ("tema", "titulo", "descricao", "fonte", "tags", "estilo_voz"):
+        novo.setdefault(campo, original.get(campo))
+    try:
+        gancho = original["cenas"][0]["narracao"]
+        if len(gancho.split()) <= 16 and novo.get("cenas"):
+            novo["cenas"][0]["narracao"] = gancho
+    except (KeyError, IndexError, TypeError):
+        pass
+    return novo
 
 
 def _encurtar_se_longo(roteiro: dict) -> dict:
@@ -286,9 +323,7 @@ def _encurtar_se_longo(roteiro: dict) -> dict:
     except Exception as e:  # noqa: BLE001
         print(f"[roteiro] não consegui encurtar ({e})")
         return roteiro
-    for campo in ("tema", "titulo", "descricao", "fonte", "tags", "estilo_voz"):
-        menor.setdefault(campo, roteiro.get(campo))
-    return menor
+    return _manter_base(roteiro, menor)
 
 
 def _completar_se_curto(roteiro: dict) -> dict:
@@ -307,9 +342,7 @@ def _completar_se_curto(roteiro: dict) -> dict:
     except Exception as e:  # noqa: BLE001
         print(f"[roteiro] não consegui aumentar ({e})")
         return roteiro
-    for campo in ("tema", "titulo", "descricao", "fonte", "tags", "estilo_voz"):
-        maior.setdefault(campo, roteiro.get(campo))
-    return maior
+    return _manter_base(roteiro, maior)
 
 
 def _extras(diretrizes: str, anterior: dict | None, feedback: str | None) -> str:
@@ -379,6 +412,20 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
                 PROMPT_CHECAGEM.format(roteiro=json.dumps(roteiro, ensure_ascii=False)),
                 checagem=True,
             )
+            if not checagem.get("aprovado") and checagem.get("problemas"):
+                # reprovado: corrige os trechos apontados e confere de novo (sai bem mais
+                # barato e rápido do que escrever outro roteiro do zero)
+                print(f"[roteiro] reprovado por {len(checagem['problemas'])} problema(s); corrigindo")
+                corrigido = _manter_base(roteiro, _perguntar(PROMPT_CORRIGIR.format(
+                    problemas="\n".join(f"- {p}" for p in checagem["problemas"]),
+                    roteiro=json.dumps(roteiro, ensure_ascii=False))))
+                corrigido = _encurtar_se_longo(_completar_se_curto(corrigido))
+                _validar(corrigido)
+                roteiro = corrigido
+                checagem = _perguntar(
+                    PROMPT_CHECAGEM.format(roteiro=json.dumps(roteiro, ensure_ascii=False)),
+                    checagem=True,
+                )
             if checagem.get("aprovado"):
                 roteiro["checado_google"] = _checar_pesquisando.fontes
                 roteiro["formato"] = formato.split(":")[0]
