@@ -405,20 +405,25 @@ def cmd_revisar() -> int:
                 if vid:
                     tarefa = {"acao": "refazer", "vid": vid, "feedback": texto}
                     _refazer(vid, texto)
-                elif texto.lower() in ("/novo", "/gerar", "novo"):
-                    tg.enviar_texto("🎬 Gerando um vídeo novo, já te mando.")
+                elif texto.lower() in ("/novo", "/gerar", "novo", tg.BOTAO_NOVO.lower()):
+                    tg.enviar_texto("🎬 Gerando um vídeo novo, já te mando.", markup=tg.teclado())
                     cmd_gerar()
-                elif texto.lower().startswith(("/cortes", "/corte")):
-                    link = texto.split(maxsplit=1)[1].strip() if " " in texto else None
+                elif (texto.lower().startswith(("/cortes", "/corte"))
+                      or texto.lower() == tg.BOTAO_CORTES.lower()):
+                    link = texto.split(maxsplit=1)[1].strip() if texto.startswith("/") and " " in texto else None
                     tg.enviar_texto("✂️ Procurando trechos" + (" nesse vídeo" if link else
-                                    " num vídeo Creative Commons") + ". Pode levar uns 10 min.")
+                                    " num vídeo Creative Commons") + ". Pode levar uns 10 min.",
+                                    markup=tg.teclado())
                     cmd_cortes(link)
                 else:
                     tg.enviar_texto(
-                        "Use os botões embaixo do vídeo.\n"
-                        "Para pedir ajuste, responda a mensagem '✏️ O que precisa melhorar'.\n"
-                        "Para um vídeo novo agora, mande /novo.\n"
-                        "Para cortes: /cortes (eu procuro um vídeo) ou /corte <link do YouTube>."
+                        "Use os botões aqui embaixo:\n"
+                        f"• {tg.BOTAO_NOVO}: gera um vídeo agora\n"
+                        f"• {tg.BOTAO_CORTES}: procura um vídeo Creative Commons e faz cortes\n"
+                        "Nos vídeos, use ✅ pra postar e ✏️ pra pedir ajuste (responda a mensagem "
+                        "'✏️ O que precisa melhorar').\n"
+                        "Pra cortar um vídeo específico: /corte <link do YouTube>.",
+                        markup=tg.teclado(),
                     )
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
