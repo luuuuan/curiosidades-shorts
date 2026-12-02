@@ -1,7 +1,7 @@
 """Capa do vídeo: imagem da cena mais forte + título grande, no padrão do canal.
 
-Ela entra como o primeiro instante do vídeo (o respiro antes da 1ª fala), então vira a
-capa padrão no Facebook e no TikTok, e é enviada como miniatura no YouTube.
+Ela NÃO entra no vídeo: vai separada pro Telegram junto com ele e, quando você aprova,
+é enviada como miniatura no YouTube.
 """
 import subprocess
 import textwrap

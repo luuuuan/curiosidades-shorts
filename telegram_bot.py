@@ -61,6 +61,19 @@ def enviar_video(caminho: Path, legenda: str, markup: dict | None = None) -> dic
     return resposta["result"]
 
 
+def enviar_foto(caminho: Path, legenda: str = "") -> dict:
+    import requests
+
+    dados = {"chat_id": config.TELEGRAM_CHAT_ID, "caption": legenda[:1024],
+             "disable_notification": "true"}
+    with open(caminho, "rb") as f:
+        r = requests.post(_url("sendPhoto"), data=dados, files={"photo": f}, timeout=120)
+    resposta = r.json()
+    if not resposta.get("ok"):
+        raise RuntimeError(f"Telegram sendPhoto: {resposta.get('description')}")
+    return resposta["result"]
+
+
 def enviar_texto(texto: str, reply_to: int | None = None, forcar_resposta: bool = False,
                  markup: dict | None = None) -> dict:
     return chamar(

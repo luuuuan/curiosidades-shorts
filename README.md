@@ -233,3 +233,10 @@ rode o mesmo comando com o link no seu PC: `py main.py cortes <link>`.
   Pra trocar, substitua esse arquivo. Os cortes não recebem a marca.
 - **Música de fundo:** coloque MP3s sem direitos autorais na pasta `musica/` (Biblioteca de
   Áudio do YouTube ou Pixabay Music). Ele sorteia uma por vídeo e deixa baixinha.
+
+## Imagens pela OpenAI (opcional, pago)
+1. Crie uma chave em platform.openai.com → API keys e coloque crédito na conta.
+2. Secret `OPENAI_API_KEY` com a chave.
+3. Variável `IMAGE_PROVIDER` com a ordem das fontes, por exemplo
+   `nasa,wikimedia,openai,cloudflare` (a OpenAI entra no lugar da Cloudflare, que vira reserva).
+4. Opcional: variável `OPENAI_IMAGE_QUALITY` = `low` (mais barato) ou `medium` (melhor).
