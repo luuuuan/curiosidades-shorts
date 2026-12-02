@@ -15,9 +15,9 @@ Regras:
 - Evite saúde/medicina, política, religião, tragédias recentes e pessoas reais vivas.
 - Varie a área: ciência, animais, espaço, história, geografia, corpo humano (sem conselho
   médico), tecnologia, idiomas, comida, objetos do dia a dia.
-- TAMANHO: narração total entre 130 e 150 palavras (uns 62 a 70 segundos: o vídeo PRECISA
+- TAMANHO: narração total entre 150 e 170 palavras (uns 62 a 70 segundos: o vídeo PRECISA
   passar de 1 minuto). A cena 1 (gancho) é curta, e CADA UMA das outras cenas tem de 11 a 15
-  palavras (uma ideia por cena). Conte antes de responder: menos de 125 palavras no total é
+  palavras (uma ideia por cena). Conte antes de responder: menos de 145 palavras no total é
   rejeitado. Para render 1 minuto sem enrolar, aprofunde: o porquê, um número concreto, uma
   comparação do dia a dia e um detalhe que quase ninguém conhece.
 - FORMATO deste vídeo: {formato}
@@ -73,10 +73,10 @@ Responda SOMENTE com JSON válido neste formato:
   ]
 }}"""
 
-# Medido no vídeo da Lua: 144 palavras = 69,8 s com a voz do Gemini (~2,1 palavras/s).
-# Alvo de 130-150 palavras = 62 a 70 s (o TikTok só paga vídeo com mais de 1 minuto).
-# A validação aceita uma folga; se faltar pouco, o main.py segura a última imagem até 61 s.
-MIN_PALAVRAS, MAX_PALAVRAS = 118, 180
+# A velocidade da voz varia: o vídeo da Lua deu ~2,1 palavras/s, o do ornitorrinco ~2,65
+# (120 palavras = 45 s). Alvo de 150-170 palavras para passar de 1 minuto (TikTok); se ainda
+# faltar um pouco, o main.py desacelera a narração de leve (até 8%), sem silêncio no final.
+MIN_PALAVRAS, MAX_PALAVRAS = 140, 200
 
 FORMATOS = [
     "FATO ÚNICO: um fato surpreendente explicado do gancho ao porquê.",
@@ -169,7 +169,7 @@ def _validar(r: dict) -> None:
             raise ValueError(f"Gancho começa com '{proibido}'")
 
 
-PROMPT_EXPANDIR = """O roteiro abaixo ficou curto: {palavras} palavras, e precisa de 130 a 150
+PROMPT_EXPANDIR = """O roteiro abaixo ficou curto: {palavras} palavras, e precisa de 150 a 170
 (o vídeo tem de passar de 1 minuto). Aumente SEM mudar o tema nem os fatos que já estão lá:
 acrescente 1 a 3 cenas com detalhes VERDADEIROS e conferíveis (o porquê, um número concreto,
 uma comparação do dia a dia) e, se precisar, alongue um pouco as cenas existentes. Mantenha o
@@ -284,7 +284,7 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
             if ultimo_erro.startswith("Narração"):
                 correcao = (
                     f"\n\nATENÇÃO: a versão anterior saiu com {ultimo_erro.split()[2]} palavras. "
-                    "A narração TOTAL (somando todas as cenas) precisa ter entre 130 e 150 "
+                    "A narração TOTAL (somando todas as cenas) precisa ter entre 150 e 170 "
                     "palavras, para o vídeo passar de 1 minuto. Mantenha o gancho curto, mas "
                     "escreva 9 a 12 cenas depois dele com 11 a 15 palavras CADA, em 10 a 13 "
                     "cenas no total.\n"
@@ -292,7 +292,7 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
             elif "cenas (esperado" in ultimo_erro:
                 correcao = (
                     f"\n\nATENÇÃO: a versão anterior saiu com {ultimo_erro.split()[0]} cenas. "
-                    "Escreva entre 10 e 13 cenas, com 130 a 150 palavras no total.\n"
+                    "Escreva entre 10 e 13 cenas, com 150 a 170 palavras no total.\n"
                 )
             elif ultimo_erro.startswith("Gancho"):
                 correcao = (
