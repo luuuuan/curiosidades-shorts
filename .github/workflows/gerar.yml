@@ -23,19 +23,34 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
+        id: py
         with:
           python-version: "3.12"
-          cache: pip
 
-      - name: Instalar FFmpeg e fonte
+      # bibliotecas já instaladas ficam guardadas: só reinstala se o requirements.txt mudar
+      - name: Cache das bibliotecas
+        id: venv
+        uses: actions/cache@v4
+        with:
+          path: ~/.venv
+          key: venv-${{ runner.os }}-${{ steps.py.outputs.python-version }}-${{ hashFiles('requirements.txt') }}
+
+      # FFmpeg e bibliotecas ao mesmo tempo (antes era um depois do outro)
+      - name: Instalar FFmpeg e dependências
         run: |
-          # o repositório da Microsoft no runner às vezes dá 403 e derruba o apt-get update
-          sudo rm -f /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/microsoft*.sources
-          sudo apt-get update || true
-          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
-
-      - name: Instalar dependências
-        run: pip install -r requirements.txt faster-whisper
+          (
+            # o repositório da Microsoft no runner às vezes dá 403 e derruba o apt-get update
+            sudo rm -f /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/microsoft*.sources
+            sudo apt-get update -qq || true
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core
+          ) > /tmp/apt.log 2>&1 &
+          APT=$!
+          if [ "${{ steps.venv.outputs.cache-hit }}" != "true" ]; then
+            python -m venv ~/.venv
+            ~/.venv/bin/pip install -q -r requirements.txt faster-whisper
+          fi
+          echo "$HOME/.venv/bin" >> "$GITHUB_PATH"
+          wait $APT || { cat /tmp/apt.log; exit 1; }
 
       - name: Cache do modelo Whisper
         uses: actions/cache@v4
