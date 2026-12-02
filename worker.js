@@ -6,10 +6,61 @@
 //   GITHUB_REPO         ex.: luuuuan/curiosidades-shorts
 //   TELEGRAM_SECRET     senha que o configurar_webhook.py mostra
 //   TELEGRAM_CHAT_ID    o mesmo do GitHub
-//   TELEGRAM_BOT_TOKEN  o mesmo do GitHub (usado só pra responder o clique na hora)
+//   TELEGRAM_BOT_TOKEN  o mesmo do GitHub (responde na hora e avisa se der erro)
+//
+// Por que é assim: se o Worker devolve erro, o Telegram segura a mensagem
+// e só tenta de novo minutos depois (e trava as mensagens seguintes).
+// Então o Worker responde "ok" pro Telegram NA HORA e chama o GitHub em
+// segundo plano, tentando 3 vezes. Se mesmo assim falhar, avisa no chat.
+
+const ESPERAS_MS = [0, 1500, 4000];
+
+async function telegram(env, metodo, dados) {
+  if (!env.TELEGRAM_BOT_TOKEN) return;
+  try {
+    await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/${metodo}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dados),
+    });
+  } catch (e) {
+    console.log(`Telegram ${metodo} falhou: ${e}`);
+  }
+}
+
+async function avisarGithub(env, update) {
+  let ultimoErro = "";
+  for (const espera of ESPERAS_MS) {
+    if (espera) await new Promise((r) => setTimeout(r, espera));
+    try {
+      const resposta = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/dispatches`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+          "User-Agent": "curiosidades-shorts-worker",
+        },
+        body: JSON.stringify({ event_type: "telegram", client_payload: { update } }),
+      });
+      if (resposta.ok) return;
+      ultimoErro = `GitHub ${resposta.status}: ${(await resposta.text()).slice(0, 300)}`;
+      // 401/403/404 = token ou repositório errado; tentar de novo não resolve
+      if ([401, 403, 404, 422].includes(resposta.status)) break;
+    } catch (e) {
+      ultimoErro = `Falha de conexão com o GitHub: ${e}`;
+    }
+    console.log(ultimoErro);
+  }
+  await telegram(env, "sendMessage", {
+    chat_id: env.TELEGRAM_CHAT_ID,
+    text: `⚠️ Recebi sua mensagem, mas não consegui avisar o GitHub.\n${ultimoErro}\n\nManda de novo daqui a pouco.`,
+    disable_notification: true,
+  });
+}
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     if (request.method !== "POST") {
       return new Response("Worker do curiosidades-shorts funcionando.");
     }
@@ -19,7 +70,12 @@ export default {
       return new Response("forbidden", { status: 403 });
     }
 
-    const update = await request.json();
+    let update;
+    try {
+      update = await request.json();
+    } catch {
+      return new Response("ignorado"); // corpo inválido: não deixa o Telegram ficar tentando
+    }
     const mensagem = update.callback_query?.message ?? update.message;
     const chat = mensagem?.chat?.id;
 
@@ -28,35 +84,16 @@ export default {
       return new Response("ignorado");
     }
 
-    // Tira o "carregando" do botão na hora
-    if (update.callback_query && env.TELEGRAM_BOT_TOKEN) {
-      await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/answerCallbackQuery`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+    // Retorno imediato pra você: tira o "carregando" do botão / mostra "digitando..."
+    const avisoNaHora = update.callback_query
+      ? telegram(env, "answerCallbackQuery", {
           callback_query_id: update.callback_query.id,
           text: "Recebido! Processando...",
-        }),
-      });
-    }
+        })
+      : telegram(env, "sendChatAction", { chat_id: chat, action: "typing" });
 
-    // Dispara o workflow no GitHub, levando a mensagem junto
-    const resposta = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/dispatches`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${env.GITHUB_TOKEN}`,
-        Accept: "application/vnd.github+json",
-        "Content-Type": "application/json",
-        "User-Agent": "curiosidades-shorts-worker",
-      },
-      body: JSON.stringify({ event_type: "telegram", client_payload: { update } }),
-    });
-
-    if (!resposta.ok) {
-      // Erro 500 faz o Telegram tentar entregar de novo daqui a pouco
-      const detalhe = await resposta.text();
-      return new Response(`GitHub ${resposta.status}: ${detalhe}`, { status: 500 });
-    }
+    // GitHub em segundo plano; o Telegram recebe "ok" sem esperar
+    ctx.waitUntil(Promise.all([avisoNaHora, avisarGithub(env, update)]));
     return new Response("ok");
   },
 };
