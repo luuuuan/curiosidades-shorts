@@ -130,7 +130,9 @@ Liste no máximo os 5 problemas mais graves; se aprovado, "problemas" fica vazio
 PROMPT_CORRIGIR = """O roteiro abaixo foi reprovado na checagem de fatos por estes problemas:
 {problemas}
 
-Corrija APENAS esses trechos, usando a informação certa indicada, e mantenha todo o resto:
+PESQUISE cada problema e corrija APENAS esses trechos com a informação certa, escrevendo de
+forma simples e sem exagero (nada de "nunca", "sempre", "o único" sem prova). Mantenha todo
+o resto:
 tema, gancho (cena 1), número de cenas, tamanho total (~mesma quantidade de palavras), final,
 campos e formato JSON. Se um trecho não tiver como ser corrigido, troque por outro fato
 verdadeiro e simples sobre o mesmo tema. Não invente nada.
@@ -198,6 +200,17 @@ def _checar_openai(prompt: str) -> tuple[str, int]:
             ultimo = e
             print(f"[roteiro] OpenAI {modelo} falhou na checagem ({config.ocultar(e)[:150]})")
     raise RuntimeError(f"OpenAI: {ultimo}")
+
+
+def _pesquisar(prompt: str) -> str:
+    """Pergunta a uma IA que PESQUISA na internet antes de responder (Gemini com Google,
+    depois OpenAI com web_search). Guarda em _pesquisar.fontes quantas fontes usou."""
+    texto = _checar_pesquisando(prompt)
+    _pesquisar.fontes = _checar_pesquisando.fontes
+    return texto
+
+
+_pesquisar.fontes = 0
 
 
 def _checar_pesquisando(prompt: str) -> str:
@@ -405,21 +418,28 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
             roteiro = _perguntar(
                 PROMPT_ROTEIRO.format(anteriores=anteriores, extras=extras, formato=formato) + correcao
             )
-            roteiro = _completar_se_curto(roteiro)
-            roteiro = _encurtar_se_longo(roteiro)
+            roteiro = _completar_se_curto(_encurtar_se_longo(_completar_se_curto(roteiro)))
             _validar(roteiro)
             checagem = _perguntar(
                 PROMPT_CHECAGEM.format(roteiro=json.dumps(roteiro, ensure_ascii=False)),
                 checagem=True,
             )
-            if not checagem.get("aprovado") and checagem.get("problemas"):
-                # reprovado: corrige os trechos apontados e confere de novo (sai bem mais
-                # barato e rápido do que escrever outro roteiro do zero)
-                print(f"[roteiro] reprovado por {len(checagem['problemas'])} problema(s); corrigindo")
-                corrigido = _manter_base(roteiro, _perguntar(PROMPT_CORRIGIR.format(
+            for rodada in range(2):
+                if checagem.get("aprovado") or not checagem.get("problemas"):
+                    break
+                # reprovado: quem corrige é a IA que pesquisa (sabe o fato certo); o Gemini
+                # sem pesquisa trocava um erro por outro. Depois confere de novo.
+                print(f"[roteiro] reprovado por {len(checagem['problemas'])} problema(s); "
+                      f"corrigindo pesquisando (rodada {rodada + 1})")
+                pedido = PROMPT_CORRIGIR.format(
                     problemas="\n".join(f"- {p}" for p in checagem["problemas"]),
-                    roteiro=json.dumps(roteiro, ensure_ascii=False))))
-                corrigido = _encurtar_se_longo(_completar_se_curto(corrigido))
+                    roteiro=json.dumps(roteiro, ensure_ascii=False))
+                try:
+                    novo = _extrair_json(_pesquisar(pedido))
+                except ChecagemIndisponivel:
+                    novo = _perguntar(pedido)
+                corrigido = _manter_base(roteiro, novo)
+                corrigido = _completar_se_curto(_encurtar_se_longo(_completar_se_curto(corrigido)))
                 _validar(corrigido)
                 roteiro = corrigido
                 checagem = _perguntar(
