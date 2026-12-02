@@ -60,8 +60,7 @@ GEMINI_MODEL = _env(
 # os "lite" ficam no fim como reserva se a cota dos outros acabar
 GEMINI_CHECK_MODEL = _env(
     "GEMINI_CHECK_MODEL",
-    "gemini-flash-latest,gemini-3.5-flash,gemini-2.5-flash,gemini-flash-lite-latest,"
-    "gemini-2.5-flash-lite",
+    "gemini-flash-latest,gemini-3.5-flash,gemini-flash-lite-latest",  # os 2.5 foram desligados
 )
 # checagem de fatos SEMPRE pesquisando na internet: Gemini com busca no Google (grátis) e,
 # se falhar, OpenAI com pesquisa na web (se tiver OPENAI_API_KEY). CHECAGEM_GOOGLE=0 pula o
