@@ -240,3 +240,9 @@ rode o mesmo comando com o link no seu PC: `py main.py cortes <link>`.
 3. Variável `IMAGE_PROVIDER` com a ordem das fontes, por exemplo
    `nasa,wikimedia,openai,cloudflare` (a OpenAI entra no lugar da Cloudflare, que vira reserva).
 4. Opcional: variável `OPENAI_IMAGE_QUALITY` = `low` (mais barato) ou `medium` (melhor).
+
+## Modelo de imagem da Cloudflare
+O padrão é o FLUX.2 [klein] 4B (`@cf/black-forest-labs/flux-2-klein-4b`), que desenha bem
+melhor que o FLUX.1 schnell e ainda cabe na cota grátis (~90 imagens/dia). Se ele falhar,
+o robô usa o schnell sozinho. Pra voltar ao antigo, crie a variável `CLOUDFLARE_IMAGE_MODEL`
+com `@cf/black-forest-labs/flux-1-schnell`.

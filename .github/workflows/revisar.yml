@@ -84,6 +84,7 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           IMAGE_PROVIDER: ${{ vars.IMAGE_PROVIDER }}
+          CLOUDFLARE_IMAGE_MODEL: ${{ vars.CLOUDFLARE_IMAGE_MODEL }}
           OPENAI_IMAGE_QUALITY: ${{ vars.OPENAI_IMAGE_QUALITY }}
           GEMINI_TTS_VOICE: ${{ vars.GEMINI_TTS_VOICE }}
           GEMINI_TTS_STYLE: ${{ vars.GEMINI_TTS_STYLE }}

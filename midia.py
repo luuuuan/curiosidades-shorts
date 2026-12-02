@@ -97,14 +97,33 @@ def _baixar(url: str, headers: dict | None = None, timeout: int = 120) -> tuple[
         return r.read(), r.headers.get("Content-Type", "")
 
 
+FLUX1_SCHNELL = "@cf/black-forest-labs/flux-1-schnell"
+
+
 def _imagem_cloudflare(prompt: str, destino: Path, busca: str | None = None) -> Path:
-    """FLUX.1 schnell na Cloudflare Workers AI (cota grátis diária)."""
+    """Imagem de IA na Cloudflare Workers AI (cota grátis diária). Usa o FLUX.2 [klein] 4B,
+    bem melhor que o FLUX.1 schnell; se ele der erro (que não seja cota), cai pro schnell."""
+    modelo = config.CLOUDFLARE_IMAGE_MODEL
+    try:
+        return _cloudflare_modelo(modelo, prompt, destino)
+    except Exception as e:  # noqa: BLE001
+        if modelo == FLUX1_SCHNELL or cota_esgotada(e):
+            raise
+        print(f"[midia] {modelo.split('/')[-1]} falhou ({config.ocultar(e)[:150]}); usando o FLUX.1 schnell")
+        return _cloudflare_modelo(FLUX1_SCHNELL, prompt, destino)
+
+
+def _cloudflare_modelo(modelo: str, prompt: str, destino: Path) -> Path:
     import json
 
     url = (f"https://api.cloudflare.com/client/v4/accounts/{config.CLOUDFLARE_ACCOUNT_ID}"
-           f"/ai/run/{config.CLOUDFLARE_IMAGE_MODEL}")
-    # o modelo só aceita "prompt" e "steps"; qualquer campo a mais dá erro 400
-    corpo = json.dumps({"prompt": (prompt + ESTILO_IMAGEM)[:2048], "steps": 6}).encode()
+           f"/ai/run/{modelo}")
+    texto = (prompt + ESTILO_IMAGEM)[:2048]
+    if "flux-2" in modelo:
+        # os modelos FLUX.2 só aceitam multipart/form-data, mesmo só com o prompt
+        return _cloudflare_multipart(url, texto, destino)
+    # o FLUX.1 schnell só aceita "prompt" e "steps"; qualquer campo a mais dá erro 400
+    corpo = json.dumps({"prompt": texto, "steps": 6}).encode()
     req = urllib.request.Request(url, data=corpo, headers={
         "Authorization": f"Bearer {config.CLOUDFLARE_API_TOKEN}",
         "Content-Type": "application/json",
@@ -127,6 +146,32 @@ def _imagem_cloudflare(prompt: str, destino: Path, busca: str | None = None) -> 
         destino.write_bytes(dados)
         return destino
     resposta = json.loads(dados)
+    imagem = (resposta.get("result") or {}).get("image")
+    if not imagem:
+        raise RuntimeError(f"Cloudflare sem imagem: {str(resposta)[:300]}")
+    destino.write_bytes(base64.b64decode(imagem))
+    return destino
+
+
+def _cloudflare_multipart(url: str, texto: str, destino: Path) -> Path:
+    import requests
+
+    # 768x1344 (em pé, múltiplo de 16): ~105 neurons por imagem, ~90 imagens/dia na cota grátis
+    campos = {"prompt": (None, texto), "width": (None, "768"), "height": (None, "1344")}
+    r = requests.post(url, files=campos, timeout=120, headers={
+        "Authorization": f"Bearer {config.CLOUDFLARE_API_TOKEN}",
+        "User-Agent": "curiosidades-shorts/1.0",
+    })
+    try:
+        resposta = r.json()
+    except ValueError:
+        resposta = {}
+    if r.status_code >= 400 or not resposta.get("success", True):
+        erros = resposta.get("errors") or []
+        motivo = "; ".join(f"{x.get('code')}: {x.get('message')}" for x in erros) or r.reason
+        erro = RuntimeError(f"Cloudflare {r.status_code}: {motivo}")
+        erro.code = r.status_code
+        raise erro
     imagem = (resposta.get("result") or {}).get("image")
     if not imagem:
         raise RuntimeError(f"Cloudflare sem imagem: {str(resposta)[:300]}")
