@@ -86,7 +86,7 @@ WHISPER_MODEL = _env("WHISPER_MODEL", "base")
 # Cloudflare Workers AI (imagens por IA, cota grátis diária)
 CLOUDFLARE_ACCOUNT_ID = _env("CLOUDFLARE_ACCOUNT_ID", "")
 CLOUDFLARE_API_TOKEN = _env("CLOUDFLARE_API_TOKEN", "")
-CLOUDFLARE_IMAGE_MODEL = _env("CLOUDFLARE_IMAGE_MODEL", "@cf/black-forest-labs/flux-1-schnell")
+CLOUDFLARE_IMAGE_MODEL = _env("CLOUDFLARE_IMAGE_MODEL", "@cf/black-forest-labs/flux-2-klein-4b")
 
 # Pexels (fotos reais grátis): chave em pexels.com/api
 PEXELS_API_KEY = _env("PEXELS_API_KEY", "")
