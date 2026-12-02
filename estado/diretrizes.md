@@ -11,3 +11,4 @@ Aprendidas com os seus pedidos de ajuste no Telegram. Pode editar ou apagar linh
 - Deixe um breve silêncio de cerca de 0,5 segundos entre o começo do vídeo e a primeira fala em todos os vídeos.
 - Não incluir a capa do vídeo no início do vídeo.
 - Garantir que todas as imagens estejam estritamente relacionadas ao tema abordado no vídeo.
+- Nas fotos reais, mostre a pessoa ou animal de longe, evitando closes.
