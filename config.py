@@ -63,7 +63,9 @@ GEMINI_CHECK_MODEL = _env(
     "gemini-flash-latest,gemini-3.5-flash,gemini-2.5-flash,gemini-flash-lite-latest,"
     "gemini-2.5-flash-lite",
 )
-# checagem de fatos pesquisando no Google (Gemini com "grounding"); 0 desliga
+# checagem de fatos SEMPRE pesquisando na internet: Gemini com busca no Google (grátis) e,
+# se falhar, OpenAI com pesquisa na web (se tiver OPENAI_API_KEY). CHECAGEM_GOOGLE=0 pula o
+# Gemini e vai direto pra OpenAI.
 CHECAGEM_GOOGLE = _env("CHECAGEM_GOOGLE", "1") != "0"
 GEMINI_TIMEOUT = int(_env("GEMINI_TIMEOUT", "90"))  # segundos esperando cada resposta
 
@@ -109,6 +111,7 @@ OPENAI_API_KEY = _env(
     "OPENAI_API_KEY", obrigatoria=IMAGE_PROVIDER == "openai" or TTS_PROVIDER == "openai"
 )
 OPENAI_IMAGE_MODEL = _env("OPENAI_IMAGE_MODEL", "gpt-image-2.5-flare")  # gpt-image-1 foi desligado em out/2026
+OPENAI_CHECK_MODEL = _env("OPENAI_CHECK_MODEL", "gpt-5-mini,gpt-6.2-astra")  # checagem com pesquisa
 OPENAI_IMAGE_QUALITY = _env("OPENAI_IMAGE_QUALITY", "low")  # low | medium | high
 TTS_MODEL = _env("TTS_MODEL", "gpt-4o-mini-tts")
 TTS_VOICE = _env("TTS_VOICE", "onyx")

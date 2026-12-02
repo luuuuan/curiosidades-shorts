@@ -123,7 +123,7 @@ def montar_legenda(roteiro: dict, video_id: str) -> str:
     tipo = "✂️ Corte" if roteiro.get("tipo") == "corte" else "🎬"
     fonte = f"📚 Fonte: {roteiro['fonte']}\n\n" if roteiro.get("fonte") else ""
     if roteiro.get("checado_google"):
-        fonte += f"🔎 Fatos conferidos no Google ({roteiro['checado_google']} fontes)\n\n"
+        fonte += f"🔎 Fatos conferidos pesquisando na internet ({roteiro['checado_google']} fontes)\n\n"
     return (f"{tipo} {roteiro['titulo']}\n\n{roteiro['descricao']}\n\n{fonte}"
             f"🏷️ {tags}\nid: {video_id}")
 
