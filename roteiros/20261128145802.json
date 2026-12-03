@@ -1,0 +1,46 @@
+{
+  "tema": "A verdadeira cor do Sol",
+  "titulo": "O Sol não é amarelo!",
+  "descricao": "Muitas pessoas crescem achando que o Sol é amarelo ou laranja, mas a ciência comprova que ele emite todas as cores do arco-íris, o que faz com que nossa estrela seja, na verdade, branca.",
+  "tags": [
+    "ciencia",
+    "astronomia",
+    "sol",
+    "espaco",
+    "curiosidades"
+  ],
+  "estilo_voz": "Energetic, engaging, and mysterious tone, natural human pacing for a YouTube Short",
+  "cenas": [
+    {
+      "narracao": "O Sol é amarelo. Mito ou verdade?",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical cinematic shot of the Sun glowing in space, highly detailed",
+      "busca": "sun in space"
+    },
+    {
+      "narracao": "A maioria das pessoas desenha nossa estrela usando giz de cera amarelo ou laranja brilhante na escola.",
+      "visual": "video",
+      "prompt_imagem": "Vertical high quality shot of children drawing with crayons on paper, warm lighting",
+      "busca": "drawing with crayons"
+    },
+    {
+      "narracao": "No entanto, a luz que sai dele carrega todas as cores combinadas em perfeita harmonia.",
+      "visual": "video",
+      "prompt_imagem": "Vertical cinematic shot of a light prism breaking white light into a colorful rainbow",
+      "busca": "prism rainbow light"
+    },
+    {
+      "narracao": "Quando essa mistura chega ao espaço sem filtros, ela forma uma luz totalmente branca.",
+      "visual": "video",
+      "prompt_imagem": "Vertical shot of planet Earth seen from space with the bright white sun shining",
+      "busca": "earth and sun space"
+    },
+    {
+      "narracao": "A atmosfera da Terra engana nossos olhos e faz parecer que...",
+      "visual": "video",
+      "prompt_imagem": "Vertical sunset sky with gradient of orange and blue colors, realistic high quality",
+      "busca": "sunset sky colors"
+    }
+  ],
+  "formato": "MITO OU VERDADE"
+}

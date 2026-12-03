@@ -1,0 +1,91 @@
+{
+  "tema": "O veneno mais letal do mundo na pele de um anfíbio",
+  "titulo": "A rã que esconde o veneno mais letal do mundo",
+  "descricao": "Conhecida como rã-dourada-venenosa, este pequeno anfíbio amazônico carrega toxina suficiente para matar dezenas de pessoas. Um único exemplar esconde um perigo invisível impressionante.",
+  "fonte": "Estudo de herpetologia do American Museum of Natural History e publicações da National Geographic",
+  "tags": [
+    "curiosidades",
+    "animais",
+    "natureza",
+    "ciencia",
+    "shorts"
+  ],
+  "estilo_voz": "suspenseful, energetic, engaging, slightly mysterious tone, moderate pace",
+  "cenas": [
+    {
+      "narracao": "A pequena rã dourada esconde o veneno mais letal do planeta.",
+      "visual": "imagem",
+      "prompt_imagem": "Macro photography of a tiny golden poison dart frog on a dark green rainforest leaf, cinematic lighting, highly detailed, vertical",
+      "busca": "golden poison frog"
+    },
+    {
+      "narracao": "Mas o motivo de tanta toxina é ainda mais bizarro do que parece.",
+      "visual": "imagem",
+      "prompt_imagem": "Dense Amazon rainforest canopy with misty atmosphere, cinematic lighting, highly detailed, vertical",
+      "busca": "amazon rainforest canopy"
+    },
+    {
+      "narracao": "Um único exemplar carrega o suficiente para eliminar dezenas de adultos.",
+      "visual": "imagem",
+      "prompt_imagem": "A small poison dart frog sitting on a mossy branch, macro shot, highly detailed, vertical",
+      "busca": "poison dart frog"
+    },
+    {
+      "narracao": "O mais impressionante é que elas não nascem com essa substância mortal.",
+      "visual": "imagem",
+      "prompt_imagem": "Amazon jungle floor covered in fallen leaves and tiny insects, macro, highly detailed, vertical",
+      "busca": "amazon jungle floor"
+    },
+    {
+      "narracao": "O veneno vem exclusivamente da dieta baseada em pequenos insetos específicos.",
+      "visual": "imagem",
+      "prompt_imagem": "Macro shot of a tiny tropical ant on a green leaf, highly detailed, vertical",
+      "busca": "tropical forest ants"
+    },
+    {
+      "narracao": "Quando criadas em cativeiro com outra comida, elas perdem totalmente a toxicidade.",
+      "visual": "imagem",
+      "prompt_imagem": "A bright golden frog in a terrarium setting, close up, highly detailed, vertical",
+      "busca": "golden frog terrarium"
+    },
+    {
+      "narracao": "Isso prova que o perigo delas é apenas um empréstimo da própria natureza.",
+      "visual": "imagem",
+      "prompt_imagem": "Sunlight rays piercing through deep Amazon jungle trees, cinematic, highly detailed, vertical",
+      "busca": "jungle sunlight rays"
+    },
+    {
+      "narracao": "Indígenas usavam essa toxina nas pontas das zarabatanas para caçar.",
+      "visual": "imagem",
+      "prompt_imagem": "Historical illustration style of Amazon indigenous hunter with blowgun, cinematic, vertical",
+      "busca": "indigenous blowgun hunt"
+    },
+    {
+      "narracao": "Bastava um leve toque na presa para garantir o sucesso imediato.",
+      "visual": "imagem",
+      "prompt_imagem": "Dense tropical jungle foliage with dramatic shadows, cinematic lighting, vertical",
+      "busca": "dense jungle foliage"
+    },
+    {
+      "narracao": "A cor vibrante serve apenas como um aviso claro para qualquer predador.",
+      "visual": "imagem",
+      "prompt_imagem": "Close up of a bright golden frog glowing against dark leaves, vertical",
+      "busca": "golden poison frog macro"
+    },
+    {
+      "narracao": "Um pequeno brilho dourado que guarda o poder de encerrar vidas.",
+      "visual": "imagem",
+      "prompt_imagem": "A tiny golden frog on a dark wet leaf, dramatic lighting, vertical",
+      "busca": "golden dart frog"
+    }
+  ],
+  "formato": "FATO ÚNICO",
+  "creditos": [
+    "Michael Gäbler (CC BY 3.0), via Wikimedia Commons",
+    "Jay (CC BY 2.0), via Wikimedia Commons",
+    "Charles J. Sharp (CC BY-SA 4.0), via Wikimedia Commons",
+    "Dennis G. Jarvis (CC BY-SA 2.0), via Wikimedia Commons",
+    "Pratham.bhoot (CC BY-SA 4.0), via Wikimedia Commons",
+    "H. Zell (CC BY-SA 3.0), via Wikimedia Commons"
+  ]
+}

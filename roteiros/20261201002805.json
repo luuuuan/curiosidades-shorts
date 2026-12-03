@@ -1,0 +1,96 @@
+{
+  "tema": "Mito ou Verdade: O ouro da Terra veio de colisões de estrelas de nêutrons",
+  "titulo": "O ouro da Terra veio de uma colisão de estrelas?",
+  "descricao": "Muita gente acha que o ouro é formado no centro da Terra, mas a ciência prova que todo o metal precioso do nosso planeta tem uma origem cósmica muito mais violenta e distante.",
+  "fonte": "Estudo publicado na revista Physical Review Letters pela colaboração LIGO/Virgo (2017)",
+  "tags": [
+    "shorts",
+    "ciencia",
+    "espacio",
+    "astronomia",
+    "curiosidades"
+  ],
+  "estilo_voz": "Enigmatic, engaging, medium pace, mysterious tone with clear articulation",
+  "cens": [],
+  "cenas": [
+    {
+      "narracao": "Mito ou verdade que todo o ouro da Terra veio diretamente de estrelas?",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic shot of glowing gold nuggets on a dark background",
+      "busca": "gold nuggets"
+    },
+    {
+      "narracao": "A crença popular diz que esse metal precioso foi criado no centro da Terra.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical 3D render of planet Earth cross section showing molten core",
+      "busca": "Earth core"
+    },
+    {
+      "narracao": "No entanto, as altas pressões do nosso planeta não conseguem fabricar elementos tão pesados.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical microscopic view of heavy metal atomic structure under pressure",
+      "busca": "atomic structure"
+    },
+    {
+      "narracao": "Mas a verdadeira origem desse tesouro é bem mais violenta e surpreendente.",
+      "visual": "video",
+      "prompt_imagem": "Vertical space simulation of a massive stellar explosion in a distant galaxy",
+      "busca": "supernova explosion space"
+    },
+    {
+      "narracao": "Pesquisas astronômicas recentes provam que o ouro não nasce em vulcões terrestres.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical detailed shot of the Gemini Observatory telescope dome at night",
+      "busca": "astronomy telescope"
+    },
+    {
+      "narracao": "Ele é fabricado quando duas estrelas de nêutrons, extremamente densas, colidem no espaço profundo.",
+      "visual": "video",
+      "prompt_imagem": "Vertical animation of two massive neutron stars colliding and merging",
+      "busca": "neutron stars collision"
+    },
+    {
+      "narracao": "Para você ter ideia, uma única colisão desse tipo pode gerar uma quantidade de ouro equivalente a várias vezes a massa da Terra.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical scientific infographic showing massive amounts of gold compared to planet Earth",
+      "busca": "gold mass comparison"
+    },
+    {
+      "narracao": "Essa batida cósmica libera tanta energia instantânea que funde átomos em metais preciosos.",
+      "visual": "video",
+      "prompt_imagem": "Vertical vibrant graphic representation of nuclear fusion in deep space",
+      "busca": "nuclear fusion space"
+    },
+    {
+      "narracao": "Quase todo o ouro que usamos hoje viajou milhões de anos-luz pelo cosmos.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical deep space view filled with glowing golden stardust and nebulae",
+      "busca": "deep space nebula"
+    },
+    {
+      "narracao": "Esses elementos pesados caíram aqui através de meteoritos que bombardearam a Terra há bilhões de anos.",
+      "visual": "video",
+      "prompt_imagem": "Vertical cinematic shot of a meteorite burning through Earth atmosphere",
+      "busca": "meteorite atmosphere"
+    },
+    {
+      "narracao": "Portanto, cada aliança ou anel de ouro carrega literalmente poeira de uma colisão estelar ancestral.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical macro close-up of a shiny gold wedding ring on dark surface",
+      "busca": "gold ring macro"
+    },
+    {
+      "narracao": "Uma prova fascinante e real de que somos feitos de poeira de estrelas extremamente raras.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical epic view of the Milky Way galaxy stretching across night sky",
+      "busca": "Milky Way"
+    }
+  ],
+  "formato": "MITO OU VERDADE",
+  "creditos": [
+    "University of Warwick/Mark Garlick (CC BY 4.0), via Wikimedia Commons",
+    "Whyistheskyblue1 (CC BY-SA 4.0), via Wikimedia Commons",
+    "European Space Agency (CC BY-SA 3.0 igo), via Wikimedia Commons",
+    "HOWI- Horsch, Willy (CC BY-SA 4.0), via Wikimedia Commons"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "tema": "Origem do sanduiche",
+  "titulo": "Quem inventou o sanduiche para nao largar o jogo",
+  "descricao": "Descubra como um nobre britanico viciado em cartas criou o sanduiche para conseguir comer sem largar o jogo de baralho.",
+  "fonte": "Registros historicos do Conde de Sandwich e biografias do seculo 18 no British Museum",
+  "tags": [
+    "shorts",
+    "curiosidades",
+    "historia",
+    "comida",
+    "fatoshistoricos"
+  ],
+  "estilo_voz": "Fast-paced, engaging, curious tone with a slight mysterious vibe",
+  "cenas": [
+    {
+      "narracao": "O sanduiche nasceu na mesa de jogo para salvar uma partida de cartas.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of 18th century British gentlemen playing cards in a dimly lit noble room",
+      "busca": "18th century card game"
+    },
+    {
+      "narracao": "Mas o motivo real dessa invenhaofoi ainda mais estranho do que parece.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic portrait of an 18th century British nobleman looking intensely at cards",
+      "busca": "John Montagu Earl of Sandwich"
+    },
+    {
+      "narracao": "No seculo dezoito, o quarto conde de Sandwich era completamente viciado em jogatina.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic painting of old London gentlemen club interior with wooden tables",
+      "busca": "historic London club"
+    },
+    {
+      "narracao": "Ele passava vinte e quatro horas seguidas apostando dinheiro sem aceitar nenhuma pausa.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of old playing cards and golden coins on a dark wooden table",
+      "busca": "vintage playing cards"
+    },
+    {
+      "narracao": "Com fome extrema, o nobre recusou um jantar formal para nao abandonar a mesa.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic painting of an opulent 18th century dining room with empty chairs",
+      "busca": "18th century dining room"
+    },
+    {
+      "narracao": "Ele exigiu que o empregado colocasse uma carne assada bem recheada entre dois paes.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic photo of rustic roast beef between artisan bread slices on a wooden board",
+      "busca": "roast beef sandwich"
+    },
+    {
+      "narracao": "Assim ele comia com uma das maos enquanto segurava as cartas com a outra.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic photo of a person holding a sandwich with one hand while playing cards",
+      "busca": "eating sandwich while playing"
+    },
+    {
+      "narracao": "Os amigos acharam a ideia brilhante e comecaram a pedir o mesmo prato inusitado.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic painting of wealthy men in a pub ordering food and drinks together",
+      "busca": "men eating in pub"
+    },
+    {
+      "narracao": "Eles gritavam para o garcom trazer o mesmo que o Sandwich estava comendo agora.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic photo of a classic British tavern counter with traditional food",
+      "busca": "British tavern interior"
+    },
+    {
+      "narracao": "O apelido pegou tao rapido que virou o nome oficial do lanche no mundo.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic photo of a delicious stacked sandwich cut in half on rustic paper",
+      "busca": "club sandwich halved"
+    },
+    {
+      "narracao": "Um vicio em jogos acabou criando a refeicao mais famosa do planeta inteiro.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic photo of fresh modern sandwiches wrapped and ready to eat on display",
+      "busca": "gourmet sandwiches display"
+    }
+  ],
+  "formato": "ORIGEM",
+  "creditos": [
+    "4chewnahdoe (CC BY-SA 4.0), via Wikimedia Commons"
+  ]
+}
