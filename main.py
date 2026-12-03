@@ -160,7 +160,10 @@ def avisar_falha(o_que: str, erro: Exception, tarefa: dict | None = None) -> Non
                  "A da Cloudflare volta às 21h (horário de Brasília). Depois disso, toque em "
                  "🔁 Tentar de novo.\n\nDetalhe: " + config.ocultar(erro)[:300])
     markup = tg.botao_tentar(estado.salvar_pendente(tarefa)) if tarefa else None
-    tg.enviar_texto(texto, markup=markup)
+    try:
+        tg.enviar_texto(texto, markup=markup)
+    except Exception as e:  # noqa: BLE001  (o erro original já está no log; não troca por este)
+        print(f"[main] não consegui avisar a falha no Telegram: {config.ocultar(e)}")
 
 
 def _tentar_de_novo(cq: dict, pid: str) -> None:
@@ -174,7 +177,7 @@ def _tentar_de_novo(cq: dict, pid: str) -> None:
     tg.responder_clique(cq["id"], "Tentando de novo...")
     acao = tarefa.get("acao")
     if acao == "gerar":
-        tg.enviar_texto("🎬 Tentando gerar o vídeo de novo, já te mando.")
+        tg.avisar("🎬 Tentando gerar o vídeo de novo, já te mando.")
         cmd_gerar()
     elif acao == "refazer":
         try:
@@ -194,7 +197,7 @@ def _tentar_de_novo(cq: dict, pid: str) -> None:
             traceback.print_exc()
             avisar_falha("O Facebook deu erro de novo", e, tarefa)
     elif acao == "cortes":
-        tg.enviar_texto("✂️ Tentando os cortes de novo. Pode levar uns 10 min.")
+        tg.avisar("✂️ Tentando os cortes de novo. Pode levar uns 10 min.")
         cmd_cortes(tarefa.get("link"))
 
 
@@ -302,11 +305,11 @@ def _pedir_ajuste(cq: dict, vid: str) -> None:
 def _refazer(vid: str, feedback: str, aprender: bool = True) -> None:
     import telegram_bot as tg
 
-    tg.enviar_texto(f"🔄 Refazendo o vídeo #{vid} com o seu pedido. Já te mando.")
+    tg.avisar(f"🔄 Refazendo o vídeo #{vid} com o seu pedido. Já te mando.")
     regra = extrair_regra(feedback) if aprender else None
     if regra:
         estado.adicionar_regra(regra)
-        tg.enviar_texto(f"📝 Anotei pra todos os próximos vídeos: {regra}")
+        tg.avisar(f"📝 Anotei pra todos os próximos vídeos: {regra}")
     anterior = estado.carregar_roteiro(vid)
     if anterior and anterior.get("tipo") == "corte":
         return _refazer_corte(vid, anterior, feedback)
@@ -419,12 +422,12 @@ def cmd_revisar() -> int:
                     tarefa = {"acao": "refazer", "vid": vid, "feedback": texto}
                     _refazer(vid, texto)
                 elif texto.lower() in ("/novo", "/gerar", "novo", tg.BOTAO_NOVO.lower()):
-                    tg.enviar_texto("🎬 Gerando um vídeo novo, já te mando.", markup=tg.teclado())
+                    tg.avisar("🎬 Gerando um vídeo novo, já te mando.", markup=tg.teclado())
                     cmd_gerar()
                 elif (texto.lower().startswith(("/cortes", "/corte"))
                       or texto.lower() == tg.BOTAO_CORTES.lower()):
                     link = texto.split(maxsplit=1)[1].strip() if texto.startswith("/") and " " in texto else None
-                    tg.enviar_texto("✂️ Procurando trechos" + (" nesse vídeo" if link else
+                    tg.avisar("✂️ Procurando trechos" + (" nesse vídeo" if link else
                                     " num vídeo Creative Commons") + ". Pode levar uns 10 min.",
                                     markup=tg.teclado())
                     cmd_cortes(link)
