@@ -53,6 +53,7 @@ Regras:
   Seja específico: 'NASA' ou 'estudos científicos' sozinhos não servem; diga QUAL página,
   missão, artigo ou verbete.
   Se você não consegue citar uma fonte real e específica, escolha outro fato. Nunca invente.
+  Prefira fatos que estejam na Wikipédia: é lá que a checagem confere.
 - Dentro dos textos, use aspas simples (') em vez de aspas duplas.
 
 NÃO repita nenhum destes temas já publicados:
@@ -202,10 +203,47 @@ def _checar_openai(prompt: str) -> tuple[str, int]:
     raise RuntimeError(f"OpenAI: {ultimo}")
 
 
-def _pesquisar(prompt: str) -> str:
-    """Pergunta a uma IA que PESQUISA na internet antes de responder (Gemini com Google,
-    depois OpenAI com web_search). Guarda em _pesquisar.fontes quantas fontes usou."""
-    texto = _checar_pesquisando(prompt)
+BLOCO_PROVAS = """
+ATENÇÃO: agora você NÃO tem acesso à internet. No lugar dela, abaixo estão trechos de fontes
+que eu busquei sobre o tema (Wikipédia e outras), numerados. Use esses trechos como prova:
+- Afirmação que CONTRADIZ os trechos = ERRO (diga o certo e cite o [número] do trecho).
+- Afirmação específica (número, data, prazo, recorde, 'o único', mecanismo) que os trechos
+  não confirmam: só aceite se for conhecimento consolidado que você conhece com segurança.
+  Na dúvida, é ERRO ("não confirmado nas fontes").
+- Para corrigir algo, use a informação dos trechos; não invente.
+
+TRECHOS DAS FONTES:
+{provas}
+"""
+
+
+def _com_provas(prompt: str, provas: str) -> str:
+    """Põe os trechos das fontes antes do roteiro, no pedido de checagem ou de correção."""
+    bloco = BLOCO_PROVAS.format(provas=provas)
+    if "\nRoteiro:\n" in prompt:
+        return prompt.replace("\nRoteiro:\n", bloco + "\nRoteiro:\n", 1)
+    return prompt + "\n" + bloco
+
+
+def _checar_com_fontes(prompt: str, roteiro: dict) -> str:
+    """Checagem grátis: as provas vêm da Wikipédia (e do Tavily, se tiver chave) e o Gemini
+    SEM busca (que é grátis) julga com os trechos na mão."""
+    import fontes
+    import gemini
+
+    provas, nomes = fontes.provas(roteiro)
+    texto = gemini.texto(_com_provas(prompt, provas), modelos=config.GEMINI_CHECK_MODEL,
+                         temperatura=0.2, voltas=1)
+    _extrair_json(texto)
+    _checar_pesquisando.fontes = len(nomes)
+    _checar_pesquisando.nomes = nomes
+    print(f"[roteiro] checagem com {len(nomes)} fonte(s) buscadas (Wikipédia/Tavily)")
+    return texto
+
+
+def _pesquisar(prompt: str, roteiro: dict) -> str:
+    """Pergunta a uma IA COM fontes da internet na mão (ver _checar_pesquisando)."""
+    texto = _checar_pesquisando(prompt, roteiro)
     _pesquisar.fontes = _checar_pesquisando.fontes
     return texto
 
@@ -213,13 +251,25 @@ def _pesquisar(prompt: str) -> str:
 _pesquisar.fontes = 0
 
 
-def _checar_pesquisando(prompt: str) -> str:
-    """Confere os fatos SEMPRE pesquisando na internet: primeiro o Gemini com busca no
-    Google (grátis); se falhar, a OpenAI com pesquisa na web (se tiver chave). Sem nenhuma
-    das duas, o roteiro não é aprovado (a IA "de memória" deixava passar erro)."""
+def _checar_pesquisando(prompt: str, roteiro: dict) -> str:
+    """Confere os fatos SEMPRE com fontes da internet, nesta ordem:
+    1. grátis: provas buscadas na Wikipédia (+ Tavily) e o Gemini julgando com elas;
+    2. Gemini com busca no Google (CHECAGEM_GOOGLE=1; é pago nos modelos Gemini 3);
+    3. OpenAI com pesquisa na web (se tiver OPENAI_API_KEY; pago).
+    Sem nenhuma, o roteiro não é aprovado (a IA "de memória" deixava passar erro).
+    Se a Wikipédia não tem nada do tema, levanta fontes.SemProvas: é melhor trocar de fato."""
+    import fontes
     import gemini
 
+    _checar_pesquisando.nomes = []
     erros = []
+    try:
+        return _checar_com_fontes(prompt, roteiro)
+    except fontes.SemProvas:
+        raise
+    except Exception as e:  # noqa: BLE001
+        erros.append(f"Wikipédia+Gemini: {str(e)[:150]}")
+        print(f"[roteiro] checagem com fontes da Wikipédia falhou ({str(e)[:150]})")
     if config.CHECAGEM_GOOGLE:
         try:
             texto = gemini.texto(prompt, modelos=config.GEMINI_CHECK_MODEL,
@@ -228,6 +278,7 @@ def _checar_pesquisando(prompt: str) -> str:
             if not gemini.ultimas_fontes:
                 raise RuntimeError("o Gemini respondeu sem pesquisar")
             _checar_pesquisando.fontes = len(gemini.ultimas_fontes)
+            _checar_pesquisando.nomes = list(gemini.ultimas_fontes)
             print(f"[roteiro] checagem com busca no Google ({_checar_pesquisando.fontes} fontes)")
             return texto
         except Exception as e:  # noqa: BLE001
@@ -243,20 +294,22 @@ def _checar_pesquisando(prompt: str) -> str:
         except Exception as e:  # noqa: BLE001
             erros.append(str(e)[:150])
     raise ChecagemIndisponivel(
-        "não consegui conferir os fatos pesquisando na internet, então não aprovei o roteiro "
-        f"({'; '.join(erros) or 'nenhuma checagem com pesquisa configurada'}). "
+        "não consegui conferir os fatos com fontes da internet, então não aprovei o roteiro "
+        f"({'; '.join(erros) or 'nenhuma checagem configurada'}). "
         "Tente de novo daqui a pouco."
     )
 
 
 _checar_pesquisando.fontes = 0
+_checar_pesquisando.nomes = []
 
 
-def _perguntar(prompt: str, checagem: bool = False) -> dict:
+def _perguntar(prompt: str, checagem: dict | None = None) -> dict:
+    """checagem = o roteiro sendo conferido: aí a resposta vem com fontes da internet."""
     if config.LLM_PROVIDER == "claude":
         texto = _claude(prompt)
-    elif checagem:
-        texto = _checar_pesquisando(prompt)
+    elif checagem is not None:
+        texto = _checar_pesquisando(prompt, checagem)
     else:
         texto = _gemini(prompt)
     return _extrair_json(texto)
@@ -422,7 +475,7 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
             _validar(roteiro)
             checagem = _perguntar(
                 PROMPT_CHECAGEM.format(roteiro=json.dumps(roteiro, ensure_ascii=False)),
-                checagem=True,
+                checagem=roteiro,
             )
             for rodada in range(2):
                 if checagem.get("aprovado") or not checagem.get("problemas"):
@@ -435,7 +488,7 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
                     problemas="\n".join(f"- {p}" for p in checagem["problemas"]),
                     roteiro=json.dumps(roteiro, ensure_ascii=False))
                 try:
-                    novo = _extrair_json(_pesquisar(pedido))
+                    novo = _extrair_json(_pesquisar(pedido, roteiro))
                 except ChecagemIndisponivel:
                     novo = _perguntar(pedido)
                 corrigido = _manter_base(roteiro, novo)
@@ -444,10 +497,12 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
                 roteiro = corrigido
                 checagem = _perguntar(
                     PROMPT_CHECAGEM.format(roteiro=json.dumps(roteiro, ensure_ascii=False)),
-                    checagem=True,
+                    checagem=roteiro,
                 )
             if checagem.get("aprovado"):
                 roteiro["checado_google"] = _checar_pesquisando.fontes
+                if _checar_pesquisando.nomes:
+                    roteiro["fontes_checagem"] = _checar_pesquisando.nomes[:8]
                 roteiro["formato"] = formato.split(":")[0]
                 print(f"[roteiro] aprovado: {roteiro['titulo']}")
                 return roteiro
@@ -471,6 +526,11 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
                 correcao = (
                     f"\n\nATENÇÃO: a versão anterior saiu com {ultimo_erro.split()[0]} cenas. "
                     "Escreva entre 10 e 13 cenas, com 150 a 170 palavras no total.\n"
+                )
+            elif ultimo_erro.startswith("Sem fontes"):
+                correcao = (
+                    f"\n\nATENÇÃO: a versão anterior foi descartada: {ultimo_erro}. Escolha um "
+                    "fato que esteja bem documentado na Wikipédia, pra dar pra conferir.\n"
                 )
             elif ultimo_erro.startswith("Gancho"):
                 correcao = (
