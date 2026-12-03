@@ -205,7 +205,11 @@ def escolher(fonte: dict, palavras: list, total: float, qtd: int,
     prompt = PROMPT_CORTES.format(titulo=fonte["titulo"], qtd=qtd, extras=extras,
                                   transcricao=_texto_com_tempos(palavras)[:60000])
     for tentativa in range(3):
-        bruto = _extrair_json(gemini.texto(prompt)).get("cortes", [])
+        try:
+            bruto = _extrair_json(gemini.texto(prompt)).get("cortes", [])
+        except ValueError as e:  # resposta torta: pede de novo
+            print(f"[cortes] tentativa {tentativa + 1}: {e}")
+            continue
         cortes = [c for c in (_ajustar(c, palavras, total) for c in bruto) if c]
         if cortes:
             return cortes[:qtd]

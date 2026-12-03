@@ -145,12 +145,20 @@ Responda SOMENTE com o JSON completo do roteiro corrigido."""
 
 
 def _extrair_json(texto: str) -> dict:
+    """O 1º objeto JSON da resposta. Ignora o que vier depois (a IA às vezes repete o
+    JSON ou comenta no fim, e isso dava "Extra data")."""
     inicio, fim = texto.find("{"), texto.rfind("}")
     if inicio == -1 or fim == -1:
         raise ValueError("Resposta sem JSON")
     try:
         return json.loads(texto[inicio : fim + 1])
     except json.JSONDecodeError as e:
+        try:
+            obj, _ = json.JSONDecoder().raw_decode(texto, inicio)
+            if isinstance(obj, dict):
+                return obj
+        except json.JSONDecodeError:
+            pass
         raise ValueError(f"JSON inválido: {e}") from e
 
 

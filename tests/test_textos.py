@@ -60,3 +60,9 @@ def test_id_do_pedido():
     assert main._id_do_pedido("O que precisa melhorar no vídeo #20261130161300?") == "20261130161300"
     assert main._id_do_pedido("sem id aqui") is None
     assert main._id_do_pedido("#abc?") is None
+
+
+def test_extrair_json_ignora_o_que_vem_depois():
+    from roteiro import _extrair_json
+    texto = '```json\n{"cortes": [{"inicio": 1, "fim": 30}]}\n```\nOutra opção: {"cortes": []}'
+    assert _extrair_json(texto) == {"cortes": [{"inicio": 1, "fim": 30}]}
