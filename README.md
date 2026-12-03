@@ -8,7 +8,8 @@ o vídeo vertical com zoom e legenda → **manda pra você aprovar no Telegram**
 posta no YouTube; se pedir ajuste, refaz com o seu pedido e manda de novo.
 
 Cada pedido de ajuste que vale pra todos os vídeos (ex.: "voz mais calma") vira uma regra
-em `estado/diretrizes.md`, e os próximos roteiros já seguem. Pode editar esse arquivo à vontade.
+em `diretrizes.md` (no branch `estado`), e os próximos roteiros já seguem. Pode editar esse
+arquivo à vontade: no GitHub, troque o branch para `estado` antes de abrir o arquivo.
 
 O canal não repete tema: antes de cada vídeo, o script lê os últimos títulos do canal.
 Se a voz do Gemini falhar ou bater o limite, o edge-tts entra no lugar automaticamente.
@@ -136,8 +137,20 @@ São três agendamentos:
   Se não tiver nada novo, termina em segundos.
 - **Gerar cortes** (`cortes.yml`): todo dia às 11h (Brasília) faz cortes pro segundo canal.
 
-Os workflows salvam os roteiros e as regras na pasta `estado/` com commits automáticos.
-Isso também evita que o GitHub pause o agendamento (ele pausa repositório parado há 60 dias).
+### A memória do robô: branch `estado`
+Os roteiros, as regras (`diretrizes.md`), as tarefas de "Tentar de novo" e o
+`ultima_execucao.txt` ficam no branch **`estado`**, separados do código. Cada workflow baixa
+esse branch na pasta `estado/` e, no fim, salva lá com um commit "Robô: …". Assim o `main`
+só recebe as suas mudanças de código. Os commits do robô também evitam que o GitHub pause o
+agendamento (ele pausa repositório parado há 60 dias).
+
+**No PC**, a pasta `estado/` fica fora do `main` (está no `.gitignore`). Pra ter a memória
+de verdade nela (ex.: rodar `py main.py` sem repetir tema), baixe o branch uma vez:
+```
+git worktree add estado estado
+```
+Pra atualizar depois: `git -C estado pull`. Sem isso o robô funciona igual no PC, só começa
+com a memória vazia.
 
 > O agendamento do GitHub pode atrasar alguns minutos em horário de pico. É normal.
 
