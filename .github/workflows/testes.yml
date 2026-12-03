@@ -1,0 +1,30 @@
+name: Testes
+
+# Só roda quando o código muda (os commits do robô mexem só em estado/ e não disparam isto)
+on:
+  push:
+    paths: ["**.py", "requirements.txt", ".github/workflows/testes.yml"]
+  pull_request:
+    paths: ["**.py", "requirements.txt", ".github/workflows/testes.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -q -r requirements.txt pytest
+
+      - name: Rodar os testes
+        run: python -m pytest -q

@@ -1,0 +1,62 @@
+"""Textos que vão pro público: descrição, hashtags, legenda do Telegram."""
+import main
+import redes
+import telegram_bot as tg
+
+
+def test_hashtags_shorts_uma_vez_no_fim_sem_acento():
+    h = redes.hashtags(["Ciência", "shorts", "animais", "animais"]).split()
+    assert h[-1] == "#shorts" and h.count("#shorts") == 1
+    assert "#ciencia" in h and h.count("#animais") == 1
+    assert h[:3] == ["#curiosidades", "#mundocurioso", "#vocesabia"]
+
+
+def test_hashtags_respeita_limite():
+    h = redes.hashtags([f"tema{i}" for i in range(30)], limite=10).split()
+    assert len(h) == 10 and h[-1] == "#shorts"
+
+
+def test_credito_curto():
+    assert redes._credito_curto("Fulano (CC BY 4.0), via Wikimedia Commons") == "Fulano (CC BY 4.0)"
+    assert (redes._credito_curto("commons.wikimedia.org/wiki/File%3AX.jpg (CC BY 4.0)")
+            == "Wikimedia Commons (CC BY 4.0)")
+
+
+def test_descricao_completa_sem_fonte_e_com_creditos_numa_linha():
+    dados = {"descricao": "Texto.", "fonte": "Australian Museum",
+             "creditos": ["A (CC BY 4.0), via Wikimedia Commons", "A (CC BY 4.0)"],
+             "credito_pexels": True}
+    assert redes.descricao_completa(dados) == "Texto.\n\n📷 A (CC BY 4.0), Pexels"
+
+
+def test_descricao_sem_creditos():
+    assert redes.descricao_completa({"descricao": "Só isso."}) == "Só isso."
+
+
+def test_texto_tiktok_troca_shorts_por_fyp_e_corta_em_2200():
+    t = redes.texto_tiktok({"titulo": "T", "descricao": "x" * 3000, "tags": []})
+    assert len(t) == 2200
+    t = redes.texto_tiktok({"titulo": "T", "descricao": "D", "tags": []})
+    assert t.endswith("#fyp") and "#shorts" not in t
+
+
+def test_legenda_do_telegram_ida_e_volta():
+    roteiro = {"titulo": "O animal fofo", "descricao": "Duas frases.\nOutra linha.",
+               "fonte": "Australian Museum", "tags": ["animais", "natureza"],
+               "checado_google": 2}
+    lido = tg.ler_legenda(tg.montar_legenda(roteiro, "2026120312000047"))
+    assert lido == {"titulo": "O animal fofo", "descricao": "Duas frases.\nOutra linha.",
+                    "tags": ["animais", "natureza"], "fonte": "Australian Museum"}
+
+
+def test_legenda_de_corte():
+    legenda = tg.montar_legenda({"titulo": "Corte", "descricao": "D", "tipo": "corte"}, "1")
+    assert tg.ler_legenda(legenda)["tipo"] == "corte"
+
+
+def test_id_do_pedido():
+    assert main._id_do_pedido("✏️ O que precisa melhorar no vídeo #2026120312000047?\nResponda") \
+        == "2026120312000047"
+    assert main._id_do_pedido("O que precisa melhorar no vídeo #20261130161300?") == "20261130161300"
+    assert main._id_do_pedido("sem id aqui") is None
+    assert main._id_do_pedido("#abc?") is None

@@ -4,7 +4,8 @@
 - estado/diretrizes.md      : regras que você foi ensinando com os pedidos de ajuste
 """
 import json
-from datetime import datetime
+import secrets
+from datetime import datetime, timedelta
 from pathlib import Path
 
 PASTA = Path(__file__).with_name("estado")
@@ -14,10 +15,23 @@ PENDENTES = PASTA / "pendentes"  # tarefas que falharam e esperam o botão "Tent
 
 
 def novo_id() -> str:
-    base = int(datetime.now().strftime("%Y%m%d%H%M%S"))
-    while (ROTEIROS / f"{base}.json").exists():
-        base += 1
-    return str(base)
+    """Data e hora + 2 dígitos sorteados (ex.: 2026120312000047).
+
+    Os dígitos sorteados evitam que duas execuções em paralelo no GitHub (máquinas
+    diferentes, sem ver os arquivos uma da outra) criem o mesmo id no mesmo segundo.
+    Só números, porque o id vai nos botões e no '#id' das mensagens do Telegram."""
+    while True:
+        vid = datetime.now().strftime("%Y%m%d%H%M%S") + f"{secrets.randbelow(100):02d}"
+        if not (ROTEIROS / f"{vid}.json").exists() and not (PENDENTES / f"{vid}.json").exists():
+            return vid
+
+
+def data_do_id(vid: str) -> datetime | None:
+    """Quando o id foi criado (os 14 primeiros dígitos são a data e a hora)."""
+    try:
+        return datetime.strptime(vid[:14], "%Y%m%d%H%M%S")
+    except ValueError:
+        return None
 
 
 def salvar_roteiro(video_id: str, roteiro: dict) -> None:
@@ -70,9 +84,8 @@ def adicionar_regra(regra: str) -> None:
 def salvar_pendente(tarefa: dict) -> str:
     """Guarda o que falhou (ex.: {"acao": "refazer", "vid": ..., "feedback": ...})."""
     PENDENTES.mkdir(parents=True, exist_ok=True)
+    limpar_pendentes()
     pid = novo_id()
-    while (PENDENTES / f"{pid}.json").exists():
-        pid = str(int(pid) + 1)
     (PENDENTES / f"{pid}.json").write_text(json.dumps(tarefa, ensure_ascii=False), encoding="utf-8")
     return pid
 
@@ -85,3 +98,18 @@ def pegar_pendente(pid: str) -> dict | None:
     tarefa = json.loads(arquivo.read_text(encoding="utf-8"))
     arquivo.unlink()
     return tarefa
+
+
+def limpar_pendentes(dias: int = 3, agora: datetime | None = None) -> int:
+    """Apaga as tarefas de 'Tentar de novo' com mais de X dias (ninguém vai tocar mais nelas).
+    Usa a data do nome do arquivo: no GitHub a data de modificação é sempre a do checkout."""
+    if not PENDENTES.exists():
+        return 0
+    limite = (agora or datetime.now()) - timedelta(days=dias)
+    apagadas = 0
+    for arquivo in PENDENTES.glob("*.json"):
+        criada = data_do_id(arquivo.stem)
+        if criada and criada < limite:
+            arquivo.unlink()
+            apagadas += 1
+    return apagadas

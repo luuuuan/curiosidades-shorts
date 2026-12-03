@@ -169,7 +169,7 @@ def _tentar_de_novo(cq: dict, pid: str) -> None:
     tarefa = estado.pegar_pendente(pid)
     tg.trocar_botoes(cq["message"]["message_id"], None)
     if not tarefa:
-        tg.responder_clique(cq["id"], "Essa tarefa já foi refeita")
+        tg.responder_clique(cq["id"], "Essa tarefa já foi refeita ou expirou")
         return
     tg.responder_clique(cq["id"], "Tentando de novo...")
     acao = tarefa.get("acao")
@@ -388,6 +388,11 @@ def cmd_revisar() -> int:
     print(f"[revisar] {len(updates)} novidade(s){' (via Worker)' if via_webhook else ''}")
     for u in updates:
         tarefa = None  # o que repetir se der erro (botão 🔁 Tentar de novo)
+        # Marca como lida ANTES de processar: se a execução morrer no meio (ex.: limite de
+        # tempo) depois de postar, a mesma aprovação não roda de novo e o vídeo não sobe
+        # duas vezes. Erros comuns já chegam no Telegram com o botão 🔁 Tentar de novo.
+        if not via_webhook:
+            tg.confirmar_ate(u["update_id"])
         try:
             cq = u.get("callback_query")
             msg = u.get("message")
@@ -440,9 +445,6 @@ def cmd_revisar() -> int:
                 avisar_falha(rotulo, e, tarefa)
             except Exception:  # noqa: BLE001
                 pass
-        finally:
-            if not via_webhook:
-                tg.confirmar_ate(u["update_id"])
     return 0
 
 

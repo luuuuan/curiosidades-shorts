@@ -28,6 +28,42 @@ async function telegram(env, metodo, dados) {
   }
 }
 
+// Tira os botões da mensagem assim que você toca em um deles. Sem isso, dois toques
+// rápidos em ✅ abrem duas execuções em paralelo no GitHub e o vídeo sobe duas vezes.
+// Serve de trava: no 2º toque os botões já sumiram e o Telegram responde "message is not
+// modified" -> devolve false e esse toque é ignorado. (O main.py devolve os botões se a
+// postagem der erro.)
+async function tirarBotoes(env, cq) {
+  if (!cq?.message?.reply_markup || !env.TELEGRAM_BOT_TOKEN) return true;
+  try {
+    const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/editMessageReplyMarkup`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: cq.message.chat.id,
+        message_id: cq.message.message_id,
+        reply_markup: { inline_keyboard: [] },
+      }),
+    });
+    if (r.ok) return true;
+    const erro = await r.text();
+    return !erro.includes("message is not modified");
+  } catch (e) {
+    console.log(`Não consegui tirar os botões: ${e}`);
+    return true; // na dúvida, processa (melhor do que perder o seu clique)
+  }
+}
+
+// Se não deu pra avisar o GitHub, devolve os botões pra você poder tocar de novo
+async function devolverBotoes(env, cq) {
+  if (!cq?.message?.reply_markup) return;
+  await telegram(env, "editMessageReplyMarkup", {
+    chat_id: cq.message.chat.id,
+    message_id: cq.message.message_id,
+    reply_markup: cq.message.reply_markup,
+  });
+}
+
 async function avisarGithub(env, update) {
   let ultimoErro = "";
   for (const espera of ESPERAS_MS) {
@@ -52,6 +88,7 @@ async function avisarGithub(env, update) {
     }
     console.log(ultimoErro);
   }
+  await devolverBotoes(env, update.callback_query);
   await telegram(env, "sendMessage", {
     chat_id: env.TELEGRAM_CHAT_ID,
     text: `⚠️ Recebi sua mensagem, mas não consegui avisar o GitHub.\n${ultimoErro}\n\nManda de novo daqui a pouco.`,
@@ -84,10 +121,21 @@ export default {
       return new Response("ignorado");
     }
 
+    const cq = update.callback_query;
+
+    // Os botões somem antes de chamar o GitHub; toque repetido no mesmo botão é ignorado
+    if (cq && !(await tirarBotoes(env, cq))) {
+      ctx.waitUntil(telegram(env, "answerCallbackQuery", {
+        callback_query_id: cq.id,
+        text: "Já estou cuidando disso 👍",
+      }));
+      return new Response("ok");
+    }
+
     // Retorno imediato pra você: tira o "carregando" do botão / mostra "digitando..."
-    const avisoNaHora = update.callback_query
+    const avisoNaHora = cq
       ? telegram(env, "answerCallbackQuery", {
-          callback_query_id: update.callback_query.id,
+          callback_query_id: cq.id,
           text: "Recebido! Processando...",
         })
       : telegram(env, "sendChatAction", { chat_id: chat, action: "typing" });

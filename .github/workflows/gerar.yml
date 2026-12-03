@@ -2,7 +2,7 @@ name: Gerar Short
 
 on:
   schedule:
-    # Horário em UTC: 14h e 22h UTC = 11h e 19h em Brasília
+    # Horário em UTC (Brasília = UTC - 3): 07, 11, 16 e 20 UTC
     - cron: "0 07,11,16,20 * * *"  # 04h, 08h, 13h e 17h de Brasília
   workflow_dispatch: # botão "Run workflow" para gerar na hora
 
