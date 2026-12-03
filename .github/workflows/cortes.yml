@@ -72,7 +72,7 @@ jobs:
           YT_PRIVACY: public
           VIDEOS_POR_EXECUCAO: "1"
           LINK: ${{ github.event.inputs.link }}
-        run: python main.py cortes $LINK
+        run: python main.py cortes "$LINK"
 
       # Salva o roteiro no repositório. Também evita que o GitHub pause o
       # agendamento por falta de atividade (ele faz isso após 60 dias parado).

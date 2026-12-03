@@ -1,7 +1,8 @@
 """Imagens e narração (com o tempo de cada palavra, para legenda e troca de cena).
 
 Modo grátis (padrão):
-  - Imagens: Pollinations (sem cadastro)
+  - Imagens: fotos reais (NASA, Wikimedia), IA da Cloudflare (FLUX), Pexels e Pixabay,
+    na ordem de IMAGE_PROVIDER (se uma falhar, tenta a próxima)
   - Narração: Gemini TTS (reserva: edge-tts)
 Modo pago (opcional): OpenAI para imagem e/ou voz.
 """

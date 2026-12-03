@@ -79,6 +79,9 @@ Opcional: `py -m pip install faster-whisper` deixa a legenda sincronizada certin
 a legenda usa um tempo estimado (fica um pouco menos precisa). No GitHub Actions ele já é
 instalado automaticamente.
 
+**Testes:** `py -m pip install pytest` e depois `py -m pytest`. Não usam internet nem as
+suas chaves. No GitHub eles rodam sozinhos (workflow **Testes**) sempre que o código muda.
+
 ## 4. Bot do Telegram
 
 1. No Telegram, abra o **@BotFather**, mande `/newbot`, escolha um nome e um usuário
@@ -126,11 +129,12 @@ respondeu.
 4. Para testar na hora: **Actions → Gerar Short → Run workflow**. Clique na execução para
    ver o log. Em poucos minutos o vídeo chega no Telegram.
 
-São dois agendamentos:
-- **Gerar Short** (`gerar.yml`): gera um vídeo às 11h e às 19h (Brasília) e manda pro
+São três agendamentos:
+- **Gerar Short** (`gerar.yml`): gera um vídeo às 4h, 8h, 13h e 17h (Brasília) e manda pro
   Telegram. Para mudar, edite o `cron` (o horário é em UTC: Brasília + 3h).
 - **Revisar respostas do Telegram** (`revisar.yml`): a cada 15 min vê se você respondeu.
   Se não tiver nada novo, termina em segundos.
+- **Gerar cortes** (`cortes.yml`): todo dia às 11h (Brasília) faz cortes pro segundo canal.
 
 Os workflows salvam os roteiros e as regras na pasta `estado/` com commits automáticos.
 Isso também evita que o GitHub pause o agendamento (ele pausa repositório parado há 60 dias).
@@ -147,7 +151,7 @@ resposta dispara a revisão na hora.
    repositório. Permissions → Repository → **Contents: Read and write**. Copie o token.
 2. **Worker:** no painel da Cloudflare, Compute → **Workers & Pages** → Create → Start with
    Hello World → Deploy. Depois **Edit code**, apague tudo, cole o conteúdo de
-   `cloudflare-worker/worker.js` e clique em **Deploy**. Anote o endereço
+   `worker.js` e clique em **Deploy**. Anote o endereço
    (`https://....workers.dev`).
 3. **Variáveis do Worker** (Settings → Variables and Secrets, tipo Secret):
    `GITHUB_TOKEN`, `GITHUB_REPO` (ex.: `luuuuan/curiosidades-shorts`), `TELEGRAM_CHAT_ID`,
@@ -170,7 +174,8 @@ resposta dispara a revisão na hora.
 | `GEMINI_TTS_VOICE` | Puck | Voz: Puck, Charon, Kore, Fenrir, Orus, Aoede, Zephyr, Leda... |
 | `GEMINI_TTS_STYLE` | narrador animado | Jeito de falar (em inglês funciona melhor) |
 | `GEMINI_TTS_MODEL` | gemini-3.8-flash-tts | Ou gemini-3.8-flash-lite-tts |
-| `GEMINI_MODEL` | gemini-flash-latest | Modelo do roteiro |
+| `GEMINI_MODEL` | gemini-flash-lite-latest, ... | Modelos do roteiro, em ordem (se um falhar, usa o próximo) |
+| `GEMINI_CHECK_MODEL` | gemini-flash-latest, ... | Modelos da checagem de fatos, em ordem |
 | `VIDEOS_POR_EXECUCAO` | 1 | Vídeos por execução |
 | `YT_PRIVACY` | public | public, unlisted ou private |
 | `TTS_PROVIDER` | gemini | gemini, edge ou openai |
@@ -196,7 +201,9 @@ Quando você toca em **Aprovar**, depois do YouTube o robô:
 
 ## Alternativa: Render
 O `Dockerfile` e o `render.yaml` continuam na pasta, caso prefira rodar como Cron Job no
-Render (pago, mínimo de US$ 1/mês). Ele está configurado só para o modo sem aprovação;
+Render (pago, mínimo de US$ 1/mês). Ele está configurado só para o modo sem aprovação
+(posta direto) e roda nos mesmos horários do `gerar.yml`. Preencha no Render as mesmas
+chaves dos secrets do GitHub (Gemini, Cloudflare, Pexels, Pixabay e YouTube);
 para usar o Telegram no Render seria preciso um segundo cron job rodando `python main.py revisar`.
 
 ## Boas práticas para não perder monetização
