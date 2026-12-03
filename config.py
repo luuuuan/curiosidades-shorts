@@ -62,10 +62,15 @@ GEMINI_CHECK_MODEL = _env(
     "GEMINI_CHECK_MODEL",
     "gemini-flash-latest,gemini-3.5-flash,gemini-flash-lite-latest",  # os 2.5 foram desligados
 )
-# checagem de fatos SEMPRE pesquisando na internet: Gemini com busca no Google (grátis) e,
-# se falhar, OpenAI com pesquisa na web (se tiver OPENAI_API_KEY). CHECAGEM_GOOGLE=0 pula o
-# Gemini e vai direto pra OpenAI.
-CHECAGEM_GOOGLE = _env("CHECAGEM_GOOGLE", "1") != "0"
+# Checagem de fatos SEMPRE com fontes da internet (ver fontes.py e roteiro.py):
+# 1) grátis: o robô busca as provas na Wikipédia (+ Tavily, se tiver TAVILY_API_KEY) e o
+#    Gemini sem busca julga com os trechos;
+# 2) CHECAGEM_GOOGLE=1: Gemini com busca no Google. Desligado por padrão: nos modelos
+#    Gemini 3 essa busca é paga (no plano grátis dá erro 429) e os 2.5 não aceitam conta nova;
+# 3) OpenAI com pesquisa na web, se tiver OPENAI_API_KEY (pago).
+CHECAGEM_GOOGLE = _env("CHECAGEM_GOOGLE", "0") == "1"
+# Tavily (opcional, grátis ~1.000 buscas/mês, sem cartão): chave em app.tavily.com
+TAVILY_API_KEY = _env("TAVILY_API_KEY", "")
 GEMINI_TIMEOUT = int(_env("GEMINI_TIMEOUT", "90"))  # segundos esperando cada resposta
 
 # Claude (só se LLM_PROVIDER=claude)

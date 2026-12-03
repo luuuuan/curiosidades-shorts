@@ -2,7 +2,7 @@
 
 Gera e posta Shorts de curiosidades sozinho, de graça, rodando no GitHub Actions.
 
-**Fluxo:** Gemini escreve o roteiro → uma segunda chamada checa os fatos → Cloudflare (FLUX)
+**Fluxo:** Gemini escreve o roteiro → os fatos são conferidos na Wikipédia → Cloudflare (FLUX)
 gera as imagens, com fotos do Pexels de reserva → Gemini TTS narra em pt-BR → Whisper marca o tempo de cada palavra → FFmpeg monta
 o vídeo vertical com zoom e legenda → **manda pra você aprovar no Telegram** → se aprovar,
 posta no YouTube; se pedir ajuste, refaz com o seu pedido e manda de novo.
@@ -38,6 +38,24 @@ Se a voz do Gemini falhar ou bater o limite, o edge-tts entra no lugar automatic
   grátis da Cloudflare volta às 21h (horário de Brasília).
 
 Precisa de pelo menos uma das duas fontes de imagem; com as duas, se uma falhar, a outra assume.
+
+### Checagem de fatos (grátis)
+Antes de virar vídeo, todo roteiro é conferido com fontes da internet:
+1. o Gemini diz quais assuntos buscar;
+2. o robô busca esses assuntos na **Wikipédia** (português e inglês, sem chave) e separa os
+   parágrafos que falam do que o roteiro afirma;
+3. o Gemini lê esses trechos e aprova ou aponta o erro (citando a fonte). Se reprovar, o robô
+   corrige com base nos trechos e confere de novo.
+
+No Telegram o vídeo chega com as fontes usadas ("🔎 Fatos conferidos em 3 fonte(s): ...").
+Se a Wikipédia não tiver nada do assunto, o robô troca de fato.
+
+- **Tavily (opcional, grátis):** buscador para o que não está na Wikipédia. Crie conta em
+  app.tavily.com (~1.000 buscas/mês grátis, sem cartão) e salve a chave como `TAVILY_API_KEY`.
+  Cada checagem gasta até 3 buscas.
+- A busca do Google dentro do Gemini (`CHECAGEM_GOOGLE=1`) ficou desligada: nos modelos
+  Gemini 3 ela é paga (no plano grátis dá erro de cota) e os modelos 2.5 não aceitam conta nova.
+- Com `OPENAI_API_KEY`, a OpenAI com pesquisa na web entra de reserva (pago).
 
 ## 2. YouTube (feito uma vez só)
 
@@ -126,6 +144,7 @@ respondeu.
    - `CLOUDFLARE_ACCOUNT_ID` e `CLOUDFLARE_API_TOKEN`
    - `PEXELS_API_KEY`
    - `PIXABAY_API_KEY`
+   - `TAVILY_API_KEY` (opcional)
 3. Aba **Actions** → libere os workflows se o GitHub pedir.
 4. Para testar na hora: **Actions → Gerar Short → Run workflow**. Clique na execução para
    ver o log. Em poucos minutos o vídeo chega no Telegram.
