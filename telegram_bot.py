@@ -14,6 +14,9 @@ import config
 
 TIMEOUT = 120
 ESPERAS = (2, 5, 10)  # segundos entre as tentativas quando a rede falha
+# envio de arquivo: (conectar, sem nenhum progresso). Não é o tempo total: um envio lento
+# mas andando continua; um envio parado é desistido em 60s e tentado de novo (antes: 5 min)
+TIMEOUT_ARQUIVO = (20, 60)
 
 
 def _url(metodo: str) -> str:
@@ -108,7 +111,8 @@ def enviar_video(caminho: Path, legenda: str, markup: dict | None = None) -> dic
         dados["reply_markup"] = json.dumps(markup)
     def uma_vez() -> dict:
         with open(caminho, "rb") as f:  # abre de novo a cada tentativa (o arquivo é relido)
-            r = requests.post(_url("sendVideo"), data=dados, files={"video": f}, timeout=300)
+            r = requests.post(_url("sendVideo"), data=dados, files={"video": f},
+                              timeout=TIMEOUT_ARQUIVO)
         return _verificar("sendVideo", r.json())
 
     return _com_rede(uma_vez, "sendVideo")
@@ -121,7 +125,8 @@ def enviar_foto(caminho: Path, legenda: str = "") -> dict:
              "disable_notification": "true"}
     def uma_vez() -> dict:
         with open(caminho, "rb") as f:
-            r = requests.post(_url("sendPhoto"), data=dados, files={"photo": f}, timeout=120)
+            r = requests.post(_url("sendPhoto"), data=dados, files={"photo": f},
+                              timeout=TIMEOUT_ARQUIVO)
         return _verificar("sendPhoto", r.json())
 
     return _com_rede(uma_vez, "sendPhoto")
