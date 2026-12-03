@@ -264,8 +264,22 @@ onde postar. Os cortes já vêm com o crédito do autor na descrição.
 - **Vídeo seu, no PC:** `py main.py cortes C:\caminho\video.mp4 "Crédito: Fulano"`
   (precisa de ffmpeg, `pip install faster-whisper yt-dlp` e, pra links, o Deno).
 
-Se o YouTube bloquear o download no GitHub ("sign in to confirm you're not a bot"),
-rode o mesmo comando com o link no seu PC: `py main.py cortes <link>`.
+### Cortes no PC (`fazer_cortes.bat`)
+O YouTube bloqueia o download pelos servidores do GitHub ("sign in to confirm you're not a
+bot"), então os cortes de vídeos do YouTube rodam no seu PC. O `fazer_cortes.bat`, na pasta do
+projeto, faz tudo: instala o que faltar (FFmpeg, Deno, bibliotecas), baixa a memória do robô
+(branch `estado`), faz os cortes, manda pro Telegram e salva a memória no GitHub.
+
+- **Dois cliques:** pergunta o link (vazio = o robô procura um vídeo Creative Commons).
+- `fazer_cortes.bat <link>`: corta esse vídeo sem perguntar nada.
+- `fazer_cortes.bat auto`: procura um vídeo sozinho, sem perguntar nem pausar.
+
+Precisa do `.env` com as mesmas chaves do GitHub, **incluindo `YT2_REFRESH_TOKEN`** (sem ele
+o corte chega sem o botão do canal de cortes; o `.bat` avisa).
+
+**Todo dia sozinho:** Agendador de Tarefas do Windows → Criar Tarefa Básica → Diariamente,
+no horário que quiser → Iniciar um programa: o caminho do `fazer_cortes.bat`, com o argumento
+`auto`, e "Iniciar em" a pasta do projeto. O PC precisa estar ligado nesse horário.
 
 ## 8. Marca d'água e música
 - **Marca d'água:** o robô usa `assets/logo.png` (PNG com fundo transparente) no canto de cima.

@@ -132,8 +132,8 @@ def baixar_fonte(fonte: dict, pasta: Path) -> Path:
         erro = (r.stderr or r.stdout).strip().splitlines()[-1:] or ["sem detalhes"]
         if "bot" in erro[0].lower() or "sign in" in erro[0].lower():
             raise RuntimeError("O YouTube bloqueou o download pelo servidor do GitHub. "
-                               "Rode no seu PC (dois cliques em fazer_cortes.bat) ou com o "
-                               f"link: py main.py cortes {fonte['url']}")
+                               "Rode no seu PC: dois cliques no fazer_cortes.bat (pasta do "
+                               f"projeto) e cole este link: {fonte['url']}")
         raise RuntimeError(f"Falha ao baixar o vídeo: {erro[0]}")
     return destino
 
