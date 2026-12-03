@@ -1,4 +1,5 @@
-"""Memória do robô, salva no próprio repositório (pasta estado/).
+"""Memória do robô, na pasta estado/ (que é o branch "estado" do repositório: os
+workflows baixam esse branch nela e salvam lá no fim; o main só tem o código).
 
 - estado/roteiros/<id>.json : roteiro de cada vídeo enviado pra aprovação
 - estado/diretrizes.md      : regras que você foi ensinando com os pedidos de ajuste
