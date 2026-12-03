@@ -1,0 +1,23 @@
+{
+  "tipo": "corte",
+  "canal_sugerido": 2,
+  "titulo": "O músculo dos estudantes explicado",
+  "descricao": "Descubra o trapézio, conhecido como o músculo dos estudantes devido à tensão gerada ao estudar com a cabeça baixa.\n\nTrecho de: Sistema Locomotor: Muscular — Instituto Lis\nhttps://www.youtube.com/watch?v=0EDmYjua4vI\nLicença Creative Commons (CC BY). Vídeo recortado e legendado.",
+  "tags": [
+    "shorts",
+    "anatomia",
+    "estudantes",
+    "musculatura"
+  ],
+  "chamada": "Por que seu pescoço dói?",
+  "inicio": 422.69,
+  "fim": 482.85,
+  "fonte": {
+    "id": "0EDmYjua4vI",
+    "titulo": "Sistema Locomotor: Muscular",
+    "canal": "Instituto Lis",
+    "url": "https://www.youtube.com/watch?v=0EDmYjua4vI",
+    "licenca": "creativeCommon",
+    "minutos": 13.05
+  }
+}

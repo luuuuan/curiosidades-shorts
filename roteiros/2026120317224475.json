@@ -1,0 +1,24 @@
+{
+  "tipo": "corte",
+  "canal_sugerido": 2,
+  "titulo": "O Músculo dos Estudantes",
+  "descricao": "Descubra qual é o músculo conhecido como o músculo dos estudantes e por que ele fica dolorido após muito tempo com a cabeça baixa.\n\nTrecho de: Sistema Locomotor: Muscular — Instituto Lis\nhttps://www.youtube.com/watch?v=0EDmYjua4vI\nLicença Creative Commons (CC BY). Vídeo recortado e legendado.",
+  "tags": [
+    "shorts",
+    "musculatura",
+    "dor nas costas",
+    "estatística",
+    "anatomia"
+  ],
+  "chamada": "Por que dói ao estudar?",
+  "inicio": 422.69,
+  "fim": 483.69,
+  "fonte": {
+    "id": "0EDmYjua4vI",
+    "titulo": "Sistema Locomotor: Muscular",
+    "canal": "Instituto Lis",
+    "url": "https://www.youtube.com/watch?v=0EDmYjua4vI",
+    "licenca": "creativeCommon",
+    "minutos": 13.05
+  }
+}
