@@ -14,9 +14,11 @@ import config
 
 TIMEOUT = 120
 ESPERAS = (2, 5, 10)  # segundos entre as tentativas quando a rede falha
-# envio de arquivo: (conectar, sem nenhum progresso). Não é o tempo total: um envio lento
-# mas andando continua; um envio parado é desistido em 60s e tentado de novo (antes: 5 min)
-TIMEOUT_ARQUIVO = (20, 60)
+# envio de arquivo: (conectar/enviar, esperar a resposta). Não é o tempo total: é quanto
+# tempo a conexão pode ficar PARADA. Durante o envio vale o 1º número; redes instáveis param
+# 20-40s no meio e voltam, então 20s derrubava tudo. Envio parado por 90s: tenta de novo.
+TIMEOUT_ARQUIVO = (90, 120)
+ESPERAS_ARQUIVO = (5, 10, 20, 30, 60)  # arquivo grande sofre mais com rede ruim: 6 tentativas
 
 
 def _url(metodo: str) -> str:
@@ -43,10 +45,10 @@ def _erro_de_rede(e: Exception) -> bool:
         return False
 
 
-def _com_rede(func, descricao: str):
+def _com_rede(func, descricao: str, esperas: tuple = ESPERAS):
     """Roda func() e repete se a conexão cair. A rede entre o GitHub e o Telegram às vezes
     derruba uma chamada no meio; sem repetir, um simples aviso derrubava o pedido inteiro."""
-    for n, espera in enumerate((*ESPERAS, None), 1):
+    for n, espera in enumerate((*esperas, None), 1):
         try:
             return func()
         except Exception as e:  # noqa: BLE001
@@ -115,7 +117,7 @@ def enviar_video(caminho: Path, legenda: str, markup: dict | None = None) -> dic
                               timeout=TIMEOUT_ARQUIVO)
         return _verificar("sendVideo", r.json())
 
-    return _com_rede(uma_vez, "sendVideo")
+    return _com_rede(uma_vez, "sendVideo", ESPERAS_ARQUIVO)
 
 
 def enviar_foto(caminho: Path, legenda: str = "") -> dict:
@@ -129,7 +131,7 @@ def enviar_foto(caminho: Path, legenda: str = "") -> dict:
                               timeout=TIMEOUT_ARQUIVO)
         return _verificar("sendPhoto", r.json())
 
-    return _com_rede(uma_vez, "sendPhoto")
+    return _com_rede(uma_vez, "sendPhoto", ESPERAS_ARQUIVO)
 
 
 BOTAO_NOVO = "🎬 Novo vídeo"

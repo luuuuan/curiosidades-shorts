@@ -64,3 +64,9 @@ def test_avisar_nunca_derruba_o_trabalho(monkeypatch):
 
     monkeypatch.setattr(tg, "enviar_texto", quebra)
     tg.avisar("🎬 Gerando um vídeo novo")  # não levanta erro
+
+
+def test_arquivo_tem_mais_tentativas(sem_espera):
+    func, estado = _falha_n_vezes(5, ConnectionResetError(104, "reset"))
+    assert tg._com_rede(func, "sendVideo", tg.ESPERAS_ARQUIVO) == "ok"
+    assert estado["chamadas"] == 6
