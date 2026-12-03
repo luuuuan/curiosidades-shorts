@@ -1,0 +1,114 @@
+{
+  "tema": "A origem surpreendente do salto alto na Europa",
+  "titulo": "A verdadeira origem brutal do salto alto",
+  "descricao": "Descubra como os sapatos de salto alto começaram a ser usados pela cavalaria persa desde o século X para firmar os pés nos estribos, cultura que se disseminou pela Europa no fim do século XVI.",
+  "fonte": "Encyclopædia Britannica e Victoria and Albert Museum (Exibição 'Shoes: Pleasure and Pain')",
+  "tags": [
+    "curiosidades",
+    "historia",
+    "calcados",
+    "moda",
+    "shorts"
+  ],
+  "estilo_voz": "dynamic, engaging, slightly mysterious tone with a fast pace",
+  "cenas": [
+    {
+      "narracao": "O salto alto foi criado originalmente para homens.",
+      "visual": "imagem",
+      "prompt_imagem": "historical painting of 10th century Persian cavalrymen wearing riding boots, cinematic lighting, highly detailed",
+      "busca": "Persian cavalry painting"
+    },
+    {
+      "narracao": "Mas o motivo original é ainda mais estranho e militar, longe de qualquer conceito de moda atual.",
+      "visual": "imagem",
+      "prompt_imagem": "close up of old leather riding stirrup with antique metal fitting, dramatic shadow, museum exhibition lighting",
+      "busca": "antique stirrup leather"
+    },
+    {
+      "narracao": "Na Pérsia, a cavalaria usava botas com saltos para garantir que os pés ficassem seguros.",
+      "visual": "imagem",
+      "prompt_imagem": "ancient Persian warrior on horseback holding a bow, desert landscape background, historical illustration style",
+      "busca": "Persian warrior horse"
+    },
+    {
+      "narracao": "Eles montavam a cavalo usando arcos e flechas pesados em plena batalha.",
+      "visual": "imagem",
+      "prompt_imagem": "ancient horse archer in full gear aiming an arrow, cinematic composition, moody atmosphere",
+      "busca": "mounted archer historical"
+    },
+    {
+      "narracao": "Para conseguir isso, a cavalaria persa contava com uma inovação mecânica engenhosa.",
+      "visual": "imagem",
+      "prompt_imagem": "ancient cavalry unit preparing for battle, dusty plains, historical reenactment style",
+      "busca": "ancient cavalry formation"
+    },
+    {
+      "narracao": "O salto encaixava perfeitamente no estribo, travando o pé com firmeza.",
+      "visual": "imagem",
+      "prompt_imagem": "antique riding boot heel locked into a heavy metal stirrup, macro shot, detailed leather texture",
+      "busca": "riding boot stirrup"
+    },
+    {
+      "narracao": "Isso impedia que o pé escorregasse para frente durante a investida veloz.",
+      "visual": "imagem",
+      "prompt_imagem": "cavalry charge silhouette against a dusty horizon, epic historical drama style, wide angle",
+      "busca": "cavalry charge silhouette"
+    },
+    {
+      "narracao": "O design militar garantia um tiro certeiro em movimento, permitindo que atirassem flechas de forma mais eficaz.",
+      "visual": "imagem",
+      "prompt_imagem": "ancient Persian horse archer drawing bow string, detailed armor, cinematic historical art",
+      "busca": "archery on horseback"
+    },
+    {
+      "narracao": "No fim do século XVI, a cultura persa disseminou-se pela Europa, influenciando a moda.",
+      "visual": "imagem",
+      "prompt_imagem": "17th century European nobleman portrait wearing elaborate riding boots with heels, oil painting style",
+      "busca": "17th century nobleman"
+    },
+    {
+      "narracao": "Ter saltos altos mostrava riqueza e poder na corte, já que demonstrava que a pessoa possuía cavalos.",
+      "visual": "imagem",
+      "prompt_imagem": "ornate baroque palace interior with marble floors, soft natural window light, historical ambiance",
+      "busca": "baroque palace interior"
+    },
+    {
+      "narracao": "Apenas quem não precisava trabalhar a pé podia usar sapatos altos e impraticáveis.",
+      "visual": "imagem",
+      "prompt_imagem": "luxury antique leather shoes with high heels displayed on a velvet pillow, museum lighting",
+      "busca": "antique high heels"
+    },
+    {
+      "narracao": "Séculos mais tarde, as mulheres adotaram o estilo para si, redefinindo completamente o seu significado.",
+      "visual": "imagem",
+      "prompt_imagem": "historical fashion exhibition of 18th century women shoes, elegant lighting, detailed fabrics",
+      "busca": "historic womens shoes"
+    },
+    {
+      "narracao": "Um calçado brutal de guerra que viajou séculos e virou símbolo definitivo de elegância.",
+      "visual": "imagem",
+      "prompt_imagem": "modern elegant high heel shoe isolated on dark background, dramatic studio lighting, minimalist",
+      "busca": "high heel shoe"
+    }
+  ],
+  "checado_google": 14,
+  "fontes_checagem": [
+    "Wikipédia (pt): Salto-alto",
+    "Wikipédia (en): High-heeled shoe",
+    "Wikipédia (pt): Oxiatres da Pérsia",
+    "Wikipédia (en): Military history of Iran",
+    "Wikipédia (pt): Estribo (osso)",
+    "Wikipédia (en): Stirrup",
+    "Wikipédia (pt): Moda",
+    "Wikipédia (en): 1650–1700 in Western fashion"
+  ],
+  "formato": "ORIGEM",
+  "creditos": [
+    "Samuraiantiqueworld (CC BY-SA 3.0), via Wikimedia Commons",
+    "Wolfmann (CC BY-SA 4.0), via Wikimedia Commons",
+    "Kamil Grzebyta (CC BY 3.0), via Wikimedia Commons",
+    "Chatsam (CC BY-SA 3.0), via Wikimedia Commons",
+    "Danÿa (CC BY-SA 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAIBH2sRor2OoOiCrTxWXw86hmRYq0A_AAL3DGsbnpGQRO4LVbiNhHSZAQADAgADdwADPQQ"
+}
