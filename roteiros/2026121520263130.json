@@ -1,0 +1,113 @@
+{
+  "tema": "A durabilidade do concreto romano",
+  "titulo": "O segredo do concreto romano que nunca quebra",
+  "descricao": "O concreto da Roma Antiga desafia a engenharia moderna ao se fortalecer com o tempo. Entenda como uma reação química autossustentável permitiu que essas estruturas resistissem por milênios.",
+  "fonte": "Estudo publicado na revista Science Advances (2023) por pesquisadores do MIT",
+  "tags": [
+    "curiosidades",
+    "historia",
+    "engenharia",
+    "ciencia",
+    "tecnologia"
+  ],
+  "estilo_voz": "Authoritative, engaging, and clear with a rhythmic pace to build curiosity",
+  "cenas": [
+    {
+      "narracao": "O concreto romano antigo é tecnicamente superior ao nosso concreto moderno.",
+      "visual": "imagem",
+      "prompt_imagem": "Wide cinematic shot of the Pantheon interior showing the massive concrete dome and light streaming through the oculus",
+      "busca": "Pantheon Rome dome"
+    },
+    {
+      "narracao": "Mas como uma estrutura tão velha consegue superar as tecnologias de hoje?",
+      "visual": "imagem",
+      "prompt_imagem": "Close up extreme detail of ancient Roman concrete texture showing rough limestone aggregates and weathered stone",
+      "busca": "Roman concrete texture"
+    },
+    {
+      "narracao": "A resposta está nos componentes químicos únicos usados pelos antigos engenheiros romanos.",
+      "visual": "imagem",
+      "prompt_imagem": "Ancient Roman architect holding architectural plans in a marble setting, historical illustration style",
+      "busca": "Roman architect blueprint"
+    },
+    {
+      "narracao": "Eles misturavam cal virgem com cinzas vulcânicas para criar uma liga durável.",
+      "visual": "imagem",
+      "prompt_imagem": "Historical representation of Roman workers mixing volcanic ash and lime in a large stone basin",
+      "busca": "Roman construction workers"
+    },
+    {
+      "narracao": "Quando a chuva atinge esse material, acontece uma reação química surpreendentemente complexa.",
+      "visual": "video",
+      "prompt_imagem": "Rain falling on an ancient stone wall surface, cinematic lighting, moody atmosphere",
+      "busca": "rain on ancient stone"
+    },
+    {
+      "narracao": "A cal se dissolve e se recristaliza, preenchendo as rachaduras existentes internamente.",
+      "visual": "imagem",
+      "prompt_imagem": "Scientific close up diagram showing chemical crystal growth inside a crack in stone",
+      "busca": "mineral crystallization macro"
+    },
+    {
+      "narracao": "É literalmente um concreto capaz de se auto curar ao longo dos séculos.",
+      "visual": "imagem",
+      "prompt_imagem": "Abstract visualization of building material structure, glowing particles connecting gaps",
+      "busca": "self healing material"
+    },
+    {
+      "narracao": "Enquanto nossas construções atuais degradam em décadas, as deles ganham força estrutural.",
+      "visual": "video",
+      "prompt_imagem": "Timelapse transition between a crumbling modern concrete building and a solid ancient wall",
+      "busca": "decaying modern concrete"
+    },
+    {
+      "narracao": "Existem portos romanos submersos que permanecem intactos sob a água salgada constante.",
+      "visual": "video",
+      "prompt_imagem": "Underwater shot of ancient stone pier structures covered in marine growth with sunlight piercing through",
+      "busca": "underwater roman ruins"
+    },
+    {
+      "narracao": "O sal do oceano na verdade ajuda a fortalecer ainda mais essa mistura.",
+      "visual": "imagem",
+      "prompt_imagem": "Close up of sea salt water washing over ancient Roman brickwork near the ocean",
+      "busca": "roman ruins ocean"
+    },
+    {
+      "narracao": "A ciência moderna só conseguiu desvendar esse mistério químico recentemente, em estudos detalhados.",
+      "visual": "video",
+      "prompt_imagem": "Modern laboratory equipment scanning ancient stone samples, high tech research facility",
+      "busca": "laboratory testing stone"
+    },
+    {
+      "narracao": "É um exemplo clássico de engenharia antiga superando a nossa capacidade tecnológica atual.",
+      "visual": "imagem",
+      "prompt_imagem": "Wide aerial shot of Colosseum Rome ruins at sunset, impressive architecture",
+      "busca": "Colosseum Rome aerial"
+    },
+    {
+      "narracao": "O passado deixou um legado de pedra que o futuro ainda tenta imitar.",
+      "visual": "imagem",
+      "prompt_imagem": "Sun setting behind ancient Roman ruins casting long shadows across the landscape",
+      "busca": "Roman ruins sunset"
+    }
+  ],
+  "checado_google": 14,
+  "fontes_checagem": [
+    "Wikipédia (pt): Opus caementicium",
+    "Wikipédia (en): Roman concrete",
+    "Wikipédia (pt): História da ciência",
+    "Wikipédia (en): Ancient Roman engineering",
+    "Wikipédia (pt): Cal",
+    "Wikipédia (en): Calcium oxide",
+    "Wikipédia (pt): Cinza vulcânica",
+    "Wikipédia (en): Volcanic ash"
+  ],
+  "formato": "3 FATOS",
+  "creditos": [
+    "commons.wikimedia.org/wiki/File%3AA_shard_of_a_Roman_ceramic_vessel_%28FindID_481380%29.jpg (CC BY-SA 2.0)",
+    "Zhoudeng1234 (CC BY-SA 4.0), via Wikimedia Commons",
+    "Carole Raddato from FRANKFURT, Germany (CC BY-SA 2.0), via Wikimedia Commons",
+    "Dennis G. Jarvis (CC BY-SA 2.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAIBW2shoniBk8gGjjwUdh4wwZaY6Sp0AAKjDWsbE0gRRfiS5H0kcWzOAQADAgADdwADPQQ"
+}
