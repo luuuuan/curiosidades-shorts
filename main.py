@@ -284,8 +284,12 @@ def _outras_redes(video: Path, dados: dict, vid: str, msg_id: int, file_id: str)
             traceback.print_exc()
             avisar_falha("Postei no YouTube, mas o Facebook deu erro", e,
                          {"acao": "facebook", "vid": vid, "file_id": file_id})
-    tg.enviar_texto("📱 Legenda pronta pro TikTok (é só copiar e postar o vídeo acima "
-                    "pelo app):\n\n" + redes.texto_tiktok(dados), reply_to=msg_id)
+    # botão de copiar do Telegram aceita até 256 caracteres
+    legenda = redes.texto_tiktok(dados, limite=256)
+    tg.enviar_texto("📱 Legenda pro TikTok (toque em Copiar e cole ao postar o vídeo "
+                    "acima pelo app):\n\n" + legenda, reply_to=msg_id,
+                    markup={"inline_keyboard": [[{"text": "📋 Copiar legenda",
+                                                  "copy_text": {"text": legenda}}]]})
 
 
 def _pedir_ajuste(cq: dict, vid: str) -> None:

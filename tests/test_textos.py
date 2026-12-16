@@ -33,9 +33,9 @@ def test_descricao_sem_creditos():
     assert redes.descricao_completa({"descricao": "Só isso."}) == "Só isso."
 
 
-def test_texto_tiktok_troca_shorts_por_fyp_e_corta_em_2200():
+def test_texto_tiktok_troca_shorts_por_fyp_e_cabe_no_limite():
     t = redes.texto_tiktok({"titulo": "T", "descricao": "x" * 3000, "tags": []})
-    assert len(t) == 2200
+    assert len(t) <= 2200 and t.startswith("T") and t.endswith("#fyp")
     t = redes.texto_tiktok({"titulo": "T", "descricao": "D", "tags": []})
     assert t.endswith("#fyp") and "#shorts" not in t
 
@@ -66,3 +66,14 @@ def test_extrair_json_ignora_o_que_vem_depois():
     from roteiro import _extrair_json
     texto = '```json\n{"cortes": [{"inicio": 1, "fim": 30}]}\n```\nOutra opção: {"cortes": []}'
     assert _extrair_json(texto) == {"cortes": [{"inicio": 1, "fim": 30}]}
+
+
+def test_texto_tiktok_cabe_no_botao_de_copiar():
+    dados = {"titulo": "O animal fofo que tem veneno nas patas traseiras",
+             "descricao": "Descubra três curiosidades chocantes sobre o ornitorrinco, um dos "
+                          "animais mais estranhos da Terra, incluindo o esporão venenoso.",
+             "tags": ["animais", "ciencia", "natureza", "ornitorrinco", "australia"]}
+    t = redes.texto_tiktok(dados, limite=256)
+    assert len(t) <= 256
+    assert "ornitorrinco, um dos" in t  # descrição fica, cortando hashtags
+    assert t.endswith("#fyp")
