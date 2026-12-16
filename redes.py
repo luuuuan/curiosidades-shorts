@@ -62,11 +62,25 @@ def _hashtags(dados: dict) -> str:
     return hashtags(dados.get("tags", []))
 
 
-def texto_tiktok(dados: dict) -> str:
-    """Legenda pronta pro TikTok (limite de 2.200 caracteres)."""
-    texto = f"{dados['titulo']}\n\n{dados['descricao']}"
-    texto += "\n\n" + _hashtags(dados).replace("#shorts", "#fyp")
-    return texto[:2200]
+def texto_tiktok(dados: dict, limite: int = 2200) -> str:
+    """Legenda pronta pro TikTok. Se passar do limite, corta primeiro as últimas
+    hashtags (deixando pelo menos 4), depois tira a descrição. O título fica sempre."""
+    titulo = dados["titulo"].strip()
+    descricao = dados["descricao"].strip()
+    tags = _hashtags(dados).replace("#shorts", "#fyp").split()
+
+    def montar(com_descricao: bool, minimo: int) -> str | None:
+        t = list(tags)
+        while True:
+            partes = [titulo] + ([descricao] if com_descricao else []) + [" ".join(t)]
+            texto = "\n\n".join(p for p in partes if p)
+            if len(texto) <= limite:
+                return texto
+            if len(t) <= minimo:
+                return None
+            t.pop(-2 if len(t) > 1 else -1)  # mantém o #fyp no fim
+
+    return montar(True, 4) or montar(False, 0) or titulo[:limite]
 
 
 # ------------------------------------------------------------------ link público do vídeo
