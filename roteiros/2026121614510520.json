@@ -1,0 +1,101 @@
+{
+  "tema": "Comparação entre o número de árvores na Terra e estrelas na Via Láctea",
+  "titulo": "Existem mais árvores na Terra do que estrelas na galáxia",
+  "descricao": "Uma comparação surpreendente sobre a escala da vida na Terra versus a vastidão do nosso cosmos. Baseado em estimativas científicas globais de contagem florestal.",
+  "fonte": "Estudo 'Mapping tree density at a global scale', revista Nature (2015), Universidade de Yale",
+  "tags": [
+    "curiosidades",
+    "ciencia",
+    "natureza",
+    "universo",
+    "shorts"
+  ],
+  "estilo_voz": "Energetic, clear, slightly fast-paced, educational, and awe-inspiring tone.",
+  "cenas": [
+    {
+      "narracao": "Existem mais árvores na Terra do que estrelas na nossa galáxia.",
+      "visual": "imagem",
+      "prompt_imagem": "cinematic vertical view of a dense forest transitioning into a star-filled night sky",
+      "busca": "forest sky contrast"
+    },
+    {
+      "narracao": "Parece impossível, mas a ciência moderna confirma esse dado curioso com números impressionantes.",
+      "visual": "imagem",
+      "prompt_imagem": "a researcher pointing at a large digital screen with global data visualization charts",
+      "busca": "scientist data screen"
+    },
+    {
+      "narracao": "A Via Láctea abriga cerca de cem a quatrocentos bilhões de estrelas brilhantes.",
+      "visual": "video",
+      "prompt_imagem": "stunning time-lapse footage of the Milky Way galaxy moving across the night sky",
+      "busca": "milky way timelapse"
+    },
+    {
+      "narracao": "É uma quantidade gigantesca de astros iluminando a escuridão do nosso vasto espaço.",
+      "visual": "video",
+      "prompt_imagem": "glowing distant stars in deep dark outer space with nebula clouds",
+      "busca": "star cluster space"
+    },
+    {
+      "narracao": "Mas quando olhamos para a nossa superfície, a contagem muda drasticamente de figura.",
+      "visual": "video",
+      "prompt_imagem": "high altitude aerial view of the Earth surface showing green landscapes and clouds",
+      "busca": "earth aerial landscape"
+    },
+    {
+      "narracao": "Pesquisas apontam que o nosso planeta sustenta mais de três trilhões de árvores.",
+      "visual": "video",
+      "prompt_imagem": "drone footage sweeping over a vast, dense, endless green rainforest canopy",
+      "busca": "amazon rainforest canopy"
+    },
+    {
+      "narracao": "Colocando lado a lado, temos quase dez árvores para cada estrela da galáxia.",
+      "visual": "imagem",
+      "prompt_imagem": "split screen with glowing tree icons on one side and star icons on other",
+      "busca": "graphic comparison stars trees"
+    },
+    {
+      "narracao": "Isso é muito mais do que qualquer astrônomo ou botânico imaginava há anos.",
+      "visual": "imagem",
+      "prompt_imagem": "silhouette of an old researcher looking through a telescope at night",
+      "busca": "astronomer telescope night"
+    },
+    {
+      "narracao": "Cada floresta densa esconde uma biodiversidade que rivaliza com a complexidade do cosmos.",
+      "visual": "video",
+      "prompt_imagem": "vibrant green forest with sunlight rays filtering through the thick tree branches",
+      "busca": "forest sun rays"
+    },
+    {
+      "narracao": "O oxigênio que respiramos vem de uma escala numérica que desafia nossa compreensão.",
+      "visual": "video",
+      "prompt_imagem": "close up of dew on a green leaf with sunlight bokeh in background",
+      "busca": "green leaf dew"
+    },
+    {
+      "narracao": "A grandeza da vida terrestre supera, em números, a vastidão do céu noturno.",
+      "visual": "imagem",
+      "prompt_imagem": "panoramic shot of a giant forest landscape under a beautiful starlit night sky",
+      "busca": "forest night sky"
+    },
+    {
+      "narracao": "A próxima vez que vir uma floresta, lembre-se dessa escala realmente astronômica.",
+      "visual": "video",
+      "prompt_imagem": "peaceful wide shot of a forest at dusk with a large moon visible",
+      "busca": "forest dusk moon"
+    }
+  ],
+  "checado_google": 14,
+  "fontes_checagem": [
+    "Wikipédia (pt): Via Láctea",
+    "Wikipédia (en): Milky Way",
+    "Wikipédia (pt): Árvore",
+    "Wikipédia (en): Tree",
+    "Wikipédia (pt): Nature",
+    "Wikipédia (en): Nature (journal)",
+    "Wikipédia (pt): Universidade Yale",
+    "Wikipédia (en): Yale University"
+  ],
+  "formato": "COMPARAÇÃO",
+  "capa_file_id": "AgACAgEAAxkDAAIBbGsipVrnulJRRQNPHu5bKxqxHht3AAIjDWsbE0gZRSYusoTALLkZAQADAgADdwADPQQ"
+}
