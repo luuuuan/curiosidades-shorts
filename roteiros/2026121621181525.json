@@ -1,0 +1,92 @@
+{
+  "tema": "O monstro marinho prehistorico que viveu na Colombia",
+  "titulo": "O monstro marinho gigante que viveu na America do Sul",
+  "descricao": "Descubra o incrivel Kronosaurus, um predador marinho pre-historico com dentes afiados que aterrorizava os oceanos antigos.",
+  "fonte": "Estudo paleontologico da Universidade Nacional da Colombia e Harvard Museum of Comparative Zoology",
+  "tags": [
+    "curiosidades",
+    "shorts",
+    "paleontologia",
+    "dinossauros",
+    "ciencia"
+  ],
+  "estilo_voz": "Enthusiastic, mysterious, engaging pace, slightly deep voice",
+  "cenas": [
+    {
+      "narracao": "Um predador marinho muito maior que um tubarao branco reinou nos oceanos.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of a prehistoric ocean with a massive marine reptile swimming in deep blue water, highly detailed, realistic.",
+      "busca": "Kronosaurus fossil marine"
+    },
+    {
+      "narracao": "Mas o local onde seus fosseis gigantescos apareceram surpreende qualquer cientista.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of the Andes mountains in Colombia, dramatic lighting, realistic, high quality.",
+      "busca": "Andes mountains Colombia"
+    },
+    {
+      "narracao": "E nao e exagero: restos dessa besta foram achados bem no coracao da America do Sul, especificamente em regioes de deserto e montanha.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of a paleontologist brushing sand off a giant fossil bone in a South American quarry, realistic.",
+      "busca": "paleontologist excavation site"
+    },
+    {
+      "narracao": "O Kronosaurus media entre nove e dez metros de comprimento e pesava cerca de oito toneladas.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of a giant prehistoric marine reptile skeleton in a museum hall, educational, realistic.",
+      "busca": "Kronosaurus skeleton museum"
+    },
+    {
+      "narracao": "Para se ter uma ideia, so o cranio dessa criatura podia alcancar quase tres metros de comprimento, o equivalente ao tamanho de um carro compacto inteiro.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of a massive prehistoric skull fossil on display, dramatic lighting, high detail.",
+      "busca": "prehistoric reptile skull"
+    },
+    {
+      "narracao": "Suas poderosas mandibulas eram repletas de dentes conicos e afiados, que se entrelacavam firmemente ao prender qualquer presa.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image close up of massive sharp prehistoric fossil teeth, realistic, dark background.",
+      "busca": "shark teeth fossil"
+    },
+    {
+      "narracao": "Estudos biomecanicos mostram que o animal mordia com uma forca devastadora, capaz de esmagar a casca de tartarugas marinhas e ossos de outros grandes reptis com facilidade.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of a giant marine predator hunting in ancient dark blue ocean waters, dramatic.",
+      "busca": "ocean predator hunt"
+    },
+    {
+      "narracao": "Isso acontecia porque o territorio colombiano era completamente coberto por um mar raso e quente cento e vinte milhoes de anos atras.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of an ancient shallow tropical sea millions of years ago, realistic landscape.",
+      "busca": "ancient prehistoric sea"
+    },
+    {
+      "narracao": "Com a movimentacao implacavel das placas tectonicas, os Andes ergueram esses antigos leitos marinhos e seus tesouros pre-historicos ate alturas impressionantes.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of dramatic mountain peaks with clouds touching the top, realistic, high resolution.",
+      "busca": "mountain peaks clouds"
+    },
+    {
+      "narracao": "Hoje, o cume das montanhas guarda os segredos fossilizados dos maiores e mais temidos monstros que ja nadaram em nosso planeta.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of a vast mountain range at sunset, golden hour light, highly detailed.",
+      "busca": "mountain range sunset"
+    }
+  ],
+  "checado_google": 11,
+  "fontes_checagem": [
+    "Wikipédia (pt): Kronosaurus",
+    "Wikipédia (en): Kronosaurus",
+    "Wikipédia (en): 2026 in paleontology",
+    "Wikipédia (pt): Andes",
+    "Wikipédia (en): Andes",
+    "Daniel Epps on Facebook: \"Kronosaurus means Lizard Of Kronos lived the Early Cretaceous period about 120-100 million years ago…\"",
+    "Kronosaurus | Jurassic Park Wiki | Fandom",
+    "Uncovering the Secrets of Colombia's Rich Fossil Deposits"
+  ],
+  "formato": "3 FATOS",
+  "creditos": [
+    "Nir B. Gurung (CC BY-SA 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAIBemsjAAEZkYFM4NiYUpgb8s561zUaeAACYg1rGxNIGUWIrI1RFWdzZgEAAwIAA3cAAz0E"
+}
