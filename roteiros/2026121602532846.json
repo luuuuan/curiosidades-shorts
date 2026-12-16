@@ -1,0 +1,104 @@
+{
+  "tema": "A escala surreal da estrutura cerebral",
+  "titulo": "O comprimento inimaginável de todos os seus neurônios",
+  "descricao": "Uma comparação visual impressionante sobre o tamanho total da fiação neuronal do cérebro humano. Ao esticar cada conexão, o resultado desafia a compreensão humana.",
+  "fonte": "Wikipédia: verbetes 'Encéfalo', 'Human brain', 'Neurónio' e 'Axon'.",
+  "tags": [
+    "ciência",
+    "cérebro",
+    "biologia",
+    "curiosidades",
+    "shorts"
+  ],
+  "estilo_voz": "Curious, awe-inspiring, steady pace, clear enunciation with professional tone.",
+  "cenas": [
+    {
+      "narracao": "Existe um cabo elétrico dentro de você que circunda o planeta inteiro.",
+      "visual": "imagem",
+      "prompt_imagem": "Abstract visualization of glowing neural networks resembling fiber optic cables in dark space",
+      "busca": "glowing neural network"
+    },
+    {
+      "narracao": "E não estou exagerando, pois o número de conexões cerebrais desafia qualquer lógica.",
+      "visual": "imagem",
+      "prompt_imagem": "Macro close-up artistic rendering of interconnected human brain cells and synapses",
+      "busca": "neuron synapses network"
+    },
+    {
+      "narracao": "O cérebro humano possui cerca de oitenta e seis bilhões de células nervosas individuais.",
+      "visual": "imagem",
+      "prompt_imagem": "Scientific illustration of vast dense cluster of human brain neurons",
+      "busca": "human brain neurons"
+    },
+    {
+      "narracao": "Cada um desses neurônios possui um longo prolongamento chamado axônio, que funciona como um fio condutor.",
+      "visual": "imagem",
+      "prompt_imagem": "Diagram showing a single neuron with a long axon structure",
+      "busca": "neuron axon structure"
+    },
+    {
+      "narracao": "Se pudéssemos retirar todos esses minúsculos fios e colocá-los esticados em linha reta.",
+      "visual": "imagem",
+      "prompt_imagem": "Abstract concept of endless golden threads stretching into the distance",
+      "busca": "golden thread lines"
+    },
+    {
+      "narracao": "O comprimento total dessa fiação alcançaria números simplesmente impossíveis de se visualizar normalmente.",
+      "visual": "imagem",
+      "prompt_imagem": "Cosmic scale showing vast distances compared to human anatomy",
+      "busca": "cosmic scale comparison"
+    },
+    {
+      "narracao": "Cada neurônio pode se conectar a mais de dez mil outros através dessas ramificações.",
+      "visual": "imagem",
+      "prompt_imagem": "Infographic style map showing complex neural branch connections",
+      "busca": "neural network connections"
+    },
+    {
+      "narracao": "Formando centenas de trilhões de sinapses que transmitem impulsos em alta velocidade pelo corpo.",
+      "visual": "video",
+      "prompt_imagem": "Microscopic view of electrical signals passing through synapses",
+      "busca": "synapse electric signal"
+    },
+    {
+      "narracao": "Tudo isso está compactado dentro de um espaço menor que uma caixa de sapatos.",
+      "visual": "imagem",
+      "prompt_imagem": "A realistic human brain sitting on a wooden desk inside a shoe box",
+      "busca": "human brain anatomy"
+    },
+    {
+      "narracao": "A densidade dessa rede supera qualquer tecnologia de supercomputador já construída pela humanidade inteira.",
+      "visual": "video",
+      "prompt_imagem": "Data center server room with flashing lights representing complex computing",
+      "busca": "data center servers"
+    },
+    {
+      "narracao": "Seu cérebro é a estrutura mais complexa que a natureza já criou até hoje.",
+      "visual": "imagem",
+      "prompt_imagem": "Cinematic shot of human brain glowing softly in darkness",
+      "busca": "human brain glowing"
+    },
+    {
+      "narracao": "Um universo inteiro de conexões operando silenciosamente dentro da sua própria cabeça agora mesmo.",
+      "visual": "imagem",
+      "prompt_imagem": "Stunning abstract visualization of galaxy forming inside a human head outline",
+      "busca": "galaxy inside head"
+    }
+  ],
+  "checado_google": 14,
+  "fontes_checagem": [
+    "Wikipédia (pt): Encéfalo",
+    "Wikipédia (en): Human brain",
+    "Wikipédia (pt): Neurónio",
+    "Wikipédia (en): Neuron",
+    "Wikipédia (pt): Axónio",
+    "Wikipédia (en): Axon",
+    "Wikipédia (pt): Paul Allen",
+    "Wikipédia (en): Allen Institute for Brain Science"
+  ],
+  "formato": "COMPARAÇÃO",
+  "creditos": [
+    "Maksym Kozlenko (CC BY-SA 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAIBYmsh_SqdLlano6aQcX9b_mhwN39uAALVDWsbE0gRRTdBXw_hKGJpAQADAgADdwADPQQ"
+}
