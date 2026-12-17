@@ -1,0 +1,95 @@
+{
+  "tema": "O que aconteceria se a Terra dobrasse de tamanho",
+  "titulo": "E se a Terra dobrasse de tamanho?",
+  "descricao": "Imagine se o nosso planeta tivesse o dobro do diâmetro. A gravidade aumentaria drasticamente, mudando tudo na Terra.",
+  "fonte": "Wikipédia: Gravidade da Terra e Aceleração da gravidade",
+  "tags": [
+    "curiosidades",
+    "ciencia",
+    "terra",
+    "astronomia",
+    "shorts"
+  ],
+  "estilo_voz": "curious, mysterious, steady pace, engaging",
+  "cenas": [
+    {
+      "narracao": "E se a Terra dobrasse de tamanho?",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic view of planet Earth glowing in the vast darkness of space, highly detailed",
+      "busca": "Earth planet space"
+    },
+    {
+      "narracao": "Mas o impacto imediato dessa mudança drástica seria absolutamente assustador para a humanidade e para a natureza.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic view of planet Earth with a grid showing immense mass increase",
+      "busca": "planet Earth space"
+    },
+    {
+      "narracao": "Em segundos, com o dobro do diâmetro e oito vezes mais volume, a gravidade do nosso planeta duplicaria de valor.",
+      "visual": "video",
+      "prompt_imagem": "Vertical slow motion video representing high gravity physics experiment",
+      "busca": "falling object physics"
+    },
+    {
+      "narracao": "Nas primeiras horas, cada pessoa sentiria uma carga insuportável e pesaria exatamente o dobro na balança.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of a modern digital scale on a wooden floor",
+      "busca": "bathroom scale floor"
+    },
+    {
+      "narracao": "Se você pesa 70 quilos, passaria a carregar o equivalente a 140 quilos a cada passo dado.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of a person struggling to walk uphill",
+      "busca": "person walking uphill effort"
+    },
+    {
+      "narracao": "Em poucos dias, árvores altas e seculares cairiam por não suportarem o próprio peso na nova física terrestre.",
+      "visual": "video",
+      "prompt_imagem": "Vertical video of tall pine trees in a dense forest swaying in wind",
+      "busca": "pine trees forest"
+    },
+    {
+      "narracao": "De imediato, prédios e pontes projetados para a carga normal sofreriam falhas graves sob o peso duplicado.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of modern skyscrapers in a large metropolis",
+      "busca": "modern skyscrapers city"
+    },
+    {
+      "narracao": "Em séculos, a atmosfera muito mais densa geraria ventos destrutivos e mudaria o clima global para sempre.",
+      "visual": "video",
+      "prompt_imagem": "Vertical time lapse video of thick clouds moving across the sky",
+      "busca": "clouds sky timelapse"
+    },
+    {
+      "narracao": "A evolução da vida na Terra seria totalmente redesenhada pelas leis implacables da física.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic image of lush green prehistoric ferns and moss",
+      "busca": "green forest ferns"
+    },
+    {
+      "narracao": "Nossos ossos e músculos teriam que evoluir para ser muito mais grossos apenas para conseguir andar.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical medical 3D rendering of human skeleton structure",
+      "busca": "human skeleton anatomy"
+    },
+    {
+      "narracao": "Um gigante invisível, a gravidade, moldaria implacavelmente o nosso novo mundo para o resto da eternidade.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic view of planet Earth at sunrise from outer space",
+      "busca": "Earth sunrise space"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Gravidade da Terra",
+    "Wikipédia (en): Gravity of Earth",
+    "Wikipédia (pt): Planeta telúrico",
+    "Wikipédia (en): Terrestrial planet",
+    "Wikipédia (pt): Aceleração da gravidade",
+    "Wikipédia (en): Effect of spaceflight on the human body",
+    "What's the Gravity of Earth? - The Institute for Environmental Research and Education",
+    "Gravity of Earth — Grokipedia"
+  ],
+  "formato": "E SE...",
+  "capa_file_id": "AgACAgEAAxkDAAIBh2sjOY0MeB8D2HxLocGPwBpPmNfzAAKeDGsbE0ghRXE8O3inThGeAQADAgADdwADPQQ"
+}
