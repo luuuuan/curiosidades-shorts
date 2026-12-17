@@ -1,0 +1,111 @@
+{
+  "tema": "Origem do garfo de mesa",
+  "titulo": "O dia em que um talher foi chamado de pecado",
+  "descricao": "Descubra como o garfo de dois dentes foi considerado um escândalo no século onze antes de se espalhar pela Europa e se tornar indispensável.",
+  "fonte": "Enciclopédia Britânica e livro 'The Evolution of Useful Things' de Henry Petroski",
+  "tags": [
+    "curiosidades",
+    "historia",
+    "curioso",
+    "fatos",
+    "shorts"
+  ],
+  "estilo_voz": "enlivened, mysterious, medium pace, storytelling tone",
+  "cenas": [
+    {
+      "narracao": "Usar garfo para comer já foi considerado um pecado imperdoável.",
+      "visual": "imagem",
+      "prompt_imagem": "A medieval banquet table with gold plates and goblets, dark moody lighting, cinematic, vertical",
+      "busca": "medieval feast painting"
+    },
+    {
+      "narracao": "Mas o motivo dessa proibição bizarra é ainda mais estranho do que você imagina.",
+      "visual": "imagem",
+      "prompt_imagem": "A medieval church interior with stained glass windows, cinematic lighting, vertical",
+      "busca": "medieval cathedral interior"
+    },
+    {
+      "narracao": "No século onze, mais precisamente no ano de mil e quatro, a princesa bizantina Maria causou um verdadeiro escândalo.",
+      "visual": "imagem",
+      "prompt_imagem": "A Byzantine princess in a golden crown and rich garments, historical portrait, vertical",
+      "busca": "Byzantine princess art"
+    },
+    {
+      "narracao": "Ela usou um pequeno instrumento de metal na mesa real e recusou tocar na comida com as próprias mãos.",
+      "visual": "imagem",
+      "prompt_imagem": "A pair of ornate medieval golden hands holding food delicately, cinematic, vertical",
+      "busca": "medieval golden hands"
+    },
+    {
+      "narracao": "Naquela época, antes dos talheres se popularizarem, era totalmente normal comer com as mãos em banquetes com dezenas de convidados.",
+      "visual": "imagem",
+      "prompt_imagem": "Medieval people eating together at a wooden table using hands, historical painting, vertical",
+      "busca": "medieval people eating hands"
+    },
+    {
+      "narracao": "O objeto exótico levado pela princesa tinha apenas dois dentes pontiagudos de metal.",
+      "visual": "objeto",
+      "prompt_imagem": "An ancient two-tined metal fork on a dark wooden table, macro shot, vertical",
+      "busca": "ancient two tined fork"
+    },
+    {
+      "narracao": "A igreja católica condenou o uso imediato desse novo utensílio importado.",
+      "visual": "imagem",
+      "prompt_imagem": "A stern medieval priest pointing a finger, dark background, cinematic, vertical",
+      "busca": "medieval priest painting"
+    },
+    {
+      "narracao": "Clérigos conservadores afirmavam publicamente que Deus deu dedos naturais aos humanos com um propósito divino.",
+      "visual": "imagem",
+      "prompt_imagem": "Open human hands resting on a wooden table, soft natural lighting, vertical",
+      "busca": "human hands table"
+    },
+    {
+      "narracao": "Portanto, usar um intermediário artificial de metal seria uma ofensa direta e imperdoável ao Criador.",
+      "visual": "imagem",
+      "prompt_imagem": "A dramatic beam of light shining down on a table, cinematic, vertical",
+      "busca": "dramatic light beam"
+    },
+    {
+      "narracao": "Pouco tempo depois, quando a princesa morreu vítima de uma peste misteriosa,",
+      "visual": "imagem",
+      "prompt_imagem": "A dark medieval castle exterior under a cloudy sky, cinematic, vertical",
+      "busca": "medieval castle exterior"
+    },
+    {
+      "narracao": "líderes religiosos e moralistas apressaram-se em decretar que aquilo foi um castigo divino exemplar.",
+      "visual": "imagem",
+      "prompt_imagem": "An ancient scroll with Latin text and a wax seal, dark background, vertical",
+      "busca": "ancient medieval scroll"
+    },
+    {
+      "narracao": "Apesar da forte resistência inicial, o talher foi aos poucos sendo assimilado pelas cidades italianas.",
+      "visual": "imagem",
+      "prompt_imagem": "An empty wooden dining table in a dark medieval castle hall, vertical",
+      "busca": "empty medieval table"
+    },
+    {
+      "narracao": "Hoje, ironicamente, você usa esse mesmo talher rejeitado em absolutamente todas as suas refeições diárias.",
+      "visual": "objeto",
+      "prompt_imagem": "A modern silver dinner fork resting on a clean white plate, studio lighting, vertical",
+      "busca": "silver dinner fork"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Garfo",
+    "Wikipédia (en): Fork",
+    "Wikipédia (pt): Teodora (filha de Constantino VII)",
+    "Wikipédia (en): Theodora Porphyrogenita",
+    "Wikipédia (pt): Henry Petroski",
+    "Wikipédia (en): Henry Petroski",
+    "What does fork mean?",
+    "FORK Definition & Meaning | Dictionary.com"
+  ],
+  "formato": "ORIGEM",
+  "creditos": [
+    "commons.wikimedia.org/wiki/File%3APost-Medieval_Commemorative_Medallion_%28FindID_851696%29.jpg (CC BY 2.0)",
+    "Miłośnik Podróży (CC BY-SA 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAIBgmsjKkO35tsd6yOv0DPZXJuzzXcaAAKZDGsbE0ghRRa8mMja59mtAQADAgADdwADPQQ"
+}
