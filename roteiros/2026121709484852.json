@@ -1,0 +1,99 @@
+{
+  "tema": "Comparacao de tamanho entre o coracao da baleia azul e um carro",
+  "titulo": "O Coração Gigante da Baleia Azul",
+  "descricao": "O coração de uma baleia azul é o maior do reino animal. Ele chega a atingir o tamanho de um carro do tipo carrinho de bate-bate.",
+  "fonte": "Artigo do American Museum of Natural History e registros do Smithsonian Institution",
+  "tags": [
+    "curiosidades",
+    "shorts",
+    "animais",
+    "ciencia",
+    "baleiaazul"
+  ],
+  "estilo_voz": "deep, curious and engaging narrator voice with a calm and mysterious tone",
+  "cenas": [
+    {
+      "narracao": "O coração de uma baleia azul tem o tamanho de um carro.",
+      "visual": "video",
+      "prompt_imagem": "blue whale swimming in deep ocean water, cinematic and realistic, vertical composition",
+      "busca": "blue whale"
+    },
+    {
+      "narracao": "Para você ter uma ideia exata, esse órgão impressionante mede cerca de um metro e meio de comprimento, ocupando um espaço monumental dentro do corpo do animal.",
+      "visual": "imagem",
+      "prompt_imagem": "compact car parked next to a giant whale silhouette for size comparison, realistic, vertical",
+      "busca": "car comparison"
+    },
+    {
+      "narracao": "Mas o peso desse órgão colossal vai te surpreender ainda mais.",
+      "visual": "imagem",
+      "prompt_imagem": "giant whale heart displayed in a science museum exhibit, realistic lighting, vertical format",
+      "busca": "whale heart"
+    },
+    {
+      "narracao": "Ele pesa cerca de duzentos quilos na fase adulta, exigindo uma estrutura biológica extraordinária para não colapsar sob a própria massa.",
+      "visual": "imagem",
+      "prompt_imagem": "car engine closeup representing heavy machinery weight, realistic, vertical composition",
+      "busca": "car engine"
+    },
+    {
+      "narracao": "Isso se compara ao tamanho de um carrinho de bate-bate.",
+      "visual": "video",
+      "prompt_imagem": "bumper car amusement park ride, realistic, vertical format",
+      "busca": "bumper car"
+    },
+    {
+      "narracao": "Para bombear tanto sangue por todo aquele corpo gigantesco, suas artérias principais são incrivelmente largas.",
+      "visual": "imagem",
+      "prompt_imagem": "deep ocean currents abstract visual representation, scientific, realistic, vertical",
+      "busca": "ocean water"
+    },
+    {
+      "narracao": "Para se ter uma noção da proporção, sua artéria aorta tem cerca de vinte e três centímetros de largura.",
+      "visual": "imagem",
+      "prompt_imagem": "underwater tunnel with blue water and sunlight rays, realistic, vertical format",
+      "busca": "underwater tunnel"
+    },
+    {
+      "narracao": "Suas batidas são tão potentes e profundas que podem ser detectadas por equipamentos especiais a centenas de metros de distância.",
+      "visual": "video",
+      "prompt_imagem": "ocean surface with whale blow splashing water, realistic, vertical composition",
+      "busca": "whale blow"
+    },
+    {
+      "narracao": "Cada pulsação rítmica bombeia uma enorme quantidade de sangue através de seus vasos sanguíneos.",
+      "visual": "imagem",
+      "prompt_imagem": "blue whale tail diving deep into the ocean, realistic, vertical format",
+      "busca": "whale tail"
+    },
+    {
+      "narracao": "É indiscutivelmente um motor biológico poderoso e fascinante já visto na história da Terra.",
+      "visual": "video",
+      "prompt_imagem": "vast open ocean under bright sunlight, cinematic nature view, vertical format",
+      "busca": "open ocean"
+    },
+    {
+      "narracao": "Um verdadeiro e magnífico gigante dos mares.",
+      "visual": "video",
+      "prompt_imagem": "blue whale swimming away into the deep blue sea, realistic, vertical composition",
+      "busca": "blue whale"
+    }
+  ],
+  "checado_google": 7,
+  "fontes_checagem": [
+    "Wikipédia (pt): Baleia-azul",
+    "Wikipédia (en): Blue whale",
+    "Wikipédia (pt): Cachalote",
+    "Blue whale Facts for Kids",
+    "Blue Whale | Encyclopedia.com",
+    "The Anatomy of the Blue Whale | Prezi",
+    "Blue whale | Particracy Wiki | Fandom"
+  ],
+  "formato": "COMPARAÇÃO",
+  "creditos": [
+    "Brocken Inaglory (CC BY-SA 3.0), via Wikimedia Commons",
+    "Charles J. Sharp (CC BY-SA 4.0), via Wikimedia Commons",
+    "Giles Laurent (CC BY-SA 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAIBjmsjsAGtktmCBYBlMUp1Vs1M8HqbAAL5DWsbpREgRYKUEX4oQe_dAQADAgADdwADPQQ"
+}
