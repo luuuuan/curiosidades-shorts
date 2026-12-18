@@ -1,0 +1,95 @@
+{
+  "tema": "A origem bizarra das notas de rodapé",
+  "titulo": "A origem bizarra de como citamos fontes nos livros",
+  "descricao": "Você sabia que a mania de colocar notas no final da página surgiu de forma caótica? Antigamente, os escribas usavam sistemas bem diferentes para organizar pensamentos.",
+  "fonte": "Anthony Grafton, The Footnote: A Curious History (Harvard University Press, 1997)",
+  "tags": [
+    "historia",
+    "livros",
+    "curiosidades",
+    "literatura",
+    "shorts"
+  ],
+  "estilo_voz": "Intellectual, engaging, and paced with a slight sense of discovery",
+  "cenas": [
+    {
+      "narracao": "A prática de citar fontes na base da página surgiu do caos medieval.",
+      "visual": "imagem",
+      "prompt_imagem": "Ancient illuminated medieval manuscript page with dense text and handwritten marginalia notes",
+      "busca": "medieval manuscript"
+    },
+    {
+      "narracao": "Mas o motivo para essa bagunça organizada é ainda mais estranho e complexo.",
+      "visual": "imagem",
+      "prompt_imagem": "Close up of an antique quill pen on parchment paper next to an open library book",
+      "busca": "quill pen parchment"
+    },
+    {
+      "narracao": "Antes da invenção da imprensa, os escribas anotavam comentários nas margens dos livros.",
+      "visual": "imagem",
+      "prompt_imagem": "Monk scribe writing on parchment in a dimly lit library scriptorium",
+      "busca": "monk writing parchment"
+    },
+    {
+      "narracao": "O espaço lateral do texto era muito limitado e causava grandes problemas visuais.",
+      "visual": "imagem",
+      "prompt_imagem": "Illustration of cramped handwriting in the margins of an old paper book",
+      "busca": "handwritten margins"
+    },
+    {
+      "narracao": "Então, leitores precisavam girar o livro constantemente para conseguir ler os comentários escritos.",
+      "visual": "imagem",
+      "prompt_imagem": "A person rotating a large antique open book on a wooden reading table",
+      "busca": "rotating antique book"
+    },
+    {
+      "narracao": "Para resolver isso, começaram a separar as notas do conteúdo principal da página.",
+      "visual": "imagem",
+      "prompt_imagem": "Diagram showing the evolution of text layout from margin notes to bottom footnotes",
+      "busca": "book layout diagram"
+    },
+    {
+      "narracao": "Foi um processo gradual que durou séculos até virar um padrão acadêmico global.",
+      "visual": "imagem",
+      "prompt_imagem": "A stack of various antique hardbound books on a dark vintage desk",
+      "busca": "stack vintage books"
+    },
+    {
+      "narracao": "Símbolos como asteriscos foram criados para conectar o texto ao comentário lá embaixo.",
+      "visual": "imagem",
+      "prompt_imagem": "Close up view of an old printed page with an asterisk symbol",
+      "busca": "asterisk symbol book"
+    },
+    {
+      "narracao": "Apenas no século dezoito o formato das notas de rodapé se consolidou totalmente.",
+      "visual": "imagem",
+      "prompt_imagem": "18th century encyclopedia page with clear text and defined footnote section",
+      "busca": "18th century book"
+    },
+    {
+      "narracao": "Hoje ignoramos, mas cada nota conta uma história sobre o controle do conhecimento.",
+      "visual": "video",
+      "prompt_imagem": "Cinematic shot of flipping pages in an old library book with visible footnotes",
+      "busca": "flipping book pages"
+    },
+    {
+      "narracao": "Uma invenção simples que salvou os olhos de gerações inteiras de estudiosos curiosos.",
+      "visual": "imagem",
+      "prompt_imagem": "Close up of an old magnifying glass resting on an open vintage academic book",
+      "busca": "magnifying glass book"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Nota de rodapé",
+    "Wikipédia (en): Note (typography)",
+    "Wikipédia (pt): Anthony Grafton",
+    "Wikipédia (en): Anthony Grafton",
+    "Wikipédia (pt): Manuscrito",
+    "Wikipédia (en): Manuscript",
+    "What Is a Footnote? The Small Print That Proves Your Point",
+    "Footnote - Definition, Meaning, and Examples in English"
+  ],
+  "formato": "ORIGEM",
+  "capa_file_id": "AgACAgEAAxkDAAIBnmsllqImmtsmdx0dYCgj-SLci9qvAAJsDWsb9_MwRTyrmlCV5rD9AQADAgADdwADPQQ"
+}
