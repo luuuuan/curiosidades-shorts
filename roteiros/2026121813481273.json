@@ -1,0 +1,107 @@
+{
+  "tema": "origem do garfo de quatro dentes",
+  "titulo": "O dia em que o garfo foi chamado de heresia",
+  "descricao": "Descubra como o garfo de dois dentes usado na antiguidade evoluiu para o modelo atual de quatro dentes na Itália e por que ele foi inicialmente rejeitado pela igreja e pela realeza europeia.",
+  "fonte": "Enciclopédia Britânica e livro 'Consider the Fork' de Bee Wilson",
+  "tags": [
+    "curiosidades",
+    "historia",
+    "curioso",
+    "fatos",
+    "shorts"
+  ],
+  "estilo_voz": "dynamic, engaging, slightly dramatic tone, clear and fast-paced Portuguese",
+  "cenas": [
+    {
+      "narracao": "O garfo já foi considerado um pecado inaceitável na Europa.",
+      "visual": "imagem",
+      "prompt_imagem": "A realistic historical painting style of a medieval royal banquet table with golden plates, dark and moody lighting, vertical format, highly detailed, no text",
+      "busca": "medieval banquet table"
+    },
+    {
+      "narracao": "Mas a história real dessa invenção é ainda mais bizarra.",
+      "visual": "imagem",
+      "prompt_imagem": "A cinematic close-up of an ancient Byzantine two-pronged bronze fork resting on a wooden table, museum lighting, vertical format, highly detailed, no text",
+      "busca": "ancient Byzantine fork"
+    },
+    {
+      "narracao": "Na Idade Média, os nobres comiam apenas com as mãos e facas.",
+      "visual": "imagem",
+      "prompt_imagem": "A realistic historical scene of medieval nobles eating food with hands around a wooden table, warm candle light, vertical format, no text",
+      "busca": "medieval dining people"
+    },
+    {
+      "narracao": "Quando a princesa bizantina Teodora levou garfos de dois dentes para Veneza,",
+      "visual": "imagem",
+      "prompt_imagem": "A cinematic view of medieval Venice canals and ancient stone architecture under a cloudy sky, vertical format, highly detailed, no text",
+      "busca": "Venice medieval architecture"
+    },
+    {
+      "narracao": "os padres locais odiaram o objeto e disseram que era uma ofensa divina.",
+      "visual": "imagem",
+      "prompt_imagem": "A dramatic cinematic shot of a medieval stone cathedral interior with moody lighting, vertical format, highly detailed, no text",
+      "busca": "medieval cathedral interior"
+    },
+    {
+      "narracao": "Eles acreditavam que Deus dera os dedos aos homens para tocar a comida.",
+      "visual": "imagem",
+      "prompt_imagem": "A close-up shot of human hands holding ancient bread on a rustic wooden board, cinematic lighting, vertical format, no text",
+      "busca": "hands holding bread"
+    },
+    {
+      "narracao": "Usar talheres artificiais seria uma demonstração de orgulho inaceitável.",
+      "visual": "imagem",
+      "prompt_imagem": "A realistic museum display of old rusty medieval iron cutlery on dark velvet, vertical format, highly detailed, no text",
+      "busca": "medieval iron cutlery"
+    },
+    {
+      "narracao": "Quando a princesa faleceu vítima de uma doença grave,",
+      "visual": "imagem",
+      "prompt_imagem": "A cinematic moody shot of an ancient stone tomb inside a European church, vertical format, highly detailed, no text",
+      "busca": "ancient stone tomb"
+    },
+    {
+      "narracao": "um líder religioso declarou publicamente que aquilo era um castigo divino.",
+      "visual": "imagem",
+      "prompt_imagem": "A dramatic painting style image of a medieval monk preaching in a dark church, vertical format, highly detailed, no text",
+      "busca": "medieval monk preaching"
+    },
+    {
+      "narracao": "A resistência ao objeto diminuiu gradualmente, tornando-se comum na Itália no século XV.",
+      "visual": "imagem",
+      "prompt_imagem": "A dark moody medieval dining hall with empty wooden tables, cinematic lighting, vertical format, no text",
+      "busca": "medieval dining hall"
+    },
+    {
+      "narracao": "Apenas séculos mais tarde os cozinheiros italianos aperfeiçoaram o design.",
+      "visual": "imagem",
+      "prompt_imagem": "A cinematic shot of vintage silver forks arranged neatly on a wooden table, vertical format, highly detailed, no text",
+      "busca": "vintage silver forks"
+    },
+    {
+      "narracao": "Eles criaram a versão com quatro dentes para comer massas facilmente.",
+      "visual": "imagem",
+      "prompt_imagem": "A realistic close-up of traditional Italian pasta being twirled on a modern metal fork, vertical format, highly detailed, no text",
+      "busca": "italian pasta fork"
+    },
+    {
+      "narracao": "Hoje você usa sem saber que quase foi banido da história.",
+      "visual": "imagem",
+      "prompt_imagem": "A clean modern restaurant table setting with shiny stainless steel cutlery, vertical format, highly detailed, no text",
+      "busca": "restaurant table cutlery"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Garfo",
+    "Wikipédia (en): Fork",
+    "Wikipédia (pt): Lista de imperatrizes romanas e bizantinas",
+    "Wikipédia (en): Witold Rybczynski",
+    "Wikipédia (pt): Talher",
+    "Wikipédia (en): Cutlery",
+    "FORK Meaning & Definition | Word.ws",
+    "FORK Definition & Meaning | Dictionary.com"
+  ],
+  "formato": "ORIGEM",
+  "capa_file_id": "AgACAgEAAxkDAAIBlmslOZ4yCnzSCTSXLgqk7b5vhqidAAJGDmsbpREoRb2XOtjYbtxSAQADAgADdwADPQQ"
+}
