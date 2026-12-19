@@ -1,0 +1,93 @@
+{
+  "tema": "A falsa crença de que os morcegos são cegos",
+  "titulo": "Morcegos são realmente cegos?",
+  "descricao": "Muitos acreditam que os morcegos não enxergam nada, mas a ciência prova que a visão deles é excelente e essencial para a sobrevivência em ambientes escuros.",
+  "fonte": "Artigo da Encyclopedia Britannica sobre Chiroptera e estudos de ecolocalização",
+  "tags": [
+    "morcegos",
+    "ciencia",
+    "animais",
+    "curiosidades",
+    "shorts"
+  ],
+  "estilo_voz": "Curious, fast-paced, engaging, confident Portuguese voice",
+  "cenas": [
+    {
+      "narracao": "Mito ou verdade: os morcegos são totalmente cegos?",
+      "visual": "video",
+      "prompt_imagem": "Realistic vertical cinematic shot of a bat flying in a dark cave",
+      "busca": "bat flying cave"
+    },
+    {
+      "narracao": "Muita gente acha que eles dependem apenas de eco para navegar na escuridão total.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical photo of a cute fruit bat hanging upside down",
+      "busca": "fruit bat hanging"
+    },
+    {
+      "narracao": "Mas essa ideia de que caminha na escuridão sem enxergar nada é apenas uma lenda popular sem nenhum fundamento científico.",
+      "visual": "video",
+      "prompt_imagem": "Vertical nature footage of a bat in the night sky",
+      "busca": "bat night sky"
+    },
+    {
+      "narracao": "A verdade absoluta é que absolutamente todos os morcegos enxergam, contrariando o ditado popular de que alguém é cego como um morcego.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic close up of a bat face showing large eyes",
+      "busca": "bat face eyes"
+    },
+    {
+      "narracao": "Várias espécies, especialmente os chamados raposas-voadoras, possuem uma visão noturna simplesmente impressionante e adaptada.",
+      "visual": "video",
+      "prompt_imagem": "Vertical wildlife video of flying foxes in trees",
+      "busca": "flying fox bats"
+    },
+    {
+      "narracao": "Na verdade, as raposas-voadoras possuem olhos grandes e bem desenvolvidos, ideais para se orientar visualmente ao entardecer.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical macro shot of bat eyes glowing in the dark",
+      "busca": "bat eyes close up"
+    },
+    {
+      "narracao": "Esses grandes morcegos alimentam-se de frutos ou néctar e guiam-se pela visão e olfato, sem precisar de biossonar.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical nature photo of a fruit bat eating fruit outdoors",
+      "busca": "fruit bat eating"
+    },
+    {
+      "narracao": "Enquanto isso, a famosa ecolocalização entra em ação principalmente para refinar detalhes próximos e capturar insetos rápidos no ar.",
+      "visual": "video",
+      "prompt_imagem": "Cinematic vertical video of bats emerging from a cave at dusk",
+      "busca": "bats emerging cave"
+    },
+    {
+      "narracao": "Combinando visão aguçada e sonar natural, esses mamíferos voadores superam qualquer expectativa biológica.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical shot of multiple bats flying together in twilight",
+      "busca": "bats flying twilight"
+    },
+    {
+      "narracao": "Portanto, a ideia difundida de que existe cegueira total nos morcegos é completamente falsa e merece ser esquecida.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical shot of a bat resting on a tree branch",
+      "busca": "bat tree branch"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Morcego",
+    "Wikipédia (en): Bat",
+    "Wikipédia (pt): Ecolocalização",
+    "Wikipédia (en): Animal echolocation",
+    "Wikipédia (pt): Pteropodídeos",
+    "Wikipédia (en): Pteropodidae",
+    "Bat",
+    "Bat (disambiguation) Facts for Kids"
+  ],
+  "formato": "MITO OU VERDADE",
+  "creditos": [
+    "Tyler Regan (CC BY-SA 4.0), via Wikimedia Commons",
+    "Dinesh Valke from Thane, India (CC BY-SA 2.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAIBqGsnCyiowD8Z8n1Ydr5kTDn0B8tPAAKJDmsb9_M4RRs_Thz8fh2KAQADAgADdwADPQQ"
+}
