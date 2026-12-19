@@ -1,0 +1,100 @@
+{
+  "tema": "A origem do apontador de lápis",
+  "titulo": "A invenção bizarra que criou o apontador de lápis",
+  "descricao": "Descubra como os artistas e estudantes apontavam seus lápis antes da invenção do primeiro apontador mecânico no século XIX, mudando para sempre a nossa rotina de estudos.",
+  "fonte": "Enciclopédia Britannica e patentes históricas do século XIX",
+  "tags": [
+    "curiosidades",
+    "historia",
+    "escola",
+    "inlog",
+    "shorts"
+  ],
+  "estilo_voz": "Curious, engaging, fast-paced and clear Brazilian Portuguese narrator",
+  "cenas": [
+    {
+      "narracao": "Antigamente todo mundo usava uma pequena lâmina para afiar o lápis.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic shot of a wooden desk with an old pocket knife and wooden pencils, realistic, highly detailed, no text",
+      "busca": "pocket knife wooden pencil"
+    },
+    {
+      "narracao": "Antes da invenção dos apontadores, o hábito comum era talhar a madeira manualmente usando facas ou lâminas.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic shot of an artist's messy desk with wood shavings and broken pencil leads, historical style",
+      "busca": "artist desk wood shavings"
+    },
+    {
+      "narracao": "Mas o processo era demorado e perigoso, causando cortes frequentes nos dedos dos estudantes.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic shot of a person carving a pencil tip with a small knife, old style, realistic, detailed",
+      "busca": "sharpening pencil knife"
+    },
+    {
+      "narracao": "Além disso, esculpir manualmente costumava desgastar bastante madeira até obter um traço uniforme.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic macro shot of a poorly sharpened wooden pencil tip, detailed, realistic, no text",
+      "busca": "pencil tip close up"
+    },
+    {
+      "narracao": "Tudo começou a mudar em mil oitocentos e vinte e oito.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic photo of a nineteenth century document with old handwriting, historical archive style",
+      "busca": "nineteenth century document"
+    },
+    {
+      "narracao": "O matemático francês Bernard Lassimonne solicitou a primeira patente oficial de um apontador.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic vintage drawing of a mechanical patent from the nineteenth century, highly detailed",
+      "busca": "vintage patent drawing"
+    },
+    {
+      "narracao": "Seu mecanismo pioneiro foi criado para facilitar o desgaste da madeira e moldar o grafite.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic macro shot of an old brass pencil sharpener on a wooden table, realistic",
+      "busca": "brass pencil sharpener"
+    },
+    {
+      "narracao": "O invento foi produzido e vendido em Paris por uma loja especializada em materiais artísticos.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic shot showing the internal metal blade of an antique sharpener, realistic details",
+      "busca": "sharpener blade macro"
+    },
+    {
+      "narracao": "Isso economizou horas de trabalho nas escolas e reduziu drasticamente o desperdício de material.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic shot of vintage wooden school desks in an old classroom, realistic, warm lighting",
+      "busca": "vintage school desks"
+    },
+    {
+      "narracao": "Hoje usamos esse objeto sem pensar na engenharia por trás de cada giro.",
+      "visual": "video",
+      "prompt_imagem": "Vertical cinematic macro shot of a modern pencil sharpener working, realistic lighting",
+      "busca": "pencil sharpener macro"
+    },
+    {
+      "narracao": "Uma genialidade mecânica simples que revolucionou para sempre o material escolar no mundo inteiro.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic shot of various colored pencils neatly arranged on a wooden surface, realistic",
+      "busca": "colored pencils wood"
+    }
+  ],
+  "checado_google": 11,
+  "fontes_checagem": [
+    "Wikipédia (en): Pencil sharpener",
+    "Wikipédia (pt): Lápis-lazúli",
+    "Wikipédia (en): Pencil",
+    "Wikipédia (pt): Patente",
+    "Wikipédia (en): Patent",
+    "Pencil sharpener",
+    "Pencil sharpener - Wikiwand",
+    "The Fascinating History of Pencils | PDF | Pencil"
+  ],
+  "formato": "ORIGEM",
+  "creditos": [
+    "PoetVeches (CC BY-SA 4.0), via Wikimedia Commons",
+    "Wolfmann (CC BY-SA 4.0), via Wikimedia Commons",
+    "Coyau (CC BY-SA 3.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAIBpmsm3MtU2VfbJBcoF7kErCCoZZNcAAKBDmsb9_M4ReqXbn2MpyN-AQADAgADdwADPQQ"
+}
