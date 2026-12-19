@@ -1,0 +1,94 @@
+{
+  "tema": "E se a Lua desaparecesse",
+  "titulo": "E Se A Lua Desaparecesse De Repente?",
+  "descricao": "Descubra o que aconteceria com a Terra e com as marés se a Lua simplesmente desaparecesse do nosso céu.",
+  "fonte": "Artigos sobre dinâmica orbital e aceleração de maré da Terra e Lua (Wikipédia)",
+  "tags": [
+    "curiosidades",
+    "shorts",
+    "ciencia",
+    "espacio",
+    "astronomia"
+  ],
+  "estilo_voz": "Calm, mysterious, yet scientifically accurate and engaging tone, medium pace",
+  "cenas": [
+    {
+      "narracao": "E se a Lua sumisse hoje?",
+      "visual": "video",
+      "prompt_imagem": "Realistic cinematic vertical view of the Earth from space without the Moon, dark starfield background",
+      "busca": "Earth from space"
+    },
+    {
+      "narracao": "As marés cairiam drasticamente, perdendo dois terços da força atual porque o Sol exerceria menor atração.",
+      "visual": "video",
+      "prompt_imagem": "Cinematic vertical drone shot of calm ocean waves gently touching a lonely sandy beach at twilight",
+      "busca": "ocean waves beach"
+    },
+    {
+      "narracao": "Mas o impacto real na estabilidade do planeta levaria milhares de anos para se mostrar.",
+      "visual": "imagem",
+      "prompt_imagem": "Cinematic vertical wide shot of an ancient stone sundial standing alone in a vast deserted field",
+      "busca": "ancient sundial field"
+    },
+    {
+      "narracao": "Sem o satélite para estabilizar a gravidade, o eixo de rotação da Terra oscilaria de forma caótica.",
+      "visual": "imagem",
+      "prompt_imagem": "Scientific vertical 3D diagram showing Earth axis tilt in space with grid lines",
+      "busca": "Earth axis tilt"
+    },
+    {
+      "narracao": "Essa oscilação destruiria as estações do ano como conhecemos, mudando o clima global em milênios.",
+      "visual": "imagem",
+      "prompt_imagem": "Cinematic vertical wide shot of a dramatic landscape showing rapid seasonal transition",
+      "busca": "seasonal changes landscape"
+    },
+    {
+      "narracao": "As noites ficariam muito mais escuras, sem a luz prateada que guia a vida há bilhões de anos.",
+      "visual": "video",
+      "prompt_imagem": "Cinematic vertical time-lapse of a starry night sky over a dark silent forest",
+      "busca": "starry night sky"
+    },
+    {
+      "narracao": "A ausência de luz lunar desorientaria animais noturnos e colapsaria o ciclo de espécies marinhas.",
+      "visual": "video",
+      "prompt_imagem": "Underwater cinematic vertical shot of coral reef with small fish swimming peacefully",
+      "busca": "coral reef underwater"
+    },
+    {
+      "narracao": "A desaceleração gradual da rotação cessaria com o fim do freio de maré exercido pela Lua.",
+      "visual": "imagem",
+      "prompt_imagem": "Cinematic vertical close-up of a vintage mechanical clock gear turning smoothly",
+      "busca": "clock gears mechanism"
+    },
+    {
+      "narracao": "Sem essa perda de energia, os nossos dias manteriam a duração estável em cerca de vinte e quatro horas.",
+      "visual": "imagem",
+      "prompt_imagem": "Cinematic vertical shot of a bright golden sunrise over a calm horizon",
+      "busca": "golden sunrise horizon"
+    },
+    {
+      "narracao": "A nossa velha companheira é, de fato, o freio invisível que mantém a harmonia do nosso mundo.",
+      "visual": "video",
+      "prompt_imagem": "Cinematic vertical majestic shot of the bright full Moon glowing in the dark night sky",
+      "busca": "full Moon night"
+    }
+  ],
+  "checado_google": 14,
+  "fontes_checagem": [
+    "Wikipédia (pt): Órbita da Lua",
+    "Wikipédia (en): Orbit of the Moon",
+    "Wikipédia (pt): Maré terrestre",
+    "Wikipédia (en): Earth tide",
+    "Wikipédia (pt): Rotação da Terra",
+    "Wikipédia (en): Axial tilt",
+    "Wikipédia (pt): Aceleração de maré",
+    "Wikipédia (en): Tidal acceleration"
+  ],
+  "formato": "E SE...",
+  "creditos": [
+    "Thyrome (CC BY 4.0), via Wikimedia Commons",
+    "mpan (CC BY-SA 4.0), via Wikimedia Commons",
+    "Chad Sparkes from Kissimmee,Florida, United States (CC BY 2.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAIBoGsmgGMeUAOlOLpFLG9stx7sE3AJAAJiDmsb9_M4ReFBHGUAAcx6hAEAAwIAA3cAAz0E"
+}
