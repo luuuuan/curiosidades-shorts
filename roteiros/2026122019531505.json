@@ -1,0 +1,106 @@
+{
+  "tema": "E se a atmosfera da Terra dobrasse de espessura",
+  "titulo": "E se a atmosfera da Terra dobrasse de espessura?",
+  "descricao": "Exploração científica sobre o que aconteceria se a camada de ar da Terra duplicasse de tamanho, aumentando a pressão e mudando a luz do céu.",
+  "fonte": "Wikipédia: Pressão atmosférica e Dispersão de Rayleigh",
+  "tags": [
+    "curiosidades",
+    "ciencia",
+    "atmosfera",
+    "terra",
+    "espaco",
+    "shorts"
+  ],
+  "estilo_voz": "Enigmatic, engaging, and slightly suspenseful pace with a deep, authoritative tone",
+  "cenas": [
+    {
+      "narracao": "E se a atmosfera da Terra dobrasse de espessura de repente?",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic view of planet Earth from space showing a very thick glowing blue atmospheric layer surrounding the globe, dark space background",
+      "busca": "Earth atmosphere space"
+    },
+    {
+      "narracao": "Mas o impacto imediato na sua vida seria totalmente invisível ao olhar para o horizonte.",
+      "visual": "video",
+      "prompt_imagem": "Cinematic slow motion shot of people walking on a city sidewalk on a clear sunny day, realistic lighting",
+      "busca": "people walking street"
+    },
+    {
+      "narracao": "Em poucas horas, a pressão do ar aumentaria duas vezes no nível do mar, atingindo cerca de duzentos quilopascals.",
+      "visual": "imagem",
+      "prompt_imagem": "Scientific infographic style 3d render showing air pressure columns over the ocean surface, realistic textures",
+      "busca": "air pressure earth"
+    },
+    {
+      "narracao": "Você sentiria seus ouvidos estalarem constantemente, exatamente como se estivesse mergulhando fundo em uma piscina.",
+      "visual": "video",
+      "prompt_imagem": "Close up of a person scuba diving underwater with sunlight filtering through, realistic documentary style",
+      "busca": "scuba diving underwater"
+    },
+    {
+      "narracao": "Em poucos dias, com o dobro de gases, a dispersão da luz solar pelas moléculas de nitrogênio e oxigênio se intensificaria.",
+      "visual": "video",
+      "prompt_imagem": "Time-lapse of an intense deep blue clear sky over a mountain range during daytime, cinematic nature footage",
+      "busca": "deep blue sky mountains"
+    },
+    {
+      "narracao": "Pela dispersão de Rayleigh, o céu limpo espalharia ainda mais comprimentos de onda curtos, alterando o brilho ao longo do dia.",
+      "visual": "imagem",
+      "prompt_imagem": "Vibrant deep blue sky with intense scattering of sunlight during clear daylight, realistic landscape photography",
+      "busca": "blue sky sunlight scattering"
+    },
+    {
+      "narracao": "Com mais ar espalhando fótons, a luz difusa aumentaria, eliminando sombras marcadas no chão.",
+      "visual": "imagem",
+      "prompt_imagem": "Soft overcast lighting over a park with no sharp shadows on the ground, realistic photography",
+      "busca": "overcast day no shadows"
+    },
+    {
+      "narracao": "Em poucos meses, o clima global sofreria uma mudança drástica e irreversível.",
+      "visual": "video",
+      "prompt_imagem": "Cinematic aerial view of stormy clouds moving fast over a vast ocean, realistic weather footage",
+      "busca": "stormy clouds ocean"
+    },
+    {
+      "narracao": "O calor ficaria preso na superfície como em uma estufa gigante, acumulando energia térmica.",
+      "visual": "imagem",
+      "prompt_imagem": "Detailed 3d visualization of heat radiation trapped by greenhouse gases around planet Earth, scientific style",
+      "busca": "greenhouse effect earth"
+    },
+    {
+      "narracao": "A temperatura média global subiria vários graus em poucos anos, derretendo grande parte das geleiras.",
+      "visual": "video",
+      "prompt_imagem": "Hot arid desert landscape with heat waves shimmering in the air, realistic sunny day footage",
+      "busca": "desert heat waves"
+    },
+    {
+      "narracao": "Ventos mais fortes passariam a soprar constantemente em todas as regiões devido à nova dinâmica térmica.",
+      "visual": "video",
+      "prompt_imagem": "Strong wind blowing through pine trees in a mountain forest, realistic nature documentary footage",
+      "busca": "wind blowing trees"
+    },
+    {
+      "narracao": "A espessura extra mudaria para sempre a dinâmica do nosso planeta e a forma como respiramos.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic majestic view of planet Earth floating in deep space with vibrant auroras, highly detailed",
+      "busca": "Planet Earth space"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Pressão atmosférica",
+    "Wikipédia (en): Atmospheric pressure",
+    "Wikipédia (pt): Dispersão de Rayleigh",
+    "Wikipédia (en): Rayleigh scattering",
+    "Wikipédia (pt): Efeito estufa",
+    "Wikipédia (en): Greenhouse effect",
+    "Atmospheric Pressure | Measurement, Effects & Patterns in Atmospheric Physics",
+    "Difference between atmospheric pressure and gauge pressure"
+  ],
+  "formato": "E SE...",
+  "creditos": [
+    "AEira-WMF (CC BY 4.0), via Wikimedia Commons",
+    "Shubhamk483 (CC BY 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAIBumsoMi0k6okO7hp3dq7QrVZJHi4aAAIqDWsb9J5ARe2cVSAGT9h5AQADAgADdwADPQQ"
+}
