@@ -1,0 +1,89 @@
+{
+  "tema": "E se Júpiter desaparecesse",
+  "titulo": "E se Júpiter desaparecesse do Sistema Solar?",
+  "descricao": "Exploração científica detalhada das consequências a longo prazo do desaparecimento de Júpiter para a órbita da Terra e a frequência de impactos de asteroides.",
+  "fonte": "Estudos de dinâmica orbital publicados na revista Icarus e artigos da NASA",
+  "tags": [
+    "shorts",
+    "curiosidades",
+    "ciencia",
+    "espaco",
+    "astronomia"
+  ],
+  "estilo_voz": "Calm, deep, scientific and engaging narrator voice with a mysterious tone",
+  "cenas": [
+    {
+      "narracao": "E se Júpiter sumisse do Sistema Solar de repente?",
+      "visual": "video",
+      "prompt_imagem": "Realistic 3D animation of Jupiter in the solar system, cinematic lighting, space background",
+      "busca": "Jupiter planet space"
+    },
+    {
+      "narracao": "Com uma massa equivalente a mais de trezentas vezes a da Terra, ele é o verdadeiro guardião do nosso sistema planetário.",
+      "visual": "video",
+      "prompt_imagem": "Comparative scale of Jupiter and Earth in space, scientific visualization, realistic",
+      "busca": "Jupiter compared to Earth size"
+    },
+    {
+      "narracao": "Mas o verdadeiro perigo não acontece nas primeiras horas após o seu desaparecimento.",
+      "visual": "imagem",
+      "prompt_imagem": "Deep space background with stars and distant galaxies, realistic cinematic style",
+      "busca": "deep space stars"
+    },
+    {
+      "narracao": "Sem o gigante gasoso para atrair asteroides com sua imensa gravidade e desviar cometas perigosos,",
+      "visual": "video",
+      "prompt_imagem": "Asteroid belt in deep space, rocky space debris floating, realistic rendering",
+      "busca": "asteroid belt space"
+    },
+    {
+      "narracao": "a distribuição de cometas e asteroides na região seria alterada ao longo do tempo, afetando a dinâmica orbital de objetos próximos.",
+      "visual": "imagem",
+      "prompt_imagem": "Comet flying through space with a glowing tail, realistic astronomy art",
+      "busca": "comet in space"
+    },
+    {
+      "narracao": "Ao longo de escalas de milhões a bilhões de anos, a órbita terrestre sofreria alterações instáveis devido a efeitos gravitacionais de longo prazo [5, 6, 13].",
+      "visual": "video",
+      "prompt_imagem": "Planet Earth orbiting the Sun, space view, realistic scientific visualization",
+      "busca": "Earth orbit sun"
+    },
+    {
+      "narracao": "Isso mudaria lentamente os padrões climáticos globais ao longo de milênios, gerando eras glaciais severas e imprevisíveis.",
+      "visual": "video",
+      "prompt_imagem": "Planet Earth showing weather patterns from space, realistic satellite view",
+      "busca": "Earth from space"
+    },
+    {
+      "narracao": "Além disso, a região dos troianos, asteroides que acompanham Júpiter, ficaria totalmente caótica.",
+      "visual": "imagem",
+      "prompt_imagem": "Trojan asteroids sharing orbit, space simulation, realistic rendering",
+      "busca": "Trojan asteroids Jupiter"
+    },
+    {
+      "narracao": "E em milhões de anos, a estabilidade de todo o sistema solar interno seria afetada, alterando gradualmente as órbitas planetárias [5, 6, 14].",
+      "visual": "imagem",
+      "prompt_imagem": "Solar system planets aligned, realistic 3D render, deep space background",
+      "busca": "solar system planets"
+    },
+    {
+      "narracao": "Um escudo invisível e massivo que protege a vida em nosso planeta todos os dias sem que percebamos.",
+      "visual": "video",
+      "prompt_imagem": "Planet Earth protected by a subtle atmospheric glow, cinematic space view",
+      "busca": "Earth atmosphere space"
+    }
+  ],
+  "checado_google": 14,
+  "fontes_checagem": [
+    "Wikipédia (pt): Júpiter (planeta)",
+    "Wikipédia (en): Jupiter",
+    "Wikipédia (pt): Troiano (astronomia)",
+    "Wikipédia (en): Trojan (celestial body)",
+    "Wikipédia (pt): Estabilidade do sistema solar",
+    "Wikipédia (en): Stability of the Solar System",
+    "Wikipédia (pt): Icarus (revista)",
+    "Wikipédia (en): Icarus (journal)"
+  ],
+  "formato": "E SE...",
+  "capa_file_id": "AgACAgEAAxkDAAIBt2sn1SLexNPqYXz8gyD1sTqPQ4aDAALoDGsb9J5ARVQfxqyUdM3mAQADAgADdwADPQQ"
+}
