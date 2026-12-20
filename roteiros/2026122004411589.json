@@ -1,0 +1,95 @@
+{
+  "tema": "origem da borracha de apagar",
+  "titulo": "A borracha de apagar substituiu o miolo de pão",
+  "descricao": "Descubra como se usava miolo de pão para apagar marcas de lápis antes da invenção da borracha de látex.",
+  "fonte": "Encyclopaedia Britannica, verbete 'eraser'",
+  "tags": [
+    "curiosidades",
+    "shorts",
+    "historia",
+    "escola",
+    "ciencia"
+  ],
+  "estilo_voz": "curious, engaging, and fast-paced narrator with a touch of surprise",
+  "cenas": [
+    {
+      "narracao": "A borracha de apagar nasceu de um pedaço de pão velho.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic historical image of breadcrumbs on a wooden table next to paper with pencil marks in 18th century",
+      "busca": "breadcrumbs vintage paper"
+    },
+    {
+      "narracao": "Mas o motivo exato para usarem isso na rotina escolar é ainda mais estranho do que parece.",
+      "visual": "imagem",
+      "prompt_imagem": "Historical painting of a student writing with a graphite pencil in an old library",
+      "busca": "vintage student writing"
+    },
+    {
+      "narracao": "Por volta do século 18, antes do uso comercial do látex, estudantes recorriam diariamente ao miolo de pão branco para limpar o papel.",
+      "visual": "imagem",
+      "prompt_imagem": "Close up of a hand holding stale white bread crumb over old paper with pencil marks",
+      "busca": "bread crumb paper"
+    },
+    {
+      "narracao": "A textura macia e esponjosa absorvia perfeitamente as partículas de grafite sem rasgar a folha de pergaminho ou papel delicado.",
+      "visual": "imagem",
+      "prompt_imagem": "Macro photography of bread texture erasing graphite marks on aged parchment paper",
+      "busca": "pauper drawing vintage"
+    },
+    {
+      "narracao": "No entanto, o grande problema prático era que o pão orgânico apodrecia muito rápido no calor.",
+      "visual": "imagem",
+      "prompt_imagem": "Old moldy bread loaf sitting on a desk next to ink and quill",
+      "busca": "moldy bread vintage"
+    },
+    {
+      "narracao": "O miolo estragava com facilidade e deixava resíduos difíceis de manusear com o tempo.",
+      "visual": "imagem",
+      "prompt_imagem": "Close up of spoiled and dry bread pieces on a wooden school desk",
+      "busca": "spoiled bread pieces"
+    },
+    {
+      "narracao": "Em 1770, o britânico Edward Nairne pegou por engano um pedaço de borracha no lugar do pão.",
+      "visual": "imagem",
+      "prompt_imagem": "Historical English optician workshop in 1770 with instruments and pieces of natural rubber",
+      "busca": "historical optician workshop"
+    },
+    {
+      "narracao": "Além de se desgastar depressa, o miolo esfarelado sujava os cadernos e precisava ser trocado constantemente.",
+      "visual": "imagem",
+      "prompt_imagem": "Vintage illustration of old books on a shelf with wooden atmosphere",
+      "busca": "old library books"
+    },
+    {
+      "narracao": "Tudo começou a mudar quando o óptico Edward Nairne percebeu por acaso que a borracha natural funcionava ainda melhor.",
+      "visual": "imagem",
+      "prompt_imagem": "Portrait style of 18th century scientist working at a wooden desk with scientific tools",
+      "busca": "scientist 18th century"
+    },
+    {
+      "narracao": "Ele começou a vender pequenos cubos de borracha natural em Londres, popularizando o novo acessório.",
+      "visual": "imagem",
+      "prompt_imagem": "Early rubber blocks and raw latex material on a rustic wooden workbench",
+      "busca": "raw rubber latex"
+    },
+    {
+      "narracao": "Hoje apagamos nossos erros cotidianos com um material durável, sem precisar desperdiçar comida na escola.",
+      "visual": "imagem",
+      "prompt_imagem": "Modern pink eraser on a clean white lined notebook paper close up",
+      "busca": "pink eraser notebook"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Borracha escolar",
+    "Wikipédia (en): Eraser",
+    "Wikipédia (pt): William Roxburgh",
+    "Wikipédia (en): Edward Nairne",
+    "Wikipédia (pt): Látex",
+    "Wikipédia (en): Natural rubber",
+    "Eraser - Definition, Meaning, and Examples in English",
+    "Qué Es Eraser. Usos, Características, Opiniones, Precios"
+  ],
+  "formato": "ORIGEM",
+  "capa_file_id": "AgACAgEAAxkDAAIBsmsnXGzg7tK6W7o2nqM8QoVFTXDyAAKaDmsb9_M4RS7PcdG5cK8tAQADAgADdwADPQQ"
+}
