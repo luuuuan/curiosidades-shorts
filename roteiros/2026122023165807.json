@@ -1,0 +1,88 @@
+{
+  "tema": "A força de mordida do Tiranossauro rex",
+  "titulo": "A força de mordida do Tiranossauro rex era assustadora",
+  "descricao": "Descubra o poder impressionante da mandíbula do Tiranossauro rex, capaz de esmagar ossos com facilidade extrema.",
+  "fonte": "Wikipédia / Estudos biomecânicos sobre Tyrannosaurus rex",
+  "tags": [
+    "curiosidades",
+    "shorts",
+    "dinossauros",
+    "trex",
+    "ciencia"
+  ],
+  "estilo_voz": "enthusiastic, fast-paced, and mysterious tone",
+  "cenas": [
+    {
+      "narracao": "A mordida do Tiranossauro rex esmagava ossos como vidro.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic digital painting of a Tyrannosaurus rex roaring in a prehistoric jungle, vertical, cinematic lighting, highly detailed",
+      "busca": "Tyrannosaurus rex fossil"
+    },
+    {
+      "narracao": "Mas a ciência descobriu um dado ainda mais chocante através de análises biomecânicas avançadas.",
+      "visual": "imagem",
+      "prompt_imagem": "Scientific laboratory with dinosaur bones and modern measuring equipment, cinematic vertical shot, highly detailed",
+      "busca": "paleontology laboratory"
+    },
+    {
+      "narracao": "Pesquisadores usaram modelos de computador para calcular a pressão exata exercida por sua mandíbula colossal.",
+      "visual": "imagem",
+      "prompt_imagem": "Computer simulation of dinosaur skull bite force, scientific graphics, vertical composition",
+      "busca": "biomechanics dinosaur skull"
+    },
+    {
+      "narracao": "Estimativas biomecânicas apontam que sua mordida estava entre as mais fortes de todos os animais terrestres conhecidos.",
+      "visual": "imagem",
+      "prompt_imagem": "Close up of Tyrannosaurus rex sharp teeth and powerful jaws, cinematic lighting, vertical composition",
+      "busca": "Tyrannosaurus rex skull"
+    },
+    {
+      "narracao": "Para você ter uma ideia exata, isso é o equivalente ao peso de um elefante africano adulto inteiro equilibrado sobre os seus dentes.",
+      "visual": "video",
+      "prompt_imagem": "An adult African elephant walking in the savanna, cinematic vertical shot",
+      "busca": "African elephant"
+    },
+    {
+      "narracao": "Essa capacidade de fraturar ossos permitia que ele consumisse a medula óssea nutritiva que outros predadores sequer conseguiam alcançar.",
+      "visual": "imagem",
+      "prompt_imagem": "Fossilized dinosaur bones showing bite marks, dramatic lighting, vertical composition",
+      "busca": "dinosaur bone fossils"
+    },
+    {
+      "narracao": "Com essa força impressionante de mordida, ele estilhaçava as presas com extrema eficiência durante suas caçadas.",
+      "visual": "imagem",
+      "prompt_imagem": "T-Rex footprint fossil in rock layer, dramatic lighting, vertical composition",
+      "busca": "dinosaur footprint"
+    },
+    {
+      "narracao": "Outros grandes predadores extintos, como crocodilomorfos gigantes e o megalodonte, também possuíam mordidas terrivelmente poderosas.",
+      "visual": "imagem",
+      "prompt_imagem": "Prehistoric landscape with large dinosaurs in the distance, sunset, vertical cinematic shot",
+      "busca": "prehistoric landscape"
+    },
+    {
+      "narracao": "O rei dos dinossauros era, sem sombra de dúvida, uma verdadeira máquina de destruição.",
+      "visual": "imagem",
+      "prompt_imagem": "Tyrannosaurus rex walking through a misty forest at dusk, cinematic vertical composition",
+      "busca": "Tyrannosaurus rex"
+    }
+  ],
+  "checado_google": 14,
+  "fontes_checagem": [
+    "Wikipédia (pt): Tiranossauro",
+    "Wikipédia (en): Tyrannosaurus",
+    "Wikipédia (pt): Megalodonte",
+    "Wikipédia (en): Bite force quotient",
+    "Wikipédia (pt): Miguel Nicolelis",
+    "Wikipédia (en): Scientific Reports",
+    "Wikipédia (pt): Elefante-africano",
+    "Wikipédia (en): African bush elephant"
+  ],
+  "formato": "FATO ÚNICO",
+  "creditos": [
+    "Copyright © 2005 David Monniaux (CC BY-SA 3.0), via Wikimedia Commons",
+    "WehaveaTrex (CC BY-SA 4.0), via Wikimedia Commons",
+    "Adam Harangozó (CC BY-SA 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAIBvGsoYev8Xi8Gnom8kqxpYghA1SmkAAI2DWsb9J5ARWF6XIsuZ5zNAQADAgADdwADPQQ"
+}
