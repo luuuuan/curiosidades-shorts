@@ -25,6 +25,10 @@ Regras:
   começar com 'Você sabia', 'Olá', 'Hoje', 'Neste vídeo', 'Vamos' ou qualquer apresentação.
   Bons exemplos: 'Existe um animal que nunca morre de velhice.' / 'O Brasil já teve dois
   imperadores e nenhum nasceu aqui.'
+- NOMEIE O ASSUNTO: o gancho e o título dizem O QUE é (a baleia azul, a Lua, o garfo, a
+  Antártida), nunca 'um animal', 'um predador', 'um objeto' escondendo o tema. Prefira a
+  afirmação concreta e visual ('O coração da baleia azul tem o tamanho de um carro.') ou a
+  pergunta 'E se...' com o assunto dentro.
 - CENA 2: segura quem passou do gancho. Abra uma dúvida ou uma virada ('Mas o motivo é ainda
   mais estranho.', 'E não é exagero:') e só responda nas cenas seguintes.
 - Cada cena seguinte traz uma informação nova que aumenta a curiosidade; nada de repetir.
@@ -56,13 +60,14 @@ Regras:
   Prefira fatos que estejam na Wikipédia: é lá que a checagem confere.
 - Dentro dos textos, use aspas simples (') em vez de aspas duplas.
 
-NÃO repita nenhum destes temas já publicados:
+NÃO repita nenhum destes temas já publicados. Vale também para o MESMO fato com outras
+palavras (ex.: 'o garfo já foi heresia' e 'o talher chamado de pecado' são o mesmo tema):
 {anteriores}
 {extras}
 Responda SOMENTE com JSON válido neste formato:
 {{
   "tema": "resumo do tema em poucas palavras",
-  "titulo": "título chamativo, até 70 caracteres, sem hashtag",
+  "titulo": "título que NOMEIA o assunto (nada de 'o animal fofo' ou 'o monstro marinho'), em pergunta ou afirmação concreta, até 70 caracteres, sem hashtag",
   "descricao": "2 ou 3 frases explicando o fato",
   "fonte": "fonte real e conferível do fato",
   "tags": ["tag1", "tag2", "tag3", "tag4", "tag5"],
@@ -82,13 +87,25 @@ MIN_PALAVRAS, MAX_PALAVRAS = 140, 200
 FORMATOS = [
     "FATO ÚNICO: um fato surpreendente explicado do gancho ao porquê.",
     "3 FATOS: três curiosidades curtas sobre o mesmo assunto, da menos para a mais chocante.",
-    "MITO OU VERDADE: uma crença popular, o suspense e a resposta com o fato real.",
+    "MITO OU VERDADE: uma crença MUITO comum (que quase todo mundo já ouviu), dita no gancho "
+    "com o nome do assunto, o suspense e a resposta com o fato real.",
     "E SE...: o que aconteceria se algo mudasse, usando só o consenso científico. Diga o PRAZO "
     "real de cada efeito (horas, séculos, milhões de anos) e nada de exagero dramático como "
     "'colapso total' ou 'caos imediato'.",
     "ORIGEM: de onde veio algo do dia a dia (palavra, objeto, costume) — história verificada.",
     "COMPARAÇÃO: dois números ou tamanhos reais comparados de um jeito visual e surpreendente.",
 ]
+
+# Pesos pelo desempenho dos 27 primeiros vídeos do canal (views médias: E SE 575, COMPARAÇÃO 495,
+# ORIGEM 344, FATO ÚNICO 183, 3 FATOS 158, MITO OU VERDADE 138). Amostra pequena: por isso os
+# pesos são suaves e nenhum formato some. Mesma ordem da lista FORMATOS.
+PESOS_FORMATOS = [1, 1, 1, 3, 2, 3]
+
+
+def _sortear_formato(excluir: str | None = None) -> str:
+    opcoes = [(f, p) for f, p in zip(FORMATOS, PESOS_FORMATOS) if f != excluir]
+    return random.choices([f for f, _ in opcoes], weights=[p for _, p in opcoes])[0]
+
 
 PROMPT_CHECAGEM = """Você é um checador de fatos rigoroso. Verifique se TODAS as afirmações do
 roteiro abaixo são verdadeiras, precisas e bem estabelecidas (sem exagero, sem número errado,
@@ -461,7 +478,7 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
         titulos_anteriores = [t for t in titulos_anteriores if t != anterior.get("titulo")]
     anteriores = "\n".join(f"- {t}" for t in titulos_anteriores) or "(nenhum ainda)"
     extras = _extras(diretrizes, anterior, feedback)
-    formato = random.choice(FORMATOS)
+    formato = _sortear_formato()
     if anterior and anterior.get("formato"):
         formato = next((f for f in FORMATOS if f.startswith(anterior["formato"].upper())), formato)
     print(f"[roteiro] formato: {formato.split(':')[0]}")
@@ -471,7 +488,7 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
     for n in range(1, tentativas + 1):
         # formato que caiu 2x na checagem de fatos é trocado (exceto ao refazer um vídeo)
         if reprovacoes == 2 and not anterior:
-            formato = random.choice([f for f in FORMATOS if f != formato])
+            formato = _sortear_formato(excluir=formato)
             print(f"[roteiro] trocando para o formato: {formato.split(':')[0]}")
             correcao = ""
             reprovacoes = 0
