@@ -54,7 +54,7 @@ GEMINI_API_KEY = _env(
 GEMINI_MODEL = _env(
     "GEMINI_MODEL",
     "gemini-flash-lite-latest,gemini-3.5-flash-lite,gemini-3.1-flash-lite,"
-    "gemini-2.5-flash-lite,gemini-flash-latest,gemini-3.5-flash,gemini-2.5-flash",
+    "gemini-flash-latest,gemini-3.5-flash",  # os 2.5 foram desligados pelo Google
 )
 # Modelos da checagem de fatos: os mais fortes primeiro (é só 1 chamada por vídeo);
 # os "lite" ficam no fim como reserva se a cota dos outros acabar

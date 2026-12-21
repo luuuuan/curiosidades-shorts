@@ -77,3 +77,12 @@ def test_texto_tiktok_cabe_no_botao_de_copiar():
     assert len(t) <= 256
     assert "ornitorrinco, um dos" in t  # descrição fica, cortando hashtags
     assert t.endswith("#fyp")
+
+
+def test_resumo_do_gemini_mostra_a_sobrecarga_e_nao_o_modelo_desligado():
+    import gemini
+    erros = [gemini.GeminiErro("Gemini erro 503: high demand", 503),
+             gemini.GeminiErro("Gemini erro 404: no longer available", 404)]
+    assert "sobrecarregado" in gemini._resumo_dos_erros(erros, erros[-1])
+    erros = [gemini.GeminiErro("Gemini erro 429: quota", 429)]
+    assert "cota" in gemini._resumo_dos_erros(erros, erros[-1])
