@@ -1,0 +1,98 @@
+{
+  "tema": "A origem do salto alto na Pérsia antiga",
+  "titulo": "A verdadeira origem brutal do salto alto",
+  "descricao": "Os saltos altos foram originalmente inventados por soldados persas no século X para manter os pés firmes nos estribos dos cavalos durante a guerra.",
+  "fonte": "Elizabeth Semmelhack, Bata Shoe Museum, artigo acadêmico sobre a história dos saltos altos",
+  "tags": [
+    "curiosidades",
+    "shorts",
+    "historia",
+    "moda",
+    "fatos"
+  ],
+  "estilo_voz": "engaging, energetic, slightly mysterious",
+  "cenas": [
+    {
+      "narracao": "O salto alto foi inventado por soldados.",
+      "visual": "imagem",
+      "prompt_imagem": "Ancient Persian cavalry soldier riding a horse, cinematic historical painting, vertical",
+      "busca": "Persian cavalry soldier"
+    },
+    {
+      "narracao": "Mas o motivo original não tem nada a ver com beleza ou elegância, como pensamos hoje.",
+      "visual": "imagem",
+      "prompt_imagem": "Close up of ancient leather boots with heels, museum lighting, vertical",
+      "busca": "ancient boots"
+    },
+    {
+      "narracao": "Na Pérsia antiga, especificamente no século dez, o cenário era de constantes batalhas e expansão territorial.",
+      "visual": "imagem",
+      "prompt_imagem": "Persian architecture ancient city landscape, historical, cinematic, vertical",
+      "busca": "ancient Persia"
+    },
+    {
+      "narracao": "Os cavaleiros da cavalaria persa precisavam de muita firmeza e estabilidade durante o galope.",
+      "visual": "video",
+      "prompt_imagem": "Horse running in desert sand, cinematic slow motion, vertical",
+      "busca": "horse running"
+    },
+    {
+      "narracao": "Imagine estar em cima de um cavalo em movimento tentando mirar um alvo. O salto era a solução técnica.",
+      "visual": "imagem",
+      "prompt_imagem": "Soldier riding a horse looking at the horizon, dramatic lighting, vertical",
+      "busca": "horse rider perspective"
+    },
+    {
+      "narracao": "O salto funcionava como uma trava mecânica, encaixando-se perfeitamente nos estribos de metal da sela.",
+      "visual": "imagem",
+      "prompt_imagem": "Antique metal stirrup attached to a leather saddle, historical artifact, vertical",
+      "busca": "horse stirrup"
+    },
+    {
+      "narracao": "Sem essa elevação, o peso do corpo do soldado poderia deslocá-lo perigosamente para o lado durante uma manobra brusca.",
+      "visual": "imagem",
+      "prompt_imagem": "Close up of a boot firmly in a stirrup, high tension, vertical",
+      "busca": "boot in stirrup"
+    },
+    {
+      "narracao": "Isso impedia que o pé escorregasse, oferecendo o suporte necessário para que o soldado se levantasse e ficasse estável no assento.",
+      "visual": "imagem",
+      "prompt_imagem": "Persian warriors riding horses into battle, historical illustration, vertical",
+      "busca": "Persian warriors"
+    },
+    {
+      "narracao": "Com o corpo firme, ele conseguia usar ambas as mãos para atirar flechas com precisão cirúrgica, mesmo em velocidade máxima.",
+      "visual": "imagem",
+      "prompt_imagem": "Ancient archer on horseback aiming a bow, historical painting, vertical",
+      "busca": "archer on horseback"
+    },
+    {
+      "narracao": "Séculos depois, essa funcionalidade militar atravessou fronteiras e a moda chegou à Europa.",
+      "visual": "imagem",
+      "prompt_imagem": "European noblemen wearing heeled shoes in a palace, historical oil painting, vertical",
+      "busca": "European nobleman"
+    },
+    {
+      "narracao": "E o que era puro equipamento de guerra, virou o maior símbolo de poder, altura e status entre a nobreza europeia.",
+      "visual": "imagem",
+      "prompt_imagem": "Royal court in 17th century Europe, elegant historical painting, vertical",
+      "busca": "royal court"
+    }
+  ],
+  "checado_google": 14,
+  "fontes_checagem": [
+    "Wikipédia (pt): Salto-alto",
+    "Wikipédia (en): High-heeled shoe",
+    "Wikipédia (pt): Pérsia",
+    "Wikipédia (pt): Cavalaria",
+    "Wikipédia (en): Cavalry",
+    "Wikipédia (pt): Estribo (osso)",
+    "Wikipédia (en): Stirrup",
+    "Wikipédia (en): Bata Shoe Museum"
+  ],
+  "formato": "ORIGEM",
+  "creditos": [
+    "Alexis Jazz (CC BY 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAIByWspVuSg1lhcVQ5fTkgFlrGoNHDGAAISDWsb9J5IRVWPncA184vLAQADAgADdwADPQQ"
+}
