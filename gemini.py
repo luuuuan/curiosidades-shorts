@@ -93,17 +93,37 @@ def texto(prompt: str, json_saida: bool = True, voltas: int = 2,
     Se todos falharem, espera um pouco e dá mais uma volta na lista."""
     modelos = [m.strip() for m in (modelos or config.GEMINI_MODEL).split(",") if m.strip()]
     ultimo = None
+    erros: list[GeminiErro | Exception] = []
     for volta in range(1, voltas + 1):
-        for modelo in modelos:
+        for modelo in list(modelos):
             try:
                 return _uma_chamada(modelo, prompt, json_saida, temperatura, google)
             except (GeminiErro, KeyError, IndexError) as e:
                 ultimo = e
+                erros.append(e)
                 print(f"[gemini] {modelo} falhou ({str(e)[:120].strip()}); indo pro próximo")
-        if volta < voltas:
+                if getattr(e, "codigo", None) == 404:
+                    modelos.remove(modelo)  # modelo desligado: nem tenta na próxima volta
+        if volta < voltas and modelos:
             print("[gemini] todos os modelos falharam; esperando 60s pra tentar de novo")
             time.sleep(60)
-    raise GeminiErro(f"Nenhum modelo do Gemini respondeu. Último erro: {ultimo}")
+    raise GeminiErro(_resumo_dos_erros(erros, ultimo))
+
+
+def _resumo_dos_erros(erros: list, ultimo) -> str:
+    """Mensagem que explica o motivo de verdade (antes mostrava só o último erro,
+    que muitas vezes era um modelo desligado e escondia a sobrecarga)."""
+    codigos = [getattr(e, "codigo", None) for e in erros]
+    if 503 in codigos or any("não respondeu" in str(e) for e in erros):
+        return ("O Gemini está sobrecarregado agora (todos os modelos ocupados ou sem "
+                "responder). É do lado do Google: tente de novo daqui a pouco.")
+    if 429 in codigos:
+        return ("A cota grátis do Gemini de hoje acabou. Ela volta por volta das 5h "
+                "(horário de Brasília).")
+    if codigos and all(c == 404 for c in codigos):
+        return ("Os modelos do Gemini configurados foram desligados pelo Google. "
+                f"Atualize GEMINI_MODEL. Detalhe: {ultimo}")
+    return f"Nenhum modelo do Gemini respondeu. Último erro: {ultimo}"
 
 
 PROMPT_IMAGEM = """Esta imagem vai ilustrar uma cena de um vídeo curto de curiosidades.
