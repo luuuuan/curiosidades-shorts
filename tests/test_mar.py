@@ -162,3 +162,27 @@ def test_capa_reprovada_usa_cena_aprovada(monkeypatch, tmp_path):
     monkeypatch.setattr(editor, "duracao", lambda v: 60.0)
     r = editor.escolher_cortes(tmp_path, "verme", ["a", "b"], [3.0, 4.0], tmp_path)
     assert r["capa"]["inicio"] == 21.5
+
+
+def _fila():
+    import json
+    return json.loads(base.FILA.read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("d", _fila(), ids=lambda d: d["id"][-24:])
+def test_fila_passa_nas_travas(d):
+    import json
+    video = next(v for v in json.loads(base.CATALOGO.read_text(encoding="utf-8")) if v["id"] == d["id"])
+    r = d["roteiro"]
+    assert pesquisador.problemas_do_roteiro(r, {**video, "na_tela": d.get("na_tela", "")}) == []
+    assert len(d["cortes"]) == len(r["frases"])
+    t = publicador.textos(video, r)
+    assert len(t["titulo"]) <= 100 and not t["tiktok"].endswith("…")
+
+
+def test_fila_pula_o_que_ja_saiu(monkeypatch):
+    itens = _fila()
+    # um vídeo de teste do Gemini com o mesmo bicho não tira o da fila; o que saiu pela fila, sim
+    monkeypatch.setattr(base, "historico", lambda: [{"acervo_id": itens[0]["id"], "fila": True},
+                                                    {"acervo_id": itens[1]["id"]}])
+    assert [d["id"] for d in base.fila()] == [d["id"] for d in itens[1:]]

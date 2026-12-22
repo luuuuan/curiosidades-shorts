@@ -18,6 +18,7 @@ CLIENT_SECRET = (os.getenv("YT3_CLIENT_SECRET") or config.YT_CLIENT_SECRET).stri
 HORA_POSTAGEM = int(os.getenv("MAR_HORA") or 18)  # horário de Brasília
 PRIVADO = os.getenv("MAR_PRIVADO") == "1"  # sobe como privado, sem agendar (para testes)
 ESTADO = Path(__file__).resolve().parent.parent / "estado" / "mar.json"
+FILA = Path(__file__).with_name("fila.json")
 CATALOGO = Path(__file__).with_name("catalogo.json")
 
 
@@ -27,6 +28,14 @@ class Reprovado(RuntimeError):
 
 def historico() -> list[dict]:
     return json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else []
+
+
+def fila() -> list[dict]:
+    """Vídeos já escritos e conferidos (mar/fila.json) que ainda não foram postados, na ordem."""
+    if not FILA.exists():
+        return []
+    feitos = {h["acervo_id"] for h in historico() if h.get("fila")}
+    return [d for d in json.loads(FILA.read_text(encoding="utf-8")) if d["id"] not in feitos]
 
 
 def registrar(item: dict) -> None:

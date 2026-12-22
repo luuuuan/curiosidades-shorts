@@ -1,0 +1,952 @@
+[
+ {
+  "id": "cusk-eel-3",
+  "roteiro": {
+   "titulo": "Cadê a cara desse peixe? 🐟",
+   "tela": "CADÊ OS OLHOS?",
+   "frases": [
+    "Esse peixe parece não ter cara.",
+    "Ele foi filmado perto das Ilhas Cook, a quase cinco quilômetros de profundidade, e se você procurar os olhos, não vai achar.",
+    "A boca existe, só que fica escondida, embaixo da cabeça.",
+    "Então como ele se acha no escuro? Com o nariz: são dois pares de narinas grandes, bem na frente da cabeça.",
+    "Até o nome científico entrega, porque quer dizer mais ou menos merluza cega e nariguda.",
+    "E olhando daqui de cima, fala a verdade:"
+   ],
+   "fontes": [
+    "it appears to hardly have a face",
+    "it lacks visible eyes",
+    "Its mouth is on the underside of its head",
+    "It navigates through the water using two pairs of large nostrils on the front of its head",
+    "mean a large-nosed, blind hake",
+    "sem fato"
+   ],
+   "profundidade_m": 4934,
+   "descricao": "Esse peixe quase não tem cara: a boca fica embaixo da cabeça e não dá pra ver olho nenhum. Quem guia ele são dois pares de narinas grandes, bem na frente.\n\nEle apareceu em 2026, numa expedição perto das Ilhas Cook. O nome científico é Typhlonus nasus.",
+   "legenda_tiktok": "Sem olho à vista, com a boca escondida e guiado pelo nariz. Que nome você daria pra ele?",
+   "tags": [
+    "peixe sem cara",
+    "animais estranhos",
+    "typhlonus nasus",
+    "fundo do mar",
+    "oceano profundo",
+    "criaturas do mar",
+    "curiosidades"
+   ]
+  },
+  "cortes": [
+   {
+    "inicio": 58,
+    "x": 0.66,
+    "y": 0.7,
+    "zoom": 1.35
+   },
+   {
+    "inicio": 24.3,
+    "x": 0.38,
+    "y": 0.5,
+    "zoom": 1.2
+   },
+   {
+    "inicio": 42,
+    "x": 0.6,
+    "y": 0.4,
+    "zoom": 1
+   },
+   {
+    "inicio": 71,
+    "x": 0.58,
+    "y": 0.75,
+    "zoom": 1.45
+   },
+   {
+    "inicio": 88,
+    "x": 0.45,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   {
+    "inicio": 55.5,
+    "x": 0.6,
+    "y": 0.7,
+    "zoom": 1.35
+   }
+  ],
+  "capa": {
+   "inicio": 74,
+   "x": 0.58,
+   "y": 0.74,
+   "zoom": 1.3
+  },
+  "na_tela": "Dive 06 - Cook Islands 4,934 meters (3.1 miles)"
+ },
+ {
+  "id": "okeanos-explorations-22voyage-to-the-ridge-gallery-media-dive05-house-of-glass",
+  "roteiro": {
+   "titulo": "O casal que nunca mais sai de casa 🦐",
+   "tela": "PRESOS PRA SEMPRE",
+   "frases": [
+    "Esse casal nunca mais sai daqui.",
+    "É uma esponja de vidro, e dentro dela costumam morar dois camarões, um macho e uma fêmea.",
+    "Eles entram juntos, ainda pequenininhos, e vão crescendo lá dentro.",
+    "Só que uma hora ficam grandes demais pra passar de volta, e a casa vira o lar deles pro resto da vida.",
+    "Quando o robô chegou perto, um deles subiu pra ver que luz era aquela.",
+    "Então olha bem pra dentro dessa grade:"
+   ],
+   "fontes": [
+    "eventually grow too large to escape",
+    "These sponges are known to house two small shrimp – a male and a female",
+    "The shrimp enter the sponge as a pair when they are small",
+    "eventually grow too large to escape and thus live the rest of their lives within the protective walls of the sponge",
+    "one of the shrimp crawled up to investigate the lights of the remotely operated vehicle",
+    "sem fato"
+   ],
+   "profundidade_m": 1058,
+   "descricao": "Os camarões entram na esponja de vidro em casal, quando ainda são pequenos. Depois crescem, não passam mais pela saída e vivem ali pro resto da vida, protegidos pelas paredes.\n\nEssa esponja foi filmada a 1.058 metros. Um dos camarões subiu pra investigar as luzes do robô.",
+   "legenda_tiktok": "Entraram juntos e nunca mais saíram. Isso é amor ou prisão?",
+   "tags": [
+    "esponja de vidro",
+    "camarão",
+    "animais estranhos",
+    "fundo do mar",
+    "oceano profundo",
+    "criaturas do mar",
+    "curiosidades"
+   ]
+  },
+  "cortes": [
+   {
+    "inicio": 80,
+    "x": 0.5,
+    "y": 0.4,
+    "zoom": 1
+   },
+   {
+    "inicio": 26.5,
+    "x": 0.55,
+    "y": 0.6,
+    "zoom": 1.2
+   },
+   {
+    "inicio": 14,
+    "x": 0.42,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 62.5,
+    "x": 0.52,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 83.5,
+    "x": 0.4,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 98,
+    "x": 0.36,
+    "y": 0.4,
+    "zoom": 1
+   }
+  ],
+  "capa": {
+   "inicio": 14.6,
+   "x": 0.42,
+   "y": 0.5,
+   "zoom": 1
+  }
+ },
+ {
+  "id": "video-playlist-ex2107-bigfinsquid",
+  "roteiro": {
+   "titulo": "A lula que quase ninguém viu 🦑",
+   "tela": "QUASE NINGUÉM VIU",
+   "frases": [
+    "Só viram essa lula umas doze vezes.",
+    "Ela vive espalhada pelo oceano profundo do mundo inteiro, mas quase nunca aparece pra uma câmera.",
+    "Essa aqui é adulta, e passou na frente de um robô no Golfo do México, em 2021.",
+    "Estava a mais de dois mil metros, e pra ela isso nem é tão fundo.",
+    "Nenhuma outra lula conhecida vive em lugar tão profundo: o recorde dela passa dos quatro mil e setecentos metros.",
+    "Por isso, guarda bem essa imagem:"
+   ],
+   "fontes": [
+    "only roughly a dozen sightings have been confirmed worldwide",
+    "bigfin squid are widely distributed throughout the world's deep ocean",
+    "we captured an adult bigfin squid on camera during Dive 10 of Windows to the Deep 2021 off the West Florida Escarpment in the Gulf of Mexico",
+    "The squid seen in this video was at 2,385 meters",
+    "bigfin squid can live deeper than any other known squid, and the current depth record for a bigfin squid is 4,735 meters",
+    "sem fato"
+   ],
+   "profundidade_m": 2385,
+   "descricao": "A lula-de-barbatana-grande (Magnapinna) vive no oceano profundo do mundo todo, mas até 2021 só havia cerca de uma dúzia de registros confirmados.\n\nEssa foi filmada a 2.385 metros, no Golfo do México. O recorde da espécie é de 4.735 metros, mais fundo que qualquer outra lula conhecida.",
+   "legenda_tiktok": "Cerca de uma dúzia de registros no mundo, e você acabou de ver um. Teria coragem de encontrar com ela?",
+   "tags": [
+    "lula",
+    "magnapinna",
+    "bigfin squid",
+    "fundo do mar",
+    "oceano profundo",
+    "criaturas do mar",
+    "curiosidades"
+   ]
+  },
+  "cortes": [
+   {
+    "inicio": 48.3,
+    "x": 0.57,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 56.5,
+    "x": 0.57,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 38.7,
+    "x": 0.46,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 17,
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 63,
+    "x": 0.56,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 32.8,
+    "x": 0.42,
+    "y": 0.5,
+    "zoom": 1
+   }
+  ],
+  "capa": {
+   "inicio": 42.5,
+   "x": 0.45,
+   "y": 0.5,
+   "zoom": 1
+  }
+ },
+ {
+  "id": "okeanos-explorations-express-ex2301-gallery-media-ex2301-dive09-hagfish",
+  "roteiro": {
+   "titulo": "O peixe que enche baldes de gosma 🤢",
+   "tela": "DE ONDE SAI ISSO?",
+   "frases": [
+    "Esse bicho enche baldes de gosma.",
+    "É o peixe-bruxa, e está vendo essa fileira de furinhos na lateral do corpo?",
+    "É dali que sai o muco, que ele usa pra se proteger dos predadores.",
+    "E não é pouco: já se sabe de peixe-bruxa que produziu mais de vinte litros, o bastante pra encher dois baldes.",
+    "Esse aqui estava tranquilo, a quase mil metros de profundidade, na costa oeste dos Estados Unidos.",
+    "Mas se um dia for mexer com ele, lembra:"
+   ],
+   "fontes": [
+    "Hagfish have been known to produce as much as six gallons of mucus",
+    "The holes running along the side of the hagfish",
+    "where it produces mucus as a protection against predators",
+    "Hagfish have been known to produce as much as six gallons of mucus",
+    "This hagfish was observed at a depth of 970 meters",
+    "sem fato"
+   ],
+   "profundidade_m": 970,
+   "descricao": "Está vendo os furinhos na lateral do corpo? É dali que o peixe-bruxa solta o muco que usa pra se defender dos predadores. Já se sabe de produção de mais de vinte litros.\n\nEsse foi filmado a 970 metros de profundidade, na costa oeste dos Estados Unidos.",
+   "legenda_tiktok": "Mais de vinte litros de gosma pra se defender. Você encostava nele?",
+   "tags": [
+    "peixe-bruxa",
+    "hagfish",
+    "animais nojentos",
+    "fundo do mar",
+    "oceano profundo",
+    "criaturas do mar",
+    "curiosidades"
+   ]
+  },
+  "cortes": [
+   {
+    "inicio": 31.5,
+    "x": 0.45,
+    "y": 0.55,
+    "zoom": 1
+   },
+   {
+    "inicio": 14.6,
+    "x": 0.4,
+    "y": 0.6,
+    "zoom": 1.1
+   },
+   {
+    "inicio": 20.5,
+    "x": 0.47,
+    "y": 0.6,
+    "zoom": 1
+   },
+   {
+    "inicio": 32.5,
+    "x": 0.36,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 5.4,
+    "x": 0.72,
+    "y": 0.75,
+    "zoom": 1.3
+   },
+   {
+    "inicio": 43.3,
+    "x": 0.6,
+    "y": 0.4,
+    "zoom": 1.1
+   }
+  ],
+  "capa": {
+   "inicio": 14.9,
+   "x": 0.4,
+   "y": 0.6,
+   "zoom": 1.1
+  }
+ },
+ {
+  "id": "video-playlist-ex2304-glass-squid",
+  "roteiro": {
+   "titulo": "Dá pra ver tudo dentro dela 👁️",
+   "tela": "TRANSPARENTE?",
+   "frases": [
+    "Dá pra ver tudo dentro dela.",
+    "É uma lula de vidro, filmada no Alasca a setecentos metros de profundidade.",
+    "Essa coisa vermelha no meio do corpo é a glândula que faz a digestão, e as duas meias-luas brancas do lado são as brânquias.",
+    "Agora repara embaixo dos olhos, porque ali ficam órgãos que produzem luz.",
+    "E esse movimento esquisito que ela faz com o olho? Os cientistas acham que é ela piscando.",
+    "Então não adianta tentar se esconder:"
+   ],
+   "fontes": [
+    "The red organ in the center of the squid is its digestive gland",
+    "Amazing footage of a glass squid, Taonius borealis, seen at a depth of 700 meters",
+    "flanked on either side by two white, crescent-shaped organs that are the squid’s gills",
+    "Also visible below each eye are photophores, which are light-producing organs",
+    "The eye movements shown in the video are thought to be the squid blinking",
+    "sem fato"
+   ],
+   "profundidade_m": 700,
+   "descricao": "No meio do corpo transparente da lula de vidro dá pra ver a glândula digestiva, em vermelho, e as brânquias, em branco. Embaixo de cada olho ficam órgãos que produzem luz.\n\nEla foi filmada a 700 metros de profundidade, no Alasca. Os cientistas acham que o movimento dos olhos é ela piscando.",
+   "legenda_tiktok": "Transparente, com luz embaixo dos olhos e ainda pisca. Você viu a piscadinha?",
+   "tags": [
+    "lula de vidro",
+    "animais transparentes",
+    "taonius",
+    "fundo do mar",
+    "oceano profundo",
+    "criaturas do mar",
+    "curiosidades"
+   ]
+  },
+  "cortes": [
+   {
+    "inicio": 22.2,
+    "x": 0.56,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 5,
+    "x": 0.515,
+    "y": 0.45,
+    "zoom": 1.2
+   },
+   {
+    "inicio": 25.5,
+    "x": 0.51,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 48,
+    "x": 0.51,
+    "y": 0.5,
+    "zoom": 1.5
+   },
+   {
+    "inicio": 40,
+    "x": 0.51,
+    "y": 0.55,
+    "zoom": 1.6
+   },
+   {
+    "inicio": 57.6,
+    "x": 0.48,
+    "y": 0.5,
+    "zoom": 1
+   }
+  ],
+  "capa": {
+   "inicio": 28,
+   "x": 0.5,
+   "y": 0.45,
+   "zoom": 1.2
+  }
+ },
+ {
+  "id": "okeanos-explorations-ex1907-dailyupdates-nov2-media-dive02-goosefish",
+  "roteiro": {
+   "titulo": "O peixe que pesca com a cabeça 🎣",
+   "tela": "ELE TEM UMA VARA",
+   "frases": [
+    "Esse peixe pesca com a própria cabeça.",
+    "Ele tem duas varinhas compridas que saem do meio dos olhos, e quando bate a fome, balança uma delas, ou as duas, na frente da boca.",
+    "O resto é paciência: parado no chão, todo manchado, ele some no meio dos corais.",
+    "Aí o peixinho chega perto por causa da isca, e dá de cara com centenas de dentes compridos e afiados.",
+    "E quase não dá tempo de fugir, porque o bote dele é um dos mais rápidos entre todos os peixes.",
+    "Então, se vir uma varinha balançando lá embaixo, desconfia:"
+   ],
+   "fontes": [
+    "Two very long dorsal fin rays sprout from between its eyes",
+    "it dangles one or both of these fishing poles in front of its enormous jaws",
+    "the goosefish hides motionless on the seafloor",
+    "equipped with hundreds of long sharp teeth",
+    "This deep-sea angler has one of the fastest strike motions of any fish",
+    "sem fato"
+   ],
+   "profundidade_m": null,
+   "descricao": "Duas varinhas saem do meio dos olhos desse peixe-pescador. Com fome, ele balança a isca na frente da boca, que tem centenas de dentes compridos e afiados, e espera parado no fundo.\n\nO bote é um dos mais rápidos entre todos os peixes. O nome científico é Lophiodes beroe.",
+   "legenda_tiktok": "Camuflado, com vara de pesca na cabeça e bote rápido. Você ia perceber ele ali?",
+   "tags": [
+    "peixe-pescador",
+    "camuflagem",
+    "predadores",
+    "fundo do mar",
+    "oceano profundo",
+    "criaturas do mar",
+    "curiosidades"
+   ]
+  },
+  "cortes": [
+   {
+    "inicio": 65.6,
+    "x": 0.72,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 57.6,
+    "x": 0.68,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 12,
+    "x": 0.65,
+    "y": 0.45,
+    "zoom": 1.2
+   },
+   {
+    "inicio": 39.5,
+    "x": 0.75,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 30,
+    "x": 0.76,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 48,
+    "x": 0.7,
+    "y": 0.5,
+    "zoom": 1
+   }
+  ],
+  "capa": {
+   "inicio": 62,
+   "x": 0.74,
+   "y": 0.5,
+   "zoom": 1
+  }
+ },
+ {
+  "id": "video-playlist-ex1605-first-sighting",
+  "roteiro": {
+   "titulo": "Nunca tinham visto esse peixe vivo 👻",
+   "tela": "PEIXE FANTASMA",
+   "frases": [
+    "Nunca tinham visto um desses vivo.",
+    "Foi em 2016, na região das Marianas, a uns dois mil e quinhentos metros de profundidade.",
+    "Ele tem só uns dez centímetros, a pele é transparente, feito gelatina, e não tem escama nenhuma.",
+    "Os olhos são bem reduzidos e não têm cor, e por isso tudo ele parece um fantasminha.",
+    "Os especialistas já conheciam essa família de peixes, mas era a primeira vez que um deles aparecia nadando na frente de alguém.",
+    "Dá pra imaginar a cara deles na hora:"
+   ],
+   "fontes": [
+    "this is the first time that a fish in the family Aphyonidae has ever been seen alive",
+    "Seen while exploring a ridge feature at a depth of approximately 2,500 meters",
+    "With its transparent, gelatinous skin, which lacked scales",
+    "its highly reduced eyes that lacked pigment, the fish was truly a remarkable — and ghostly",
+    "According to the experts, this is the first time that a fish in the family Aphyonidae has ever been seen alive",
+    "sem fato"
+   ],
+   "profundidade_m": null,
+   "descricao": "Em 2016, uma expedição na região das Marianas filmou pela primeira vez um peixe vivo da família Aphyonidae. Ele tem uns 10 centímetros, pele transparente e nenhuma escama.\n\nOs olhos são reduzidos e sem pigmento. Teve gente que chamou de versão peixe do polvo Casper.",
+   "legenda_tiktok": "Transparente, sem escama e filmado vivo pela primeira vez. Fofo ou assustador?",
+   "tags": [
+    "peixe fantasma",
+    "fossa das marianas",
+    "animais raros",
+    "fundo do mar",
+    "oceano profundo",
+    "criaturas do mar",
+    "curiosidades"
+   ]
+  },
+  "cortes": [
+   {
+    "inicio": 25,
+    "x": 0.31,
+    "y": 0.68,
+    "zoom": 1.3
+   },
+   {
+    "inicio": 58.3,
+    "x": 0.65,
+    "y": 0.68,
+    "zoom": 1.2
+   },
+   {
+    "inicio": 27.8,
+    "x": 0.47,
+    "y": 0.78,
+    "zoom": 1.35
+   },
+   {
+    "inicio": 19.8,
+    "x": 0.27,
+    "y": 0.6,
+    "zoom": 1.3
+   },
+   {
+    "inicio": 36,
+    "x": 0.63,
+    "y": 0.8,
+    "zoom": 1.4
+   },
+   {
+    "inicio": 45,
+    "x": 0.7,
+    "y": 0.72,
+    "zoom": 1.4
+   }
+  ],
+  "capa": {
+   "inicio": 30.3,
+   "x": 0.5,
+   "y": 0.9,
+   "zoom": 1.3
+  }
+ },
+ {
+  "id": "okeanos-explorations-ex2104-dives-dive05-media-dive05-greenbomber",
+  "roteiro": {
+   "titulo": "O verme que solta bombas verdes 💣",
+   "tela": "NÃO MEXA COM ELE",
+   "frases": [
+    "Esse verme anda armado com bombas.",
+    "Ele carrega no corpo uns saquinhos cheios de um líquido que brilha, e segue nadando tranquilo.",
+    "Mas experimenta incomodar.",
+    "Aí ele pode soltar uma dessas bombas, que acende em verde, e enquanto o predador se distrai com o clarão, o verme escapa.",
+    "Os cientistas acham que esse aqui é o bombardeiro-verde, filmado em 2021 no Atlântico Norte.",
+    "Então, se um dia você cruzar com ele, já sabe:"
+   ],
+   "fontes": [
+    "it can release a glowing green “bomb.”",
+    "it has sacs of bioluminescent fluid",
+    "when disturbed",
+    "This burst of light distracts potential predators so that the worm can escape",
+    "identified the worm as potentially a green bomber worm",
+    "sem fato"
+   ],
+   "profundidade_m": null,
+   "descricao": "Esse verme carrega saquinhos com um líquido que brilha. Quando é incomodado, ele pode soltar uma \"bomba\" verde: o clarão distrai o predador, e ele aproveita pra escapar.\n\nAs imagens são de 2021, no Atlântico Norte. Os cientistas acham que é o verme bombardeiro-verde (Swima bombiviridis).",
+   "legenda_tiktok": "Mexeu com ele, leva bomba. Você ia conseguir passar longe?",
+   "tags": [
+    "fundo do mar",
+    "verme bombardeiro",
+    "bioluminescência",
+    "oceano profundo",
+    "animais estranhos",
+    "criaturas do mar",
+    "curiosidades",
+    "swima bombiviridis"
+   ]
+  },
+  "cortes": [
+   {
+    "inicio": 52.1,
+    "x": 0.48,
+    "y": 0.46,
+    "zoom": 1.6
+   },
+   {
+    "inicio": 35.6,
+    "x": 0.745,
+    "y": 0.5,
+    "zoom": 1.4
+   },
+   {
+    "inicio": 50.2,
+    "x": 0.5,
+    "y": 0.47,
+    "zoom": 1.6
+   },
+   {
+    "inicio": 44.8,
+    "x": 0.54,
+    "y": 0.52,
+    "zoom": 1.5
+   },
+   {
+    "inicio": 35.2,
+    "x": 0.74,
+    "y": 0.5,
+    "zoom": 1.15
+   },
+   {
+    "inicio": 50.6,
+    "x": 0.49,
+    "y": 0.46,
+    "zoom": 1.3
+   }
+  ],
+  "capa": {
+   "inicio": 53.9,
+   "x": 0.49,
+   "y": 0.46,
+   "zoom": 1.8
+  }
+ },
+ {
+  "id": "okeanos-explorations-express-ex2301-gallery-media-ex2301-dive01-squid",
+  "roteiro": {
+   "titulo": "Essa lula nasceu vesga 👀",
+   "tela": "REPARA NO OLHO",
+   "frases": [
+    "Um olho dela é o dobro do outro.",
+    "Por isso o apelido é lula vesga: o olho esquerdo tem pelo menos o dobro do diâmetro do direito.",
+    "E não é defeito dessa aqui, não: todas as espécies da família são assim.",
+    "Ela apareceu a quinhentos e sessenta e um metros de profundidade, logo que o robô chegou no fundo.",
+    "Ficou ali, como quem anda na pontinha do pé, e depois foi embora.",
+    "Agora volta e repara de novo:"
+   ],
+   "fontes": [
+    "the left eye is at least twice the diameter of the right eye",
+    "who have earned the common name “cock-eye squid” because in all species, the left eye is at least twice the diameter of the right eye",
+    "in all species, the left eye is at least twice the diameter of the right eye",
+    "Upon reaching the seafloor at a depth of 561 meters",
+    "appeared to “tiptoe” across the seafloor before moving along",
+    "sem fato"
+   ],
+   "profundidade_m": 561,
+   "descricao": "Na família da lula vesga, o olho esquerdo tem pelo menos o dobro do diâmetro do direito, em todas as espécies.\n\nEssa apareceu a 561 metros de profundidade, na costa oeste dos Estados Unidos, e parecia andar na ponta do pé pelo fundo do mar.",
+   "legenda_tiktok": "Um olho enorme e outro pequeno, de propósito. Você tinha reparado?",
+   "tags": [
+    "lula vesga",
+    "lula",
+    "animais estranhos",
+    "fundo do mar",
+    "oceano profundo",
+    "criaturas do mar",
+    "curiosidades"
+   ]
+  },
+  "cortes": [
+   {
+    "inicio": 18.6,
+    "x": 0.46,
+    "y": 0.42,
+    "zoom": 1.2
+   },
+   {
+    "inicio": 5,
+    "x": 0.55,
+    "y": 0.42,
+    "zoom": 1.3
+   },
+   {
+    "inicio": 12.2,
+    "x": 0.5,
+    "y": 0.42,
+    "zoom": 1.4
+   },
+   {
+    "inicio": 20.8,
+    "x": 0.56,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 26.8,
+    "x": 0.49,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 9.6,
+    "x": 0.55,
+    "y": 0.4,
+    "zoom": 1.6
+   }
+  ],
+  "capa": {
+   "inicio": 18.8,
+   "x": 0.45,
+   "y": 0.45,
+   "zoom": 1.1
+  }
+ },
+ {
+  "id": "video-playlist-invert-buffet",
+  "roteiro": {
+   "titulo": "Ele achou um banquete de ovos 🦀",
+   "tela": "CENTENAS DE OVOS",
+   "frases": [
+    "Esse caranguejo achou um banquete de ovos.",
+    "De longe, era só uma mancha branca na pedra, mas de perto apareceram centenas de ovos, provavelmente de peixe.",
+    "E ele nem disfarça: vai pegando com a garra e levando pra boca.",
+    "Só que ele não come sozinho, porque tem dezenas de bichinhos agarrados na boca dele, andando por cima de tudo.",
+    "Esse tipo de caranguejo come o que encontrar, até outros caranguejos, mas ovo de peixe ainda não estava no cardápio conhecido.",
+    "Então dá pra entender a pressa:"
+   ],
+   "fontes": [
+    "the crab plucking eggs from the pile",
+    "A closer look revealed the patch to be a cluster of hundreds of eggs",
+    "with its major chelipeds (clawed legs) and eating them",
+    "we observed dozens of amphipods (distant crustacean relatives of the crab) clinging to and crawling over the crab’s mouthparts",
+    "we can now safely add fish eggs to the menu as well",
+    "sem fato"
+   ],
+   "profundidade_m": 920,
+   "descricao": "Um caranguejo do gênero Chaceon foi filmado a 920 metros comendo centenas de ovos, um punhado por vez. Os cientistas acham que são ovos de peixe.\n\nEle divide a refeição com dezenas de anfípodes, uns bichinhos que ficam agarrados na boca dele. Esse prato ainda não estava no cardápio conhecido.",
+   "legenda_tiktok": "Banquete de ovos e companhia agarrada na boca. Você dividia o prato?",
+   "tags": [
+    "caranguejo",
+    "animais comendo",
+    "vida marinha",
+    "fundo do mar",
+    "oceano profundo",
+    "criaturas do mar",
+    "curiosidades"
+   ]
+  },
+  "cortes": [
+   {
+    "inicio": 57.3,
+    "x": 0.45,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 17.5,
+    "x": 0.62,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 52.3,
+    "x": 0.4,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 36,
+    "x": 0.52,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 23.6,
+    "x": 0.6,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   {
+    "inicio": 59.4,
+    "x": 0.42,
+    "y": 0.5,
+    "zoom": 1
+   }
+  ],
+  "capa": {
+   "inicio": 58,
+   "x": 0.45,
+   "y": 0.5,
+   "zoom": 1
+  }
+ },
+ {
+  "id": "okeanos-explorations-seascape-alaska-ex2304-gallery-media-dive01-big-red-jelly",
+  "roteiro": {
+   "titulo": "A água-viva que tem braços 🔴",
+   "tela": "ELA TEM BRAÇOS",
+   "frases": [
+    "Essa água-viva trocou tentáculos por braços.",
+    "As outras usam tentáculos que queimam pra pegar comida, mas ela usa esses braços grossos e carnudos aí embaixo.",
+    "E ela não é pequena, não: pode passar de um metro de diâmetro.",
+    "O apelido dela é grande vermelha, e está até no nome científico, que termina em granrojo.",
+    "Essa foi filmada no Alasca, a novecentos metros de profundidade, boiando devagar no escuro.",
+    "Agora olha bem pra baixo dela:"
+   ],
+   "fontes": [
+    "use fleshy \"feeding arms,\" visible in this video, instead of stinging tentacles to capture food",
+    "Unlike other jellies, big red jellies use fleshy \"feeding arms,\"",
+    "these jellies can be over one meter",
+    "This “big red jelly,” Tiburonia granrojo",
+    "was observed during the 900-meter",
+    "sem fato"
+   ],
+   "profundidade_m": 900,
+   "descricao": "A maioria das águas-vivas pega comida com tentáculos que queimam. A grande vermelha (Tiburonia granrojo) usa braços carnudos, e pode passar de um metro de diâmetro.\n\nEssa foi filmada a 900 metros de profundidade, no Alasca.",
+   "legenda_tiktok": "Sem tentáculo que queima, mas com braços. Esquisita ou linda?",
+   "tags": [
+    "água-viva",
+    "medusa",
+    "animais gigantes",
+    "fundo do mar",
+    "oceano profundo",
+    "criaturas do mar",
+    "curiosidades"
+   ]
+  },
+  "cortes": [
+   {
+    "inicio": 8,
+    "x": 0.53,
+    "y": 0.42,
+    "zoom": 1
+   },
+   {
+    "inicio": 10.2,
+    "x": 0.54,
+    "y": 0.45,
+    "zoom": 1
+   },
+   {
+    "inicio": 40,
+    "x": 0.57,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 34,
+    "x": 0.59,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 23.8,
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 18.2,
+    "x": 0.37,
+    "y": 0.4,
+    "zoom": 1
+   }
+  ],
+  "capa": {
+   "inicio": 8.5,
+   "x": 0.53,
+   "y": 0.45,
+   "zoom": 1
+  }
+ },
+ {
+  "id": "video-playlist-ex2301-dumbo",
+  "roteiro": {
+   "titulo": "O polvo que parece uma panqueca 🥞",
+   "tela": "ISSO É UM POLVO?",
+   "frases": [
+    "Esse polvo parece uma panqueca.",
+    "O apelido em inglês é esse mesmo, polvo-panqueca, e olhando ele esparramado no chão dá pra entender.",
+    "Mas chega mais perto e repara nesses pontinhos claros, que sobem pelos braços até a cabeça.",
+    "Ninguém sabe ao certo pra que servem, só que existe uma suspeita: talvez eles captem um pouco mais de luz, pra ajudar o bicho a perceber sombras.",
+    "Nesse mergulho, a oitocentos e catorze metros, apareceram logo dois.",
+    "Se alguém te perguntar, pode falar:"
+   ],
+   "fontes": [
+    "These octopods are commonly referred to as the flapjack octopus",
+    "from this video, the name seems appropriate!",
+    "you’ll see white spots running along the arms and up unto the head",
+    "it is suspected that they may gather additional light, allowing the animal to detect shadows",
+    "we were treated to sightings of not one but TWO flapjack octopods",
+    "sem fato"
+   ],
+   "profundidade_m": 814,
+   "descricao": "O polvo-panqueca (Opisthoteuthis californiana) tem pontinhos claros que vão dos braços até a cabeça. Ninguém sabe ao certo a função, mas a suspeita é que ajudem a captar luz e perceber sombras.\n\nOs dois desse mergulho apareceram a 814 metros de profundidade, na costa oeste dos Estados Unidos.",
+   "legenda_tiktok": "Polvo ou panqueca? Que nome você daria pra ele?",
+   "tags": [
+    "polvo",
+    "polvo-panqueca",
+    "animais fofos",
+    "fundo do mar",
+    "oceano profundo",
+    "criaturas do mar",
+    "curiosidades"
+   ]
+  },
+  "cortes": [
+   {
+    "inicio": 38.5,
+    "x": 0.36,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 41.3,
+    "x": 0.45,
+    "y": 0.45,
+    "zoom": 1
+   },
+   {
+    "inicio": 21,
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 63,
+    "x": 0.42,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 33,
+    "x": 0.41,
+    "y": 0.5,
+    "zoom": 1
+   },
+   {
+    "inicio": 80.8,
+    "x": 0.53,
+    "y": 0.5,
+    "zoom": 1
+   }
+  ],
+  "capa": {
+   "inicio": 45,
+   "x": 0.47,
+   "y": 0.45,
+   "zoom": 1.1
+  }
+ }
+]

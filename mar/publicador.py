@@ -5,7 +5,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import telegram_bot as tg
-from mar.base import HORA_POSTAGEM, PRIVADO, youtube
+from mar.base import HORA_POSTAGEM, youtube
 
 BRASILIA = ZoneInfo("America/Sao_Paulo")
 TAGS_FIXAS = ["fundodomar", "oceano", "curiosidades"]
@@ -29,10 +29,10 @@ def textos(video: dict, roteiro: dict) -> dict:
                           f"{video['pagina']}\n\n{marcas} #shorts")}
 
 
-def no_youtube(arquivo: Path, t: dict, tags: list[str], quando: datetime) -> str:
+def no_youtube(arquivo: Path, t: dict, tags: list[str], quando: datetime, privado: bool) -> str:
     from googleapiclient.http import MediaFileUpload
     status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False}
-    if not PRIVADO:
+    if not privado:
         status["publishAt"] = quando.isoformat()
     pedido = youtube().videos().insert(
         part="snippet,status",
@@ -51,8 +51,9 @@ def por_capa(video_id: str, capa: Path) -> bool:
     return definir_capa(youtube(), video_id, capa)
 
 
-def pedir_tiktok(arquivo: Path, capa: Path, t: dict, video_id: str, quando: datetime, com_capa: bool) -> None:
-    situacao = "privado (teste)" if PRIVADO else f"agendado pra {quando:%d/%m às %Hh}"
+def pedir_tiktok(arquivo: Path, capa: Path, t: dict, video_id: str, quando: datetime, com_capa: bool,
+                 privado: bool) -> None:
+    situacao = "privado (teste)" if privado else f"agendado pra {quando:%d/%m às %Hh}"
     aviso = "" if com_capa else "\n⚠️ O YouTube não aceitou a capa. Confira o canal em youtube.com/verify"
     tg.enviar_foto(capa, f"🖼️ Capa (use também no TikTok){aviso}")
     tg.enviar_video(arquivo, f"🌊 {t['titulo']}\n\n▶️ YouTube: {situacao}\nhttps://youtu.be/{video_id}\n\n"

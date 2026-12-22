@@ -5,7 +5,7 @@ import random
 import re
 from datetime import datetime, timedelta, timezone
 
-from mar.base import CATALOGO, Reprovado, historico, numeros, perguntar
+from mar.base import CATALOGO, Reprovado, fila, historico, numeros, perguntar
 
 BUSCAS = ["criaturas do fundo do mar", "animal do oceano profundo", "deep sea creature"]
 # vídeo de equipe, tecnologia ou resumo de expedição: tem gente falando, não é bicho
@@ -51,7 +51,7 @@ def desempenho(yt) -> list[dict]:
 
 
 def candidatos(evitar: set[str], quantos: int = 45) -> list[dict]:
-    usados = {h["acervo_id"] for h in historico()} | evitar
+    usados = {h["acervo_id"] for h in historico()} | {d["id"] for d in fila()} | evitar
     livres = [v for v in json.loads(CATALOGO.read_text(encoding="utf-8"))
               if v["id"] not in usados and not NAO_E_BICHO.search(f"{v['titulo']} {v['descricao'][:400]}")]
     return random.sample(livres, min(quantos, len(livres)))
