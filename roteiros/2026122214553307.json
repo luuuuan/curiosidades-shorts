@@ -1,0 +1,110 @@
+{
+  "tema": "O fim do campo magnético da Terra",
+  "titulo": "E se o campo magnético da Terra desaparecesse de repente?",
+  "descricao": "O campo magnético da Terra atua como um escudo vital contra a radiação solar. Se ele desaparecesse, as consequências para a vida e tecnologia seriam catastróficas a longo prazo.",
+  "fonte": "Estudo da NASA (2008), Goddard Space Flight Center, sobre a magnetosfera terrestre",
+  "tags": [
+    "ciência",
+    "terra",
+    "espaço",
+    "curiosidades",
+    "astronomia"
+  ],
+  "estilo_voz": "Calm but intense, scientific, documentary narrator style, clear enunciation, paced for impact",
+  "cenas": [
+    {
+      "narracao": "E se o campo magnético da Terra desaparecesse agora mesmo?",
+      "visual": "video",
+      "prompt_imagem": "cinematic Earth with visible blue magnetic field lines in space, dark background",
+      "busca": "Earth magnetic field"
+    },
+    {
+      "narracao": "A resposta é muito mais silenciosa e preocupante do que parece.",
+      "visual": "imagem",
+      "prompt_imagem": "a dark and quiet room with a spinning globe on a desk, cinematic lighting",
+      "busca": "spinning globe"
+    },
+    {
+      "narracao": "O campo magnético é o escudo invisível contra radiação solar mortal.",
+      "visual": "video",
+      "prompt_imagem": "sun emitting solar flares hitting earth's magnetosphere, abstract, scientific visualization",
+      "busca": "solar flare magnetosphere"
+    },
+    {
+      "narracao": "Sem essa proteção, a atmosfera começaria a sofrer erosão constante e severa.",
+      "visual": "video",
+      "prompt_imagem": "atmosphere layer being blown away by solar winds on a planet surface, cinematic",
+      "busca": "atmosphere erosion space"
+    },
+    {
+      "narracao": "Em apenas alguns séculos, a camada de ozônio seria totalmente destruída pelos ventos.",
+      "visual": "imagem",
+      "prompt_imagem": "cracked and desolate earth landscape under a harsh purple sky",
+      "busca": "desolate earth landscape"
+    },
+    {
+      "narracao": "A radiação ultravioleta atingiria a superfície com uma intensidade letal para a vida.",
+      "visual": "video",
+      "prompt_imagem": "intense ultraviolet rays hitting the ground, heat waves, cinematic effects",
+      "busca": "uv radiation landscape"
+    },
+    {
+      "narracao": "Nossos sistemas eletrônicos e redes elétricas globais entrariam em colapso quase imediato também.",
+      "visual": "video",
+      "prompt_imagem": "city power grid failing at night, darkness spreading, cinematic, wide shot",
+      "busca": "city power outage"
+    },
+    {
+      "narracao": "Satélites de GPS e comunicação parariam de funcionar, deixando o mundo isolado completamente.",
+      "visual": "video",
+      "prompt_imagem": "satellite floating in dark orbit around earth, cinematic lighting",
+      "busca": "satellite in orbit"
+    },
+    {
+      "narracao": "A exposição contínua aumentaria as taxas de câncer de pele de forma drástica.",
+      "visual": "imagem",
+      "prompt_imagem": "medical concept illustration of harmful sun rays on human skin, cinematic lighting",
+      "busca": "sunlight rays skin"
+    },
+    {
+      "narracao": "Plantas e animais sofreriam mutações genéticas graves por causa desse bombardeio solar intenso.",
+      "visual": "video",
+      "prompt_imagem": "close up of a plant wilting under harsh sunlight, cinematic style",
+      "busca": "wilting plant sun"
+    },
+    {
+      "narracao": "A vida complexa na superfície terrestre se tornaria praticamente impossível para muitos organismos.",
+      "visual": "video",
+      "prompt_imagem": "dry and cracked ground of a desert, desolate, vast, cinematic",
+      "busca": "cracked desert ground"
+    },
+    {
+      "narracao": "A Terra viraria um deserto estéril, parecido com o planeta vizinho Marte hoje.",
+      "visual": "imagem",
+      "prompt_imagem": "Mars surface, red dusty landscape, cold and barren, cinematic perspective",
+      "busca": "Mars surface landscape"
+    },
+    {
+      "narracao": "Esse escudo invisível garante que o mundo continue sendo o nosso lar seguro.",
+      "visual": "video",
+      "prompt_imagem": "beautiful blue Earth from space, safe, serene, vibrant colors",
+      "busca": "Earth from space"
+    }
+  ],
+  "checado_google": 14,
+  "fontes_checagem": [
+    "Wikipédia (pt): Campo magnético terrestre",
+    "Wikipédia (en): Earth's magnetic field",
+    "Wikipédia (pt): Magnetosfera",
+    "Wikipédia (en): Magnetosphere",
+    "Wikipédia (pt): Erosão",
+    "Wikipédia (en): Atmospheric escape",
+    "Wikipédia (pt): Ozonosfera",
+    "Wikipédia (en): Ozone layer"
+  ],
+  "formato": "E SE...",
+  "creditos": [
+    "מינוזיג - MinoZig (CC BY-SA 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAIB12sqj2apnRdw2etNMcPR9b507e3qAAIODmsb011QRYqr6hIFqMqiAQADAgADdwADPQQ"
+}
