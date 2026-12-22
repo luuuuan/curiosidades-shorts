@@ -108,3 +108,32 @@ def test_pausa_longa_encurta_e_legenda_acompanha(monkeypatch, tmp_path):
     r = editor.encurtar_pausas(voz, [("a", 0, 1.0), ("b", 1.1, 2.0), ("c", 3.0, 3.5)])
     assert r[1] == ("b", 1.1, 2.0)
     assert r[2][1] == pytest.approx(2.26)
+
+
+def test_gemini_fora_do_ar_espera_e_continua(monkeypatch):
+    import gemini
+    esperas, respostas = [], [gemini.GeminiErro("503"), gemini.GeminiErro("503"), {"ok": 1}]
+
+    def olhar(*a):
+        r = respostas.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return r
+    monkeypatch.setattr(base, "_olhar", olhar)
+    monkeypatch.setattr(base.time, "sleep", esperas.append)
+    assert base.perguntar_com_imagens("x", []) == {"ok": 1}
+    assert esperas == [60, 180]
+
+
+CORTES = [{"inicio": 10.0 * i, "x": .5, "y": .5, "zoom": 1.2} for i in range(1, 6)]
+
+
+def test_cena_ruim_vira_uma_aprovada():
+    r = editor.completar(CORTES, [3, 4, 5, 6, 4], {2, 5})
+    assert r[0]["inicio"] == 10 and {r[1]["inicio"], r[4]["inicio"]} <= {10, 30, 40}
+    assert all(d / c.get("lento", 1) <= {10: 3, 30: 5, 40: 6}[c["inicio"]] + .01 for c, d in zip(r, [3, 4, 5, 6, 4]))
+
+
+@pytest.mark.parametrize("ruins", [{1}, {2, 3, 4}])
+def test_poucas_cenas_boas_pede_outra_escolha(ruins):
+    assert editor.completar(CORTES, [3, 4, 5, 6, 4], ruins) is None

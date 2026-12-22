@@ -39,7 +39,7 @@ jobs:
     needs: pronto
     if: needs.pronto.outputs.ok == '1' || inputs.sem_postar
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120 # quase tudo é espera quando o Gemini está sobrecarregado
     env:
       PYTHONUNBUFFERED: "1"
     steps:

@@ -117,6 +117,7 @@ CONFERIR = """Você é o checador. Compare cada frase com o TEXTO e reprove a qu
 texto não diz, exagera, ou troca "parece", "pode" ou "provavelmente" por certeza. Reprove também erro
 de português e frase que não se liga com a anterior. Tradução livre e linguagem popular são
 permitidas. Pergunta e frase de ligação sem fato passam.
+A última frase fica aberta de propósito ("já sabe:"), porque o vídeo recomeça na primeira: não reprove isso.
 
 TEXTO: {descricao}
 
