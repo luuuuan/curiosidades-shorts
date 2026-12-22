@@ -1,0 +1,89 @@
+"""Roda os três agentes em sequência: pesquisador → editor → publicador.
+
+    python -m mar.main                 faz 1 vídeo e publica
+    python -m mar.main --sem-postar    faz 1 vídeo e deixa em saida/
+    python -m mar.main --decisoes x.json   usa decisões prontas no lugar do Gemini (ensaio)
+"""
+import argparse
+import json
+import sys
+import tempfile
+from datetime import datetime
+from pathlib import Path
+
+import config
+from mar import base, editor, pesquisador, publicador
+
+TENTATIVAS = 4  # vídeos diferentes do acervo antes de desistir
+
+
+def produzir(pasta: Path, decisoes: dict | None = None, yt=None) -> tuple[dict, dict, Path, Path]:
+    if decisoes:
+        video = next(v for v in json.loads(base.CATALOGO.read_text(encoding="utf-8")) if v["id"] == decisoes["id"])
+        roteiro = decisoes["roteiro"]
+        if erros := pesquisador.problemas_do_roteiro(roteiro, {**video, "na_tela": decisoes.get("na_tela", "")}):
+            raise base.Reprovado(str(erros))
+        return video, roteiro, *editor.editar(video, roteiro, pasta, decisoes)
+    alta, nossos = [], []
+    if yt:
+        try:
+            alta, nossos = pesquisador.em_alta(yt), pesquisador.desempenho(yt)
+        except Exception as e:  # noqa: BLE001  (sem a lista de tendências ainda dá pra escolher)
+            print(f"[pesquisador] sem dados do YouTube: {base.config.ocultar(e)[:200]}")
+    evitar: set[str] = set()
+    for n in range(1, TENTATIVAS + 1):
+        try:
+            video = pesquisador.escolher(alta, nossos, evitar)
+            evitar.add(video["id"])
+            roteiro = pesquisador.escrever(video)
+            sub = pasta / str(n)
+            sub.mkdir(parents=True)
+            return video, roteiro, *editor.editar(video, roteiro, sub)
+        except base.Reprovado as e:
+            print(f"[main] tentativa {n} descartada: {e}")
+    raise base.Reprovado(f"{TENTATIVAS} vídeos do acervo foram descartados; nada foi postado")
+
+
+def main() -> int:
+    p = argparse.ArgumentParser()
+    p.add_argument("--sem-postar", action="store_true")
+    p.add_argument("--decisoes", type=Path)
+    a = p.parse_args()
+    postar = not (a.sem_postar or a.decisoes)
+    if postar and not (base.REFRESH_TOKEN and config.APROVACAO):
+        print("Falta YT3_REFRESH_TOKEN ou o Telegram. Use --sem-postar para testar.")
+        return 1
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            decisoes = json.loads(a.decisoes.read_text(encoding="utf-8")) if a.decisoes else None
+            yt = base.youtube() if base.REFRESH_TOKEN and not decisoes else None
+            video, roteiro, arquivo, capa = produzir(Path(tmp), decisoes, yt)
+            t = publicador.textos(video, roteiro)
+            if not postar:
+                saida = Path("saida")
+                saida.mkdir(exist_ok=True)
+                (saida / f"{video['id']}.mp4").write_bytes(arquivo.read_bytes())
+                (saida / f"{video['id']}.jpg").write_bytes(capa.read_bytes())
+                (saida / f"{video['id']}.json").write_text(json.dumps(
+                    {**t, "roteiro": roteiro}, ensure_ascii=False, indent=1), encoding="utf-8")
+                print(f"Salvo em saida/{video['id']}.mp4")
+                return 0
+            quando = publicador.proximo_horario()
+            vid = publicador.no_youtube(arquivo, t, roteiro["tags"], quando)
+            # registra antes do Telegram: se o aviso falhar, o vídeo não é postado de novo
+            base.registrar({"acervo_id": video["id"], "video_id": vid, "titulo": t["titulo"],
+                            "feito_em": f"{datetime.now():%Y-%m-%d %H:%M}"})
+            com_capa = publicador.por_capa(vid, capa)
+            publicador.pedir_tiktok(arquivo, capa, t, vid, quando, com_capa)
+            print(f"[publicador] https://youtu.be/{vid}")
+        return 0
+    except Exception as e:  # noqa: BLE001
+        print(f"FALHOU: {config.ocultar(e)}")
+        if postar:
+            import telegram_bot as tg
+            tg.avisar(f"⚠️ {base.NOME}: não deu pra terminar o vídeo de hoje.\n{config.ocultar(e)[:500]}")
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
