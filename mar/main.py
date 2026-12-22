@@ -54,18 +54,21 @@ def main() -> int:
         print("Falta YT3_REFRESH_TOKEN ou o Telegram. Use --sem-postar para testar.")
         return 1
     try:
+        if postar:
+            base.conferir_login()
         with tempfile.TemporaryDirectory() as tmp:
             decisoes = json.loads(a.decisoes.read_text(encoding="utf-8")) if a.decisoes else None
             yt = base.youtube() if base.REFRESH_TOKEN and not decisoes else None
             video, roteiro, arquivo, capa = produzir(Path(tmp), decisoes, yt)
             t = publicador.textos(video, roteiro)
+            # guarda sempre: se a postagem falhar, o vídeo não se perde
+            saida = Path("saida")
+            saida.mkdir(exist_ok=True)
+            (saida / f"{video['id']}.mp4").write_bytes(arquivo.read_bytes())
+            (saida / f"{video['id']}.jpg").write_bytes(capa.read_bytes())
+            (saida / f"{video['id']}.json").write_text(json.dumps(
+                {**t, "roteiro": roteiro}, ensure_ascii=False, indent=1), encoding="utf-8")
             if not postar:
-                saida = Path("saida")
-                saida.mkdir(exist_ok=True)
-                (saida / f"{video['id']}.mp4").write_bytes(arquivo.read_bytes())
-                (saida / f"{video['id']}.jpg").write_bytes(capa.read_bytes())
-                (saida / f"{video['id']}.json").write_text(json.dumps(
-                    {**t, "roteiro": roteiro}, ensure_ascii=False, indent=1), encoding="utf-8")
                 print(f"Salvo em saida/{video['id']}.mp4")
                 return 0
             quando = publicador.proximo_horario()

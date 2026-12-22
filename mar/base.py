@@ -10,6 +10,10 @@ import gemini
 
 NOME = os.getenv("CANAL3_NOME") or "Lá no Fundo"
 REFRESH_TOKEN = (os.getenv("YT3_REFRESH_TOKEN") or "").strip()
+# o token só funciona com o mesmo app do Google que o gerou; se não for o dos outros canais,
+# estes dois dizem qual é
+CLIENT_ID = (os.getenv("YT3_CLIENT_ID") or config.YT_CLIENT_ID).strip()
+CLIENT_SECRET = (os.getenv("YT3_CLIENT_SECRET") or config.YT_CLIENT_SECRET).strip()
 HORA_POSTAGEM = int(os.getenv("MAR_HORA") or 18)  # horário de Brasília
 PRIVADO = os.getenv("MAR_PRIVADO") == "1"  # sobe como privado, sem agendar (para testes)
 ESTADO = Path(__file__).resolve().parent.parent / "estado" / "mar.json"
@@ -59,10 +63,23 @@ def numeros(texto: str) -> set[str]:
     return {re.sub(r"[.,](?=\d{3}\b)", "", n) for n in re.findall(r"\d+(?:[.,]\d+)*", texto)}
 
 
+def conferir_login() -> None:
+    """Testa o acesso ao YouTube antes de gastar 5 minutos fazendo o vídeo."""
+    from google.auth.exceptions import RefreshError
+    try:
+        youtube().channels().list(part="id", mine=True).execute()
+    except RefreshError as e:
+        if "unauthorized_client" in str(e) or "invalid_client" in str(e):
+            raise RuntimeError(
+                "O YT3_REFRESH_TOKEN foi gerado com outro app do Google. Salve também os secrets "
+                "YT3_CLIENT_ID e YT3_CLIENT_SECRET que apareceram junto com ele.") from e
+        raise RuntimeError("O YT3_REFRESH_TOKEN venceu ou foi copiado errado. Gere outro.") from e
+
+
 def youtube():
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
     creds = Credentials(None, refresh_token=REFRESH_TOKEN,
                         token_uri="https://oauth2.googleapis.com/token",
-                        client_id=config.YT_CLIENT_ID, client_secret=config.YT_CLIENT_SECRET)
+                        client_id=CLIENT_ID, client_secret=CLIENT_SECRET)
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
