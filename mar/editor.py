@@ -5,6 +5,7 @@ import subprocess
 import textwrap
 import urllib.request
 import wave
+from difflib import SequenceMatcher
 from pathlib import Path
 
 from capa import FONTE
@@ -22,14 +23,23 @@ O vídeo vai virar um Short vertical. Narração, uma cena por frase:
 {frases}
 
 Escolha 1 trecho por frase, na ordem. Cada trecho precisa durar o tempo indicado.
-- O bicho tem que estar visível e inteiro no trecho todo. A frase 1 fica com a imagem mais forte.
-- PROIBIDO: gente, rosto, logotipo, texto na tela, tela de título ou créditos, tela preta, gráfico.
-- Quando a frase cita uma parte do corpo, prefira onde ela aparece. Não repita trecho.
-- x e y: centro do que interessa na cena (a cabeça, quando a frase fala dela), de 0 a 1 (x=0 esquerda, y=0 topo). zoom: 1.0 a 1.5; use
+- O bicho DA NARRAÇÃO tem que estar visível e inteiro no trecho todo. A frase 1 fica com a imagem mais forte.
+- PROIBIDO: gente, rosto, logotipo, texto na tela, tela de título ou créditos, tela preta, gráfico, mapa,
+  robô, equipamento, fundo vazio ou outro bicho.
+- Se faltar cena boa, repita uma cena do bicho com outro zoom. Nunca complete com outra coisa.
+- Quando a frase cita uma parte do corpo, prefira onde ela aparece.
+- x e y: centro do que interessa na cena (a cabeça, quando a frase fala dela), de 0 a 1 (x=0 esquerda, y=0 topo). zoom: 1.0 a 1.8; use
   mais quando o bicho está pequeno, sem cortar o corpo.
 - capa: o melhor quadro parado do vídeo pra miniatura, com o bicho grande e nítido (mesmas proibições).
 Responda SÓ com JSON: {{"tem_animal": true/false, "cortes": [{{"inicio": s, "x": 0.5, "y": 0.5, "zoom": 1.0}}],
- "capa": {{"inicio": s, "x": 0.5, "y": 0.5, "zoom": 1.2}}}}"""
+ "capa": {{"inicio": s, "x": 0.5, "y": 0.5, "zoom": 1.2}}}}
+{correcao}"""
+
+REVER = """Cada linha desta folha é uma cena de um Short sobre este bicho: {bicho}.
+As 3 colunas são o começo, o meio e o fim da cena. O número da cena está no canto.
+Reprove a cena em que, em qualquer coluna, o bicho não aparece, está cortado quase todo ou é outro
+bicho; ou em que aparece texto, logotipo, título, mapa, robô, equipamento, gente ou tela preta.
+Responda SÓ com JSON: {{"ruins": [{{"cena": 1, "motivo": "..."}}]}}"""
 
 
 def baixar(url: str, destino: Path) -> Path:
@@ -55,13 +65,42 @@ def folhas(video: Path, pasta: Path) -> list[Path]:
     return sorted(pasta.glob("folha_*.jpg"))
 
 
-def escolher_cortes(video: Path, frases: list[str], duracoes: list[float], pasta: Path) -> dict:
+def escolher_cortes(video: Path, bicho: str, frases: list[str], duracoes: list[float], pasta: Path) -> dict:
+    imagens = folhas(video, pasta)
     lista = "\n".join(f"{i}. ({d:.1f} s) {f}" for i, (f, d) in enumerate(zip(frases, duracoes), 1))
-    r = perguntar_com_imagens(OLHAR.format(total=duracao(video), passo=PASSO, frases=lista),
-                              folhas(video, pasta))
-    if r.get("tem_animal") is not True:
-        raise Reprovado("o vídeo não mostra um animal")
-    return r
+    correcao = ""
+    for _ in range(3):
+        r = perguntar_com_imagens(OLHAR.format(total=duracao(video), passo=PASSO, frases=lista,
+                                               correcao=correcao), imagens)
+        if r.get("tem_animal") is not True:
+            raise Reprovado("o vídeo não mostra um animal")
+        r["cortes"] = conferir_cortes(r["cortes"], duracoes, duracao(video))
+        ruins = perguntar_com_imagens(REVER.format(bicho=bicho),
+                                      [folha_das_cenas(video, r["cortes"], duracoes, pasta)])["ruins"]
+        if not ruins:
+            return r
+        print(f"[editor] cenas reprovadas: {ruins}")
+        correcao = "CORRIJA estas cenas da tentativa anterior: " + "; ".join(
+            f"cena {x['cena']}, que começava em {r['cortes'][int(x['cena']) - 1]['inicio']:.0f} s: {x['motivo']}"
+            for x in ruins if 1 <= int(x["cena"]) <= len(r["cortes"]))
+    raise Reprovado("não achou cenas boas do bicho para todas as frases")
+
+
+def folha_das_cenas(video: Path, cortes: list[dict], duracoes: list[float], pasta: Path) -> Path:
+    """Mostra como cada cena vai ficar já cortada: começo, meio e fim."""
+    medidas, quadros = tamanho(video), pasta / "cenas"
+    quadros.mkdir(exist_ok=True)
+    n = 0
+    for i, (c, d) in enumerate(zip(cortes, duracoes), 1):
+        for t in (.05, d / 2, max(d - .15, .05)):
+            _rodar(["ffmpeg", "-y", "-v", "error", "-ss", f"{c['inicio'] + t:.2f}", "-i", str(video), "-frames:v",
+                    "1", "-vf", f"{_recorte(c, *medidas)},scale=270:480,drawtext=text='{i}':fontsize=60:"
+                    "fontcolor=yellow:box=1:boxcolor=black", str(quadros / f"{n:03d}.jpg")])
+            n += 1
+    folha = pasta / "cenas.jpg"
+    _rodar(["ffmpeg", "-y", "-v", "error", "-i", str(quadros / "%03d.jpg"), "-vf", f"tile=3x{len(cortes)}",
+            "-frames:v", "1", "-q:v", "4", str(folha)])
+    return folha
 
 
 def conferir_cortes(cortes: list[dict], duracoes: list[float], total: float) -> list[dict]:
@@ -75,7 +114,7 @@ def conferir_cortes(cortes: list[dict], duracoes: list[float], total: float) -> 
         def limite(chave, padrao, menor, maior):
             return min(max(float(c.get(chave, padrao)), menor), maior)
         saida.append({"inicio": inicio, "x": limite("x", .5, 0, 1), "y": limite("y", .5, 0, 1),
-                      "zoom": limite("zoom", 1, 1, 1.5)})
+                      "zoom": limite("zoom", 1, 1, 1.8)})
     return saida
 
 
@@ -104,7 +143,7 @@ def trilha(segundos: float, destino: Path, semente: int) -> Path:
 def _fixos(legenda: Path, roteiro: dict, total: float, gancho: float) -> None:
     """Acrescenta à legenda o texto de abertura, a profundidade, o crédito e o nome do canal."""
     estilos = (
-        "Style: Gancho,DejaVu Sans,96,&H00FFFFFF,&H00FFFFFF,&H00301000,&H00000000,-1,0,0,0,100,100,0,0,1,9,4,8,70,150,330,1\n"
+        "Style: Gancho,DejaVu Sans,96,&H00FFFFFF,&H00FFFFFF,&H00301000,&H00000000,-1,0,0,0,100,100,0,0,1,9,4,8,70,150,960,1\n"
         "Style: Fundo,DejaVu Sans,46,&H00FFE9B0,&H00FFFFFF,&H00301000,&H00000000,-1,0,0,0,100,100,1,0,1,4,0,7,64,60,214,1\n"
         "Style: Credito,DejaVu Sans,28,&H30FFFFFF,&H00FFFFFF,&H60000000,&H00000000,0,0,0,0,100,100,0,0,1,2,0,7,64,200,274,1\n")
     s = legenda.read_text(encoding="utf-8").replace("\n[Events]", estilos + "\n[Events]", 1)
@@ -157,8 +196,10 @@ def montar(video: Path, cortes: list[dict], duracoes: list[float], voz: Path, le
     filtros.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0,"
                    f"eq=contrast=1.08:saturation=1.15,unsharp=5:5:0.5,ass='{leg}'[v]")
     som = trilha(total, pasta / "trilha.wav", semente)
-    filtros.append(f"[{n + 1}:a]volume=0.16[m];[{n}:a]apad[f];[f][m]amix=inputs=2:duration=shortest:"
-                   f"normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+    # só a voz é nivelada; nivelar tudo junto fazia a trilha crescer nas pausas da fala
+    filtros.append(f"[{n}:a]loudnorm=I=-14.5:TP=-2:LRA=7,aresample=48000,apad[f];"
+                   f"[{n + 1}:a]highpass=f=70,volume=0.05,aresample=48000[m];"
+                   f"[f][m]amix=inputs=2:duration=shortest:normalize=0,alimiter=limit=0.84[a]")
     saida = pasta / "video.mp4"
     _rodar(["ffmpeg", "-y", *entradas, "-i", str(voz), "-i", str(som), "-filter_complex", ";".join(filtros),
             "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium",
@@ -180,21 +221,70 @@ def conferir_video(video: Path) -> None:
         raise Reprovado("o vídeo tem trecho preto ou mudo")
 
 
+def com_a_grafia_do_roteiro(texto: str, palavras: list[tuple]) -> list[tuple[str, float, float]]:
+    """A legenda usa sempre o texto do roteiro. Do áudio vem só o tempo, porque a transcrição erra
+    ("em terra" virou "interra")."""
+    limpa = lambda p: re.sub(r"\W", "", p).lower()  # noqa: E731
+    certas = texto.split()
+    if len(certas) == len(palavras):
+        return [(c, i, f) for c, (_, i, f) in zip(certas, palavras)]
+    saida = []
+    for op, a1, a2, b1, b2 in SequenceMatcher(None, [limpa(p) for p in certas],
+                                              [limpa(p[0]) for p in palavras], autojunk=False).get_opcodes():
+        if op == "equal":
+            saida += [(certas[a1 + k], *palavras[b1 + k][1:]) for k in range(a2 - a1)]
+        elif a2 > a1:  # divide entre as palavras certas o tempo que o trecho ocupou
+            ini = palavras[b1][1] if b2 > b1 else (palavras[b1 - 1][2] if b1 else 0.0)
+            fim = palavras[b2 - 1][2] if b2 > b1 else (palavras[b1][1] if b1 < len(palavras) else ini + .3)
+            passo = max(fim - ini, .02) / (a2 - a1)
+            saida += [(certas[a1 + k], ini + k * passo, ini + (k + 1) * passo) for k in range(a2 - a1)]
+    return saida
+
+
+def encurtar_pausas(voz: Path, palavras: list[tuple], maior: float = .36, fica: float = .26) -> list[tuple]:
+    """As vozes sintéticas param quase 1 s em cada ponto. Corta o miolo dessas pausas."""
+    trechos, novas, inicio, tirado = [], [], 0.0, 0.0
+    for i, (p, ini, fim) in enumerate(palavras):
+        antes = palavras[i - 1][2] if i else 0.0
+        if ini - antes > maior:
+            trechos.append((inicio, antes + fica / 2))
+            inicio = ini - fica / 2
+            tirado += inicio - trechos[-1][1]
+        novas.append((p, ini - tirado, fim - tirado))
+    trechos.append((inicio, duracao(voz)))
+    trechos = [(a, b) for a, b in trechos if b - a > .03]
+    cortes = "".join(f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,"
+                     f"afade=t=out:st={b - a - .01:.3f}:d=0.01[p{i}];" for i, (a, b) in enumerate(trechos))
+    inteira = voz.with_name("voz_inteira.mp3")
+    voz.replace(inteira)
+    _rodar(["ffmpeg", "-y", "-v", "error", "-i", str(inteira), "-filter_complex",
+            cortes + "".join(f"[p{i}]" for i in range(len(trechos))) + f"concat=n={len(trechos)}:v=0:a=1[a]",
+            "-map", "[a]", "-b:a", "192k", str(voz)])
+    return novas
+
+
 def editar(video: dict, roteiro: dict, pasta: Path, escolhas: dict | None = None) -> tuple[Path, Path]:
     from midia import gerar_narracao
     original = pasta / "original.mp4"
     if not original.exists():
         baixar(video["mp4"], original)
     voz = pasta / "voz.mp3"
-    palavras = gerar_narracao(" ".join(roteiro["frases"]), voz, "calm, curious, slightly mysterious")
+    # palavra composta comprida não cabe na largura da legenda: "bombardeiro-verde" vira duas
+    roteiro = {**roteiro, "frases": [re.sub(r"\b\w{4,}-\w{4,}\b", lambda m: m[0].replace("-", " ") if len(m[0]) > 12
+                                            else m[0], f) for f in roteiro["frases"]]}
+    fala = " ".join(roteiro["frases"])
+    palavras = com_a_grafia_do_roteiro(fala, gerar_narracao(fala, voz))
+    palavras = encurtar_pausas(voz, palavras)
     duracoes = tempos_das_cenas([{"narracao": f} for f in roteiro["frases"]], palavras, duracao(voz))
     # termina logo depois da última palavra: o fim emenda no começo
     duracoes[-1] = max(palavras[-1][2] + .15 - sum(duracoes[:-1]), .8)
     total = duracao(original)
-    escolhas = escolhas or escolher_cortes(original, roteiro["frases"], duracoes, pasta)
+    escolhas = escolhas or escolher_cortes(
+        original, f"{video['titulo']}. {video['descricao'][:300]}", roteiro["frases"], duracoes, pasta)
     cortes = conferir_cortes(escolhas["cortes"], duracoes, total)
     # sem quadro próprio pra capa, usa o meio da cena de abertura
     quadro = escolhas.get("capa") or {**cortes[0], "inicio": cortes[0]["inicio"] + duracoes[0] / 2}
+    quadro["zoom"] = min(float(quadro.get("zoom", 1)), 1.3)  # bicho inteiro na miniatura
     capa = fazer_capa(original, conferir_cortes([quadro], [.1], total)[0], roteiro["tela"], pasta)
     legenda = gerar_legenda(palavras, pasta / "legenda.ass", margem=430)
     _fixos(legenda, roteiro, sum(duracoes), min(duracoes[0] + .3, 3))

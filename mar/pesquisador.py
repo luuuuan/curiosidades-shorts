@@ -88,11 +88,19 @@ REGRAS DE FATO
   convite ou frase de ligação sem fato: "sem fato".
 
 REGRAS DE ESCRITA
-- 7 a 9 frases, {minimo} a {maximo} palavras no total. Cada frase vira uma cena.
+- 5 a 7 frases, {minimo} a {maximo} palavras no total. Cada frase vira uma cena.
+- Escreva pra ser OUVIDO, como quem conta um caso pra um amigo. Uma frase puxa a outra, com
+  "só que", "aí", "enquanto", "porque". Misture frases longas (15 a 22 palavras) com uma ou duas
+  curtas de impacto. Uma lista de frases curtas e soltas soa como robô.
+- Corte o óbvio ("nadando na água") e o que não ajuda a história (quem achou, como identificou).
+- Confira concordância e leia em voz alta: "bombas verdes", nunca "bombas verde".
+- Exemplo do tom: "Mas experimenta incomodar. Aí ele solta uma dessas bombas, que acende em verde,
+  e enquanto o predador olha pro clarão, o verme escapa."
 - Frase 1: no máximo 8 palavras, a coisa mais estranha do bicho. Sem "você sabia".
 - Abra uma pergunta até a 3ª frase e só responda perto do fim. Use "mas" e "então" pra dar tensão.
-- Última frase emenda na primeira, pro vídeo parecer que não acabou.
-- Fale como gente: frase curta, palavra do dia a dia, metros em vez de pés. Nada de "fascinante",
+- Última frase emenda na primeira, pro vídeo parecer que não acabou. Ex.: "Então, se cruzar com
+  ele, já sabe:" e volta em "Esse verme anda armado". Não termine em "porque...": a voz lê como pergunta.
+- Fale como gente: palavra do dia a dia, metros em vez de pés. Nada de "fascinante",
   "incrível", "mergulhe", "nas profundezas", nem pedir like ou inscrição.
 
 Responda SÓ com JSON:
@@ -106,7 +114,8 @@ Responda SÓ com JSON:
 {correcao}"""
 
 CONFERIR = """Você é o checador. Compare cada frase com o TEXTO e reprove a que afirma algo que o
-texto não diz, exagera, ou troca "parece" por certeza. Tradução livre e linguagem popular são
+texto não diz, exagera, ou troca "parece", "pode" ou "provavelmente" por certeza. Reprove também erro
+de português e frase que não se liga com a anterior. Tradução livre e linguagem popular são
 permitidas. Pergunta e frase de ligação sem fato passam.
 
 TEXTO: {descricao}
@@ -129,6 +138,8 @@ def problemas_do_roteiro(r: dict, video: dict) -> list[str]:
     palavras = sum(len(f.split()) for f in r["frases"])
     if not MINIMO <= palavras <= MAXIMO:
         erros.append(f"tem {palavras} palavras; precisa ficar entre {MINIMO} e {MAXIMO}")
+    if palavras / len(r["frases"]) < 9:
+        erros.append("frases curtas e soltas demais: junte ideias, uma puxando a outra")
     if len(r["frases"][0].split()) > 8:
         erros.append("a primeira frase passa de 8 palavras")
     if len(r["titulo"]) > 70:

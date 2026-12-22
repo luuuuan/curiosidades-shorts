@@ -14,6 +14,6 @@ Segunda, quarta e sexta, às 12h17, o workflow **Fundo do mar** faz um vídeo so
 3. Crie a variável `MAR_PRIVADO` = `1`: os vídeos sobem privados, para você conferir. Apague quando gostar.
 4. Actions → Fundo do mar → Run workflow. Com "Só fazer o vídeo" marcado, nada é postado.
 
-Variáveis opcionais: `CANAL3_NOME`, `MAR_HORA` (padrão 18), `MAR_VOZ` (padrão Charon).
+Variáveis opcionais: `CANAL3_NOME`, `MAR_HORA` (padrão 18), `MAR_VOZ` (padrão `pt-BR-AntonioNeural`; feminina: `pt-BR-FranciscaNeural`).
 Para parar tudo: Actions → Fundo do mar → Disable workflow.
 Para atualizar o acervo: `python -m mar.catalogo`.

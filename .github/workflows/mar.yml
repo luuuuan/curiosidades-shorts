@@ -65,8 +65,9 @@ jobs:
       - name: Pesquisar, editar e publicar
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_TTS_VOICE: ${{ vars.MAR_VOZ || 'Charon' }}
-          GEMINI_TTS_STYLE: "Brazilian Portuguese documentary narrator: calm, curious, slightly mysterious, clear pace, natural Brazilian accent."
+          TTS_PROVIDER: edge
+          EDGE_VOICE: ${{ vars.MAR_VOZ || 'pt-BR-AntonioNeural' }}
+          EDGE_RATE: "+6%"
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
