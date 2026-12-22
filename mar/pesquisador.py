@@ -119,7 +119,8 @@ DESCRIÇÃO: {resumo}
 
 Responda SÓ com JSON: {{"aprovado": true/false, "problemas": ["frase: o que está errado"]}}"""
 
-MINIMO, MAXIMO = 70, 115
+MINIMO, MAXIMO = 60, 115
+PEDIDO = 80  # os modelos escrevem menos do que se pede
 
 
 def problemas_do_roteiro(r: dict, video: dict) -> list[str]:
@@ -163,7 +164,7 @@ def escrever(video: dict, tentativas: int = 3) -> dict:
     correcao = ""
     for n in range(1, tentativas + 1):
         r = perguntar(ESCREVER.format(titulo=video["titulo"], descricao=video["descricao"],
-                                      minimo=MINIMO, maximo=MAXIMO, correcao=correcao))
+                                      minimo=PEDIDO, maximo=MAXIMO, correcao=correcao), fortes=True)
         erros = problemas_do_roteiro(r, video)
         if not erros:
             veredito = perguntar(CONFERIR.format(

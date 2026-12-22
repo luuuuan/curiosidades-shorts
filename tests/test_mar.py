@@ -65,3 +65,13 @@ def test_video_reprovado_tenta_outro_e_desiste(monkeypatch, tmp_path):
 
 def test_legenda_do_tiktok_cabe_no_botao():
     assert len(publicador.textos(VIDEO, roteiro(legenda_tiktok="a" * 400))["tiktok"]) <= 256
+
+
+def test_token_de_outro_app_explica_o_que_fazer(monkeypatch):
+    from google.auth.exceptions import RefreshError
+
+    def falha():
+        raise RefreshError("unauthorized_client: Unauthorized")
+    monkeypatch.setattr(base, "youtube", falha)
+    with pytest.raises(RuntimeError, match="YT3_CLIENT_ID"):
+        base.conferir_login()

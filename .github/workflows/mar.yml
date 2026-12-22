@@ -11,6 +11,10 @@ on:
         description: "Só fazer o vídeo, sem postar (baixe em Artifacts)"
         type: boolean
         default: false
+      privado:
+        description: "Subir como privado, para eu conferir antes"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -68,16 +72,19 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT3_REFRESH_TOKEN: ${{ secrets.YT3_REFRESH_TOKEN }}
+          YT3_CLIENT_ID: ${{ secrets.YT3_CLIENT_ID }}
+          YT3_CLIENT_SECRET: ${{ secrets.YT3_CLIENT_SECRET }}
           CANAL3_NOME: ${{ vars.CANAL3_NOME }}
           MAR_HORA: ${{ vars.MAR_HORA }}
-          MAR_PRIVADO: ${{ vars.MAR_PRIVADO }}
+          MAR_PRIVADO: ${{ inputs.privado && '1' || vars.MAR_PRIVADO }}
           SEM_POSTAR: ${{ inputs.sem_postar && '--sem-postar' || '' }}
         run: python -m mar.main $SEM_POSTAR
       - uses: actions/upload-artifact@v4
-        if: inputs.sem_postar
+        if: always()
         with:
           name: video
           path: saida/
+          if-no-files-found: ignore
       - name: Salvar o que já foi usado
         if: always()
         working-directory: estado

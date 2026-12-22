@@ -9,6 +9,7 @@ Segunda, quarta e sexta, às 12h17, o workflow **Fundo do mar** faz um vídeo so
 ## Ligar (uma vez)
 
 1. Gere o refresh token escolhendo o canal novo (`get_token.py`) e salve no secret `YT3_REFRESH_TOKEN`.
+   Se usou um `client_secret.json` diferente do dos outros canais, salve também `YT3_CLIENT_ID` e `YT3_CLIENT_SECRET`.
 2. Verifique o canal em youtube.com/verify. Sem isso o YouTube recusa a capa.
 3. Crie a variável `MAR_PRIVADO` = `1`: os vídeos sobem privados, para você conferir. Apague quando gostar.
 4. Actions → Fundo do mar → Run workflow. Com "Só fazer o vídeo" marcado, nada é postado.
