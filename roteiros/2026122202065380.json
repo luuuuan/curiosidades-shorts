@@ -1,0 +1,99 @@
+{
+  "tema": "E se a Terra parasse de orbitar o Sol",
+  "titulo": "E se a Terra parasse de orbitar o Sol de repente",
+  "descricao": "Neste roteiro em formato E Se, exploramos o que aconteceria cientificamente se a Terra interrompesse sua órbita ao redor do Sol, detalhando os impactos físicos e orbitais no planeta.",
+  "fonte": "Wikipédia: Translação da Terra e Mecânica Orbital",
+  "tags": [
+    "curiosidades",
+    "ciencia",
+    "espacio",
+    "terra",
+    "shorts"
+  ],
+  "estilo_voz": "Calm, deep, scientific, engaging, slightly dramatic tone with steady pacing",
+  "cenas": [
+    {
+      "narracao": "E se a Terra parasse de orbitar o Sol?",
+      "visual": "video",
+      "prompt_imagem": "Planet Earth orbiting the Sun in space, realistic 3D animation, cinematic lighting",
+      "busca": "Earth orbit Sun"
+    },
+    {
+      "narracao": "E não é exagero:",
+      "visual": "imagem",
+      "prompt_imagem": "Detailed scientific simulation of orbital mechanics, space vacuum, stars background",
+      "busca": "solar system space"
+    },
+    {
+      "narracao": "Nossa casa viaja atualmente a uma velocidade impressionante de cerca de 107 mil quilômetros por hora ao redor da estrela.",
+      "visual": "video",
+      "prompt_imagem": "Digital simulation of Earth moving rapidly through space with motion blur",
+      "busca": "Earth orbital speed"
+    },
+    {
+      "narracao": "Sem essa velocidade de translação, o planeta perderia a sustentação centrífuga que o mantém estável na sua trajetória espacial.",
+      "visual": "video",
+      "prompt_imagem": "Planet Earth pausing in space against starry background, realistic view",
+      "busca": "Earth in space"
+    },
+    {
+      "narracao": "Com a inércia orbital anulada, a atração gravitacional do Sol começaria a puxar a Terra em linha reta.",
+      "visual": "imagem",
+      "prompt_imagem": "Abstract conceptual graphic of physics vectors and planetary motion in space",
+      "busca": "physics vectors"
+    },
+    {
+      "narracao": "Em poucos dias, a falta de velocidade orbital quebraria o equilíbrio, puxando a Terra em queda livre em direção ao Sol.",
+      "visual": "video",
+      "prompt_imagem": "Planet Earth getting closer to a massive bright Sun in deep space",
+      "busca": "Sun and Earth"
+    },
+    {
+      "narracao": "À medida que nos aproximamos, a gravidade solar aumentaria drasticamente a aceleração da nossa queda.",
+      "visual": "imagem",
+      "prompt_imagem": "Scientific graph of gravitational pull and acceleration towards a massive star",
+      "busca": "gravity acceleration"
+    },
+    {
+      "narracao": "Em semanas, os oceanos começariam a ferver e evaporar completamente sob o calor escaldante.",
+      "visual": "video",
+      "prompt_imagem": "Dry cracked earth and evaporating ocean water under a giant bright sun",
+      "busca": "dry cracked earth"
+    },
+    {
+      "narracao": "Com a aproximação contínua, a radiação e a temperatura tornariam qualquer forma de vida na superfície insustentável.",
+      "visual": "imagem",
+      "prompt_imagem": "Scorched barren planet surface with bright solar flare in the background",
+      "busca": "scorched planet"
+    },
+    {
+      "narracao": "Por fim, em pouco mais de dois meses de queda direta, o planeta colidiria fatalmente com a estrela.",
+      "visual": "video",
+      "prompt_imagem": "Planet Earth being absorbed by a giant star in deep space, cinematic",
+      "busca": "star absorbing planet"
+    },
+    {
+      "narracao": "Nossa órbita atual mantém tudo em perfeito equilíbrio térmico e gravitacional.",
+      "visual": "video",
+      "prompt_imagem": "Earth peacefully orbiting the Sun surrounded by stars and galaxies",
+      "busca": "Earth orbit Sun"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Translação da Terra",
+    "Wikipédia (en): Earth's orbit",
+    "Wikipédia (pt): Engenharia aeroespacial",
+    "Wikipédia (en): Orbital mechanics",
+    "Wikipédia (pt): Velocidade orbital",
+    "Wikipédia (en): Orbital speed",
+    "Earth's orbit",
+    "Astronomy:Earth's orbit - HandWiki"
+  ],
+  "formato": "E SE...",
+  "creditos": [
+    "Gannu03 (CC BY-SA 4.0), via Wikimedia Commons",
+    "Jerium (CC BY-SA 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAIBz2sp2z_6T35cguJV__np2LLCHYdOAAKvDWsb011IRUFedomlfPH0AQADAgADdwADPQQ"
+}
