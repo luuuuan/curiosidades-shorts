@@ -6,6 +6,11 @@ Segunda, quarta e sexta, às 12h17, o workflow **Fundo do mar** faz um vídeo so
 2. `editor.py` escolhe as cenas e monta o vídeo e a capa.
 3. `publicador.py` agenda no YouTube às 18h com a capa e manda tudo pro Telegram. No TikTok, quem posta é você.
 
+## Fila
+
+`fila.json` tem os vídeos já escritos e conferidos (roteiro, fontes e cenas). Eles saem primeiro, na ordem.
+Quando restam poucos, chega aviso no Telegram. Com a fila vazia, o Gemini escreve, mas o vídeo sobe **privado**.
+
 ## Ligar (uma vez)
 
 1. Gere o refresh token escolhendo o canal novo (`get_token.py`) e salve no secret `YT3_REFRESH_TOKEN`.

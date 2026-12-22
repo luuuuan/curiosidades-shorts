@@ -37,7 +37,7 @@ Responda SÓ com JSON: {{"tem_animal": true/false, "cortes": [{{"inicio": s, "x"
 
 REVER = """Cada linha desta folha é uma cena de um Short sobre este bicho: {bicho}.
 As 3 colunas são o começo, o meio e o fim da cena. O número da cena está no canto.
-Reprove a cena em que, em qualquer coluna, o bicho não aparece, está cortado quase todo ou é outro
+Reprove a cena em que, em qualquer coluna, o bicho não aparece, está minúsculo ou quase todo cortado, ou é outro
 bicho; ou em que aparece texto, logotipo, título, mapa, robô, equipamento, gente ou tela preta.
 Responda SÓ com JSON: {{"ruins": [{{"cena": 1, "motivo": "..."}}]}}"""
 
@@ -75,15 +75,51 @@ def escolher_cortes(video: Path, bicho: str, frases: list[str], duracoes: list[f
         if r.get("tem_animal") is not True:
             raise Reprovado("o vídeo não mostra um animal")
         r["cortes"] = conferir_cortes(r["cortes"], duracoes, duracao(video))
-        ruins = perguntar_com_imagens(REVER.format(bicho=bicho),
-                                      [folha_das_cenas(video, r["cortes"], duracoes, pasta)])["ruins"]
+        # a capa é revista junto, como se fosse a última cena
+        capa = conferir_cortes([r.get("capa") or r["cortes"][0]], [.1], duracao(video))
+        ruins = perguntar_com_imagens(REVER.format(bicho=bicho), [folha_das_cenas(
+            video, r["cortes"] + capa, [*duracoes, .1], pasta)])["ruins"]
+        if any(int(x["cena"]) == len(duracoes) + 1 for x in ruins):
+            print("[editor] capa reprovada; vai um quadro de uma cena aprovada")
+            r["capa"] = None
+            ruins = [x for x in ruins if int(x["cena"]) <= len(duracoes)]
+        if not r.get("capa"):
+            aprovadas = [i for i in range(len(duracoes)) if i + 1 not in {int(x["cena"]) for x in ruins}]
+            i = max(aprovadas or [0], key=lambda k: (k == 0, duracoes[k]))
+            r["capa"] = {**r["cortes"][i], "inicio": r["cortes"][i]["inicio"] + duracoes[i] / 2}
         if not ruins:
             return r
         print(f"[editor] cenas reprovadas: {ruins}")
+        if completos := completar(r["cortes"], duracoes, {int(x["cena"]) for x in ruins}):
+            print("[editor] troquei as cenas ruins por outras já aprovadas")
+            r["cortes"] = completos
+            return r
         correcao = "CORRIJA estas cenas da tentativa anterior: " + "; ".join(
             f"cena {x['cena']}, que começava em {r['cortes'][int(x['cena']) - 1]['inicio']:.0f} s: {x['motivo']}"
             for x in ruins if 1 <= int(x["cena"]) <= len(r["cortes"]))
     raise Reprovado("não achou cenas boas do bicho para todas as frases")
+
+
+def completar(cortes: list[dict], duracoes: list[float], ruins: set[int]) -> list[dict] | None:
+    """Troca cena ruim por uma aprovada, com outro enquadramento e, se faltar tempo, mais lenta.
+    Só vale quando a abertura e pelo menos metade das cenas foram aprovadas."""
+    boas = [i for i in range(len(cortes)) if i + 1 not in ruins]
+    if 0 not in boas or len(boas) < max(2, len(cortes) / 2):
+        return None
+    saida, usos = [dict(c) for c in cortes], {i: 1 for i in boas}
+    for i in range(len(cortes)):
+        if i in boas:
+            continue
+        cabem = [b for b in boas if duracoes[i] <= duracoes[b] * 1.6]
+        if not cabem:
+            return None
+        # a menos usada; no empate, a que fica mais longe, pra repetição não saltar aos olhos
+        b = min(cabem, key=lambda b: (usos[b], -abs(b - i)))
+        usos[b] += 1
+        zoom = cortes[b]["zoom"]
+        saida[i] = {**cortes[b], "lento": max(1.0, duracoes[i] / duracoes[b]),
+                    "zoom": zoom - .15 if zoom >= 1.15 else zoom + .1}
+    return saida
 
 
 def folha_das_cenas(video: Path, cortes: list[dict], duracoes: list[float], pasta: Path) -> Path:
@@ -109,12 +145,12 @@ def conferir_cortes(cortes: list[dict], duracoes: list[float], total: float) -> 
     saida = []
     for c, d in zip(cortes, duracoes):
         inicio = float(c["inicio"])
-        if inicio < 0 or inicio + d > total:
+        if inicio < 0 or inicio + d / float(c.get("lento", 1)) > total:
             raise Reprovado(f"o corte em {inicio:.0f} s passa do fim do vídeo")
         def limite(chave, padrao, menor, maior):
             return min(max(float(c.get(chave, padrao)), menor), maior)
         saida.append({"inicio": inicio, "x": limite("x", .5, 0, 1), "y": limite("y", .5, 0, 1),
-                      "zoom": limite("zoom", 1, 1, 1.8)})
+                      "zoom": limite("zoom", 1, 1, 1.8), "lento": float(c.get("lento", 1))})
     return saida
 
 
@@ -187,9 +223,9 @@ def montar(video: Path, cortes: list[dict], duracoes: list[float], voz: Path, le
     larg, alt = tamanho(video)
     entradas, filtros = [], []
     for i, (c, d) in enumerate(zip(cortes, duracoes)):
-        entradas += ["-ss", f"{c['inicio']:.3f}", "-t", f"{d + .1:.3f}", "-i", str(video)]
+        entradas += ["-ss", f"{c['inicio']:.3f}", "-t", f"{d / c.get('lento', 1) + .1:.3f}", "-i", str(video)]
         filtros.append(
-            f"[{i}:v]{_recorte(c, larg, alt)},fps={FPS},"
+            f"[{i}:v]{_recorte(c, larg, alt)},setpts=PTS*{c.get('lento', 1):.3f},fps={FPS},"
             f"trim=duration={d:.3f},setpts=PTS-STARTPTS,format=yuv420p[v{i}]")
     n, total = len(cortes), sum(duracoes)
     leg = str(legenda.resolve()).replace("\\", "/").replace(":", "\\:")

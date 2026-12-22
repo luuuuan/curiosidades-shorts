@@ -3,6 +3,7 @@ import base64
 import json
 import os
 import re
+import time
 from pathlib import Path
 
 import config
@@ -17,6 +18,7 @@ CLIENT_SECRET = (os.getenv("YT3_CLIENT_SECRET") or config.YT_CLIENT_SECRET).stri
 HORA_POSTAGEM = int(os.getenv("MAR_HORA") or 18)  # horário de Brasília
 PRIVADO = os.getenv("MAR_PRIVADO") == "1"  # sobe como privado, sem agendar (para testes)
 ESTADO = Path(__file__).resolve().parent.parent / "estado" / "mar.json"
+FILA = Path(__file__).with_name("fila.json")
 CATALOGO = Path(__file__).with_name("catalogo.json")
 
 
@@ -28,6 +30,14 @@ def historico() -> list[dict]:
     return json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else []
 
 
+def fila() -> list[dict]:
+    """Vídeos já escritos e conferidos (mar/fila.json) que ainda não foram postados, na ordem."""
+    if not FILA.exists():
+        return []
+    feitos = {h["acervo_id"] for h in historico() if h.get("fila")}
+    return [d for d in json.loads(FILA.read_text(encoding="utf-8")) if d["id"] not in feitos]
+
+
 def registrar(item: dict) -> None:
     ESTADO.parent.mkdir(parents=True, exist_ok=True)
     ESTADO.write_text(json.dumps(historico() + [item], ensure_ascii=False, indent=1), encoding="utf-8")
@@ -37,12 +47,32 @@ def ler_json(texto: str) -> dict:
     return json.loads(texto[texto.find("{"): texto.rfind("}") + 1])
 
 
+ESPERAS = (60, 180, 420)  # segundos entre as rodadas quando o Gemini está sobrecarregado
+
+
+def insistir(pergunta):
+    """O Gemini grátis cai por alguns minutos em horário de pico. Como o vídeo só sai às 18h,
+    vale esperar em vez de perder o dia."""
+    for espera in (*ESPERAS, None):
+        try:
+            return pergunta()
+        except (gemini.GeminiErro, ValueError) as e:  # ValueError: JSON cortado no meio
+            if espera is None:
+                raise
+            print(f"[gemini] indisponível ({str(e)[:80].strip()}); tento de novo em {espera // 60} min")
+            time.sleep(espera)
+
+
 def perguntar(prompt: str, fortes: bool = False, temperatura: float = 0.8) -> dict:
     modelos = config.GEMINI_CHECK_MODEL if fortes else None
-    return ler_json(gemini.texto(prompt, modelos=modelos, temperatura=temperatura))
+    return insistir(lambda: ler_json(gemini.texto(prompt, modelos=modelos, temperatura=temperatura)))
 
 
 def perguntar_com_imagens(prompt: str, imagens: list[Path]) -> dict:
+    return insistir(lambda: _olhar(prompt, imagens))
+
+
+def _olhar(prompt: str, imagens: list[Path]) -> dict:
     partes = [{"inline_data": {"mime_type": "image/jpeg",
                                "data": base64.b64encode(i.read_bytes()).decode()}} for i in imagens]
     corpo = {"contents": [{"role": "user", "parts": [*partes, {"text": prompt}]}],
@@ -50,7 +80,7 @@ def perguntar_com_imagens(prompt: str, imagens: list[Path]) -> dict:
     ultimo = None
     for modelo in [m.strip() for m in config.GEMINI_CHECK_MODEL.split(",") if m.strip()]:
         try:
-            r = gemini.post(f"models/{modelo}:generateContent", corpo, tentativas=2)
+            r = gemini.post(f"models/{modelo}:generateContent", corpo, tentativas=1)
             return ler_json("".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"]
                                     if not p.get("thought")))
         except (gemini.GeminiErro, KeyError, IndexError, ValueError) as e:

@@ -12,6 +12,7 @@ from datetime import datetime
 from pathlib import Path
 
 import config
+import telegram_bot as tg
 from mar import base, editor, pesquisador, publicador
 
 TENTATIVAS = 4  # vídeos diferentes do acervo antes de desistir
@@ -57,7 +58,11 @@ def main() -> int:
         if postar:
             base.conferir_login()
         with tempfile.TemporaryDirectory() as tmp:
-            decisoes = json.loads(a.decisoes.read_text(encoding="utf-8")) if a.decisoes else None
+            espera = [] if a.decisoes else base.fila()
+            decisoes = json.loads(a.decisoes.read_text(encoding="utf-8")) if a.decisoes else (espera or [None])[0]
+            # sem fila, o roteiro é do Gemini e ninguém conferiu: sobe privado
+            privado = base.PRIVADO or not decisoes
+            print(f"[main] {len(espera)} na fila" if espera else "[main] fila vazia: o Gemini escreve e o vídeo sobe privado")
             yt = base.youtube() if base.REFRESH_TOKEN and not decisoes else None
             video, roteiro, arquivo, capa = produzir(Path(tmp), decisoes, yt)
             t = publicador.textos(video, roteiro)
@@ -72,18 +77,21 @@ def main() -> int:
                 print(f"Salvo em saida/{video['id']}.mp4")
                 return 0
             quando = publicador.proximo_horario()
-            vid = publicador.no_youtube(arquivo, t, roteiro["tags"], quando)
+            vid = publicador.no_youtube(arquivo, t, roteiro["tags"], quando, privado)
             # registra antes do Telegram: se o aviso falhar, o vídeo não é postado de novo
             base.registrar({"acervo_id": video["id"], "video_id": vid, "titulo": t["titulo"],
+                            "fila": bool(espera),
                             "feito_em": f"{datetime.now():%Y-%m-%d %H:%M}"})
             com_capa = publicador.por_capa(vid, capa)
-            publicador.pedir_tiktok(arquivo, capa, t, vid, quando, com_capa)
+            publicador.pedir_tiktok(arquivo, capa, t, vid, quando, com_capa, privado)
+            if len(espera) <= 4:
+                tg.avisar(f"📋 {base.NOME}: " + (f"restam {len(espera) - 1} vídeos na fila. Peça mais ao Claude."
+                          if len(espera) > 1 else "a fila acabou. Os próximos sobem privados até ter mais."))
             print(f"[publicador] https://youtu.be/{vid}")
         return 0
     except Exception as e:  # noqa: BLE001
         print(f"FALHOU: {config.ocultar(e)}")
         if postar:
-            import telegram_bot as tg
             tg.avisar(f"⚠️ {base.NOME}: não deu pra terminar o vídeo de hoje.\n{config.ocultar(e)[:500]}")
         return 1
 
