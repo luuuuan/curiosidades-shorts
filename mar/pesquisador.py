@@ -96,7 +96,9 @@ REGRAS DE ESCRITA
 - Confira concordância e leia em voz alta: "bombas verdes", nunca "bombas verde".
 - Exemplo do tom: "Mas experimenta incomodar. Aí ele solta uma dessas bombas, que acende em verde,
   e enquanto o predador olha pro clarão, o verme escapa."
-- Frase 1: no máximo 8 palavras, a coisa mais estranha do bicho. Sem "você sabia".
+- Frase 1: no máximo 8 palavras, o fato mais estranho DESTE bicho, que não serviria pra nenhum
+  outro. Bom: "Esse verme anda armado com bombas." / "Esse peixe parece não ter cara."
+  Ruim: "Olha que bicho estranho." Sem "você sabia".
 - Abra uma pergunta até a 3ª frase e só responda perto do fim. Use "mas" e "então" pra dar tensão.
 - Última frase emenda na primeira, pro vídeo parecer que não acabou. Ex.: "Então, se cruzar com
   ele, já sabe:" e volta em "Esse verme anda armado". Não termine em "porque...": a voz lê como pergunta.
@@ -105,9 +107,9 @@ REGRAS DE ESCRITA
 
 Responda SÓ com JSON:
 {{"titulo": "até 60 caracteres, pergunta ou afirmação que o vídeo cumpre, 1 emoji, sem hashtag",
- "tela": "2 a 5 palavras em maiúsculas pra tela inicial, diferentes do título",
+ "tela": "2 a 5 palavras em maiúsculas que dão curiosidade (CADÊ OS OLHOS?, NÃO MEXA COM ELE), nunca só o nome do bicho",
  "frases": ["..."], "fontes": ["..."],
- "profundidade_m": número do texto em metros ou null,
+ "profundidade_m": número exato do texto em metros, ou null se não houver ou se for uma faixa ("entre X e Y"),
  "descricao": "2 parágrafos curtos em português natural, só com fatos do texto",
  "legenda_tiktok": "1 ou 2 frases terminando com uma pergunta pra comentar",
  "tags": ["8 a 12 tags em português, sem #"]}}
@@ -143,6 +145,8 @@ def problemas_do_roteiro(r: dict, video: dict) -> list[str]:
         erros.append("frases curtas e soltas demais: junte ideias, uma puxando a outra")
     if len(r["frases"][0].split()) > 8:
         erros.append("a primeira frase passa de 8 palavras")
+    if r["fontes"] and r["fontes"][0].strip().lower() == "sem fato":
+        erros.append("a primeira frase é genérica: comece com o fato mais estranho deste bicho, com fonte")
     if len(r["titulo"]) > 70:
         erros.append("título longo demais")
     if len(r["fontes"]) != len(r["frases"]):
@@ -156,6 +160,13 @@ def problemas_do_roteiro(r: dict, video: dict) -> list[str]:
     if inventados:
         erros.append(f"números que não estão no texto: {', '.join(sorted(inventados))}")
     return erros
+
+
+def profundidade_exata(r: dict, video: dict) -> int | None:
+    """Só mostra na tela uma profundidade que o texto crava; faixa ("409-566 m") fica fora."""
+    texto = re.sub(r"(?<=\d),(?=\d{3})", "", f"{video['descricao']} {video.get('na_tela', '')}")
+    faixa = re.search(r"\d\s*(?:-|–|to|and)\s*\d[\d.]*\s*(?:meters|m\b)", texto)
+    return None if faixa or not r.get("profundidade_m") else int(float(r["profundidade_m"]))
 
 
 def escolher(alta: list[dict], nossos: list[dict], evitar: set[str]) -> dict:
@@ -183,6 +194,7 @@ def escrever(video: dict, tentativas: int = 3) -> dict:
                 descricao=video["descricao"], frases="\n".join(r["frases"]), titulo=r["titulo"],
                 resumo=r["descricao"]), fortes=True, temperatura=0)
             if veredito.get("aprovado") is True:
+                r["profundidade_m"] = profundidade_exata(r, video)
                 return r
             erros = veredito.get("problemas") or ["o checador reprovou"]
         print(f"[pesquisador] roteiro {n} reprovado: {erros}")

@@ -78,7 +78,7 @@ def test_token_de_outro_app_explica_o_que_fazer(monkeypatch):
 
 
 def test_frases_picadas_reprovam():
-    r = roteiro(frases=["Esse peixe parece cego."] + ["palavra " * 6] * 11, fontes=["sem fato"] * 12)
+    r = roteiro(frases=["Esse peixe parece cego."] + ["palavra " * 6] * 11, fontes=["It lacks visible eyes"] + ["sem fato"] * 11)
     assert "soltas" in str(pesquisador.problemas_do_roteiro(r, VIDEO))
 
 
@@ -137,3 +137,28 @@ def test_cena_ruim_vira_uma_aprovada():
 @pytest.mark.parametrize("ruins", [{1}, {2, 3, 4}])
 def test_poucas_cenas_boas_pede_outra_escolha(ruins):
     assert editor.completar(CORTES, [3, 4, 5, 6, 4], ruins) is None
+
+
+def test_gancho_generico_reprova():
+    r = roteiro(fontes=["sem fato"] * 7)
+    assert "genérica" in str(pesquisador.problemas_do_roteiro(r, VIDEO))
+
+
+@pytest.mark.parametrize("texto, esperado", [
+    ("at depths between 409-566 meters (1,340 feet)", None),
+    ("at a depth of 4,934 meters (16,188 feet)", 4934),
+    ("between 1,200 and 1,500 meters", None)])
+def test_profundidade_so_quando_e_exata(texto, esperado):
+    n = 4934 if esperado else 409
+    assert pesquisador.profundidade_exata({"profundidade_m": n}, {"descricao": texto}) == esperado
+
+
+def test_capa_reprovada_usa_cena_aprovada(monkeypatch, tmp_path):
+    respostas = [{"tem_animal": True, "cortes": [{"inicio": 20}, {"inicio": 30}], "capa": {"inicio": 5}},
+                 {"ruins": [{"cena": 3, "motivo": "bicho fora do quadro"}]}]
+    monkeypatch.setattr(editor, "perguntar_com_imagens", lambda *a: respostas.pop(0))
+    monkeypatch.setattr(editor, "folhas", lambda *a: [])
+    monkeypatch.setattr(editor, "folha_das_cenas", lambda *a: None)
+    monkeypatch.setattr(editor, "duracao", lambda v: 60.0)
+    r = editor.escolher_cortes(tmp_path, "verme", ["a", "b"], [3.0, 4.0], tmp_path)
+    assert r["capa"]["inicio"] == 21.5

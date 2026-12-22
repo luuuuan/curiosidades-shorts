@@ -37,7 +37,7 @@ Responda SÓ com JSON: {{"tem_animal": true/false, "cortes": [{{"inicio": s, "x"
 
 REVER = """Cada linha desta folha é uma cena de um Short sobre este bicho: {bicho}.
 As 3 colunas são o começo, o meio e o fim da cena. O número da cena está no canto.
-Reprove a cena em que, em qualquer coluna, o bicho não aparece, está cortado quase todo ou é outro
+Reprove a cena em que, em qualquer coluna, o bicho não aparece, está minúsculo ou quase todo cortado, ou é outro
 bicho; ou em que aparece texto, logotipo, título, mapa, robô, equipamento, gente ou tela preta.
 Responda SÓ com JSON: {{"ruins": [{{"cena": 1, "motivo": "..."}}]}}"""
 
@@ -75,8 +75,18 @@ def escolher_cortes(video: Path, bicho: str, frases: list[str], duracoes: list[f
         if r.get("tem_animal") is not True:
             raise Reprovado("o vídeo não mostra um animal")
         r["cortes"] = conferir_cortes(r["cortes"], duracoes, duracao(video))
-        ruins = perguntar_com_imagens(REVER.format(bicho=bicho),
-                                      [folha_das_cenas(video, r["cortes"], duracoes, pasta)])["ruins"]
+        # a capa é revista junto, como se fosse a última cena
+        capa = conferir_cortes([r.get("capa") or r["cortes"][0]], [.1], duracao(video))
+        ruins = perguntar_com_imagens(REVER.format(bicho=bicho), [folha_das_cenas(
+            video, r["cortes"] + capa, [*duracoes, .1], pasta)])["ruins"]
+        if any(int(x["cena"]) == len(duracoes) + 1 for x in ruins):
+            print("[editor] capa reprovada; vai um quadro de uma cena aprovada")
+            r["capa"] = None
+            ruins = [x for x in ruins if int(x["cena"]) <= len(duracoes)]
+        if not r.get("capa"):
+            aprovadas = [i for i in range(len(duracoes)) if i + 1 not in {int(x["cena"]) for x in ruins}]
+            i = max(aprovadas or [0], key=lambda k: (k == 0, duracoes[k]))
+            r["capa"] = {**r["cortes"][i], "inicio": r["cortes"][i]["inicio"] + duracoes[i] / 2}
         if not ruins:
             return r
         print(f"[editor] cenas reprovadas: {ruins}")
