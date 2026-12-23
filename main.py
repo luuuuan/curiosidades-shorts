@@ -159,6 +159,13 @@ def avisar_falha(o_que: str, erro: Exception, tarefa: dict | None = None) -> Non
         texto = (f"❌ {o_que}: a cota grátis de imagens acabou por hoje.\n\n"
                  "A da Cloudflare volta às 21h (horário de Brasília). Depois disso, toque em "
                  "🔁 Tentar de novo.\n\nDetalhe: " + config.ocultar(erro)[:300])
+    if "invalid_grant" in str(erro):
+        texto = (f"❌ {o_que}: a autorização do YouTube (YT_REFRESH_TOKEN ou "
+                 "YT2_REFRESH_TOKEN) expirou ou foi revogada.\n\n"
+                 "1) No Google Cloud, deixe o app como \"Em produção\" (no modo Teste ele "
+                 "expira a cada 7 dias).\n2) No PC, rode py get_token.py.\n"
+                 "3) Atualize os segredos no GitHub (Settings → Secrets → Actions).\n"
+                 "Depois toque em 🔁 Tentar de novo.")
     markup = tg.botao_tentar(estado.salvar_pendente(tarefa)) if tarefa else None
     try:
         tg.enviar_texto(texto, markup=markup)
