@@ -1,0 +1,98 @@
+{
+  "tema": "E se a Terra caísse em um buraco negro do tamanho de uma moeda",
+  "titulo": "E se a Terra caísse em um buraco negro do tamanho de uma moeda?",
+  "descricao": "Exploração científica sobre o que aconteceria se um buraco negro primordial com a massa da Terra e o tamanho de uma moeda de um real aparecesse no centro do planeta.",
+  "fonte": "Artigos de astrofísica teórica da NASA e publicações da American Physical Society sobre gravidade e buracos negros",
+  "tags": [
+    "curiosidades",
+    "shorts",
+    "ciencia",
+    "espaco",
+    "astronomia"
+  ],
+  "estilo_voz": "deep, calm, mysterious, scientific tone, engaging pace",
+  "cenas": [
+    {
+      "narracao": "E se a Terra caísse em um buraco negro do tamanho de uma moeda?",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic view of a tiny glowing black hole on a coin, space background, highly detailed, realistic",
+      "busca": "black hole coin"
+    },
+    {
+      "narracao": "O impacto não destruiria o planeta de forma imediata como nos filmes de ficção científica.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical view of Planet Earth in space, peaceful and untouched, highly detailed NASA imagery",
+      "busca": "Planet Earth space"
+    },
+    {
+      "narracao": "Com uma densidade inimaginável, equivalente a esrever toda a massa terrestre em apenas dois centímetros, ele estaria localizado bem no coração do planeta.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical scientific diagram of immense density and gravitational force in a tiny point",
+      "busca": "black hole density scale"
+    },
+    {
+      "narracao": "Em poucos minutos, ele começaria a puxar o núcleo de ferro derretido da Terra em direção ao seu centro invisível.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cross section of Earth showing molten core and gravity pull, scientific visualization",
+      "busca": "Earth core molten"
+    },
+    {
+      "narracao": "Com o passar do tempo, a matéria interna seria consumida gradualmente conforme as leis da mecânica orbital e da acreção.",
+      "visual": "video",
+      "prompt_imagem": "Vertical cinematic shot of ocean waves from above, calm blue water",
+      "busca": "ocean waves aerial"
+    },
+    {
+      "narracao": "A gravidade extrema aumentaria gradualmente segundo as leis da física, sem causar tremores gigantescos na superfície logo no início.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical view of seismic waves abstract visualization, dark background",
+      "busca": "seismic wave abstract"
+    },
+    {
+      "narracao": "O processo de queda da matéria em direção ao centro ocorreria de forma contínua, puxando as camadas internas rumo à singularidade.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical view of Earth atmosphere fading into space, realistic CGI",
+      "busca": "Earth atmosphere space"
+    },
+    {
+      "narracao": "A crosta terrestre cederia completamente após um longo período de compressão contínua e esmagadora.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic view of tectonic plates shifting under extreme pressure",
+      "busca": "tectonic plates Earth"
+    },
+    {
+      "narracao": "Toda a matéria que compõe a Terra seria compactada em uma esfera microscópica e densa.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical abstract visualization of matter compressing into a singularity",
+      "busca": "singularity space"
+    },
+    {
+      "narracao": "O processo inteiro duraria de semanas a anos, segundo os cálculos da astrofísica moderna sobre taxas de acreção.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical minimalist hourglass ticking against a dark cosmic background",
+      "busca": "hourglass space stars"
+    },
+    {
+      "narracao": "No fim, restaria apenas a massa da Terra transformada em um buraco negro invisível e solitário.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical view of deep space with a subtle gravitational lensing effect",
+      "busca": "gravitational lensing space"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Buraco negro",
+    "Wikipédia (en): Black hole",
+    "Wikipédia (pt): Limite de Roche",
+    "Wikipédia (en): Roche limit",
+    "Wikipédia (pt): Acreção (astrofísica)",
+    "Wikipédia (en): Accretion (astrophysics)",
+    "What Is a Black Hole? Astronomy Guide for Students",
+    "Black Holes — Orbisica"
+  ],
+  "formato": "E SE...",
+  "creditos": [
+    "Event Horizon Telescope (CC BY 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAIB5GsruMc49mHkSyh6vR8AAVGMcuNR3AACXwxrG1J7YEVAwNlxrPFhkwEAAwIAA3cAAz0E"
+}
