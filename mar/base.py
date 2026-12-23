@@ -4,6 +4,7 @@ import json
 import os
 import re
 import time
+from datetime import datetime
 from pathlib import Path
 
 import config
@@ -36,6 +37,12 @@ def fila() -> list[dict]:
         return []
     feitos = {h["acervo_id"] for h in historico() if h.get("fila")}
     return [d for d in json.loads(FILA.read_text(encoding="utf-8")) if d["id"] not in feitos]
+
+
+def ja_saiu_hoje() -> bool:
+    """Alguém rodou à mão antes do agendamento (que o GitHub às vezes atrasa horas)."""
+    hoje = f"{datetime.now():%Y-%m-%d}"
+    return any(h.get("fila") and h["feito_em"].startswith(hoje) for h in historico())
 
 
 def registrar(item: dict) -> None:

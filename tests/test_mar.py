@@ -186,3 +186,24 @@ def test_fila_pula_o_que_ja_saiu(monkeypatch):
     monkeypatch.setattr(base, "historico", lambda: [{"acervo_id": itens[0]["id"], "fila": True},
                                                     {"acervo_id": itens[1]["id"]}])
     assert [d["id"] for d in base.fila()] == [d["id"] for d in itens[1:]]
+
+
+@pytest.mark.parametrize("evento, dia, roda", [("schedule", None, False), ("schedule", "2020-01-01", True),
+                                               ("workflow_dispatch", None, True)])
+def test_agendamento_nao_repete_o_dia(monkeypatch, evento, dia, roda):
+    from mar import main as m
+    dia = dia or f"{datetime.now():%Y-%m-%d}"
+    chamou = []
+
+    def login():
+        chamou.append(1)
+        raise RuntimeError("parou aqui")
+    monkeypatch.setattr(base, "historico", lambda: [{"acervo_id": "x", "fila": True, "feito_em": f"{dia} 10:00"}])
+    monkeypatch.setattr(base, "REFRESH_TOKEN", "t")
+    monkeypatch.setattr(m.config, "APROVACAO", True)
+    monkeypatch.setattr(m.tg, "avisar", lambda t: None)
+    monkeypatch.setattr(base, "conferir_login", login)
+    monkeypatch.setenv("GITHUB_EVENT_NAME", evento)
+    monkeypatch.setattr("sys.argv", ["mar.main"])
+    m.main()
+    assert bool(chamou) is roda
