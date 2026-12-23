@@ -442,11 +442,26 @@ def cmd_revisar() -> int:
                                     " num vídeo Creative Commons") + ". Pode levar uns 10 min.",
                                     markup=tg.teclado())
                     cmd_cortes(link)
+                elif texto.lower() in ("/metricas", "/métricas", tg.BOTAO_METRICAS.lower()):
+                    import metricas
+                    try:
+                        tg.enviar_texto(metricas.resumo(), markup=tg.teclado())
+                    except Exception as e:  # noqa: BLE001
+                        traceback.print_exc()
+                        erro = config.ocultar(e)
+                        if "insufficient" in erro.lower() or "403" in erro:
+                            erro = ("a chave do YouTube não tem a permissão de métricas, ou a "
+                                    "YouTube Analytics API não está ativada no Google Cloud. "
+                                    "Gere a chave de novo com o get_token.py atualizado.\n\n"
+                                    "Detalhe: " + erro[:300])
+                        tg.enviar_texto(f"❌ Não consegui pegar as métricas: {erro}",
+                                        markup=tg.teclado())
                 else:
                     tg.enviar_texto(
                         "Use os botões aqui embaixo:\n"
                         f"• {tg.BOTAO_NOVO}: gera um vídeo agora\n"
                         f"• {tg.BOTAO_CORTES}: procura um vídeo Creative Commons e faz cortes\n"
+                        f"• {tg.BOTAO_METRICAS}: resumo dos últimos 28 dias do canal\n"
                         "Nos vídeos, use ✅ pra postar e ✏️ pra pedir ajuste (responda a mensagem "
                         "'✏️ O que precisa melhorar').\n"
                         "Pra cortar um vídeo específico: /corte <link do YouTube>.",

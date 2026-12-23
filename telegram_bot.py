@@ -130,11 +130,12 @@ def enviar_foto(caminho: Path, legenda: str = "") -> dict:
 BOTAO_NOVO = "🎬 Novo vídeo"
 BOTAO_CORTES = "✂️ Cortes"
 BOTAO_AJUDA = "❓ Ajuda"
+BOTAO_METRICAS = "📊 Métricas"
 
 
 def teclado() -> dict:
     """Teclado fixo embaixo da caixa de mensagem com os comandos do robô."""
-    return {"keyboard": [[{"text": BOTAO_NOVO}, {"text": BOTAO_CORTES}], [{"text": BOTAO_AJUDA}]],
+    return {"keyboard": [[{"text": BOTAO_NOVO}, {"text": BOTAO_CORTES}], [{"text": BOTAO_METRICAS}, {"text": BOTAO_AJUDA}]],
             "resize_keyboard": True, "is_persistent": True}
 
 
