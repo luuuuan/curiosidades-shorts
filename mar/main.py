@@ -6,6 +6,7 @@
 """
 import argparse
 import json
+import os
 import sys
 import tempfile
 from datetime import datetime
@@ -54,6 +55,9 @@ def main() -> int:
     if postar and not (base.REFRESH_TOKEN and config.APROVACAO):
         print("Falta YT3_REFRESH_TOKEN ou o Telegram. Use --sem-postar para testar.")
         return 1
+    if postar and os.getenv("GITHUB_EVENT_NAME") == "schedule" and base.ja_saiu_hoje():
+        print("[main] o vídeo de hoje já saiu; o agendamento não faz outro")
+        return 0
     try:
         if postar:
             base.conferir_login()
