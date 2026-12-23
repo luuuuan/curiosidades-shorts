@@ -1,0 +1,92 @@
+{
+  "tema": "Velocidade da luz comparada ao raio da Terra",
+  "titulo": "A luz daria sete voltas na Terra num segundo",
+  "descricao": "A velocidade da luz é tão impressionante que um feixe conseguiria contornar a linha do equador da Terra cerca de sete vezes em apenas um único segundo.",
+  "fonte": "NASA Science / National Geographic",
+  "tags": [
+    "curiosidades",
+    "ciencia",
+    "espacio",
+    "fisica",
+    "shorts"
+  ],
+  "estilo_voz": "enthusiastic, fast-paced, curious and engaging",
+  "cenas": [
+    {
+      "narracao": "A luz cruza o mundo sete vezes em um segundo.",
+      "visual": "video",
+      "prompt_imagem": "Vertical cinematic view of Earth from space with a glowing light beam circling the globe",
+      "busca": "Earth from space"
+    },
+    {
+      "narracao": "Mas o número exato esconde uma escala absurda que desafia a nossa imaginação cotidiana.",
+      "visual": "imagem",
+      "prompt_imagem": "Abstract representation of light speed and cosmic scale in deep space",
+      "busca": "speed of light"
+    },
+    {
+      "narracao": "Em um único segundo, ela viaja exatamente duzentos e noventa e nove milhões, setecentos e noventa e dois mil, quatrocentos e cinquenta e oito metros.",
+      "visual": "video",
+      "prompt_imagem": "Cinematic shot of laser light moving through vacuum in deep space",
+      "busca": "laser beam space"
+    },
+    {
+      "narracao": "Para você ter uma ideia, a circunferência da Terra na linha do equador mede cerca de quarenta mil quilômetros.",
+      "visual": "imagem",
+      "prompt_imagem": "Equator line glowing around the globe seen from space",
+      "busca": "Earth equator from space"
+    },
+    {
+      "narracao": "Isso equivale a ir da Terra à Lua em pouco mais de um segundo e meio.",
+      "visual": "imagem",
+      "prompt_imagem": "Detailed vertical view of the Moon glowing brightly in the dark night sky",
+      "busca": "Moon orbit"
+    },
+    {
+      "narracao": "Para dar uma volta inteira no planeta, a luz gasta apenas o equivalente a um piscar de olhos.",
+      "visual": "video",
+      "prompt_imagem": "Fast rotation of planet Earth showing city lights blinking from orbit",
+      "busca": "Earth rotation night"
+    },
+    {
+      "narracao": "Nenhum objeto com massa no universo conhecido chega perto dessa velocidade cósmica insuperável.",
+      "visual": "imagem",
+      "prompt_imagem": "Futuristic particle accelerator glowing with intense blue energy lines",
+      "busca": "particle accelerator"
+    },
+    {
+      "narracao": "É o limite definitivo imposto pelas leis da física e da relatividade de Einstein.",
+      "visual": "video",
+      "prompt_imagem": "Deep space nebula glowing with vibrant colors and distant stars",
+      "busca": "deep space nebula"
+    },
+    {
+      "narracao": "Mesmo vindo da nossa estrela mais próxima, o Sol demora cerca de oito minutos e vinte segundos para nos enviar seus raios.",
+      "visual": "video",
+      "prompt_imagem": "Stunning closeup of the Sun surface with solar flares erupting",
+      "busca": "Sun surface flare"
+    },
+    {
+      "narracao": "Assim a luz governa absolutamente toda a nossa percepção e o limite da comunicação no cosmos.",
+      "visual": "imagem",
+      "prompt_imagem": "Stargazers silhouette looking up at the vast Milky Way galaxy at night",
+      "busca": "Milky Way night"
+    }
+  ],
+  "checado_google": 14,
+  "fontes_checagem": [
+    "Wikipédia (pt): Velocidade da luz",
+    "Wikipédia (en): Speed of light",
+    "Wikipédia (pt): Eratóstenes",
+    "Wikipédia (en): Earth's circumference",
+    "Wikipédia (pt): Hipótese do grande impacto",
+    "Wikipédia (en): Lunar distance",
+    "Wikipédia (pt): Luz solar",
+    "Wikipédia (en): Sunlight"
+  ],
+  "formato": "COMPARAÇÃO",
+  "creditos": [
+    "Gregory H. Revera (CC BY-SA 3.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAIB-GssOK5G_M6hXNk8wCpN-QNjwpjkAAK5DGsbUntgRfrM_Is1BnS6AQADAgADdwADPQQ"
+}
