@@ -1,0 +1,107 @@
+{
+  "tema": "A origem do micro-ondas",
+  "titulo": "A origem bizarra do forno micro-ondas",
+  "descricao": "O forno micro-ondas foi inventado por acidente após um engenheiro notar que uma barra de chocolate derreteu no seu bolso. A tecnologia veio de radares militares da Segunda Guerra Mundial.",
+  "fonte": "Smithsonian Magazine, artigo 'How the Microwave Oven Was Invented by Accident' (2013)",
+  "tags": [
+    "curiosidades",
+    "historia",
+    "tecnologia",
+    "invenções",
+    "shorts"
+  ],
+  "estilo_voz": "Curious, fast-paced, enthusiastic, and informative",
+  "cenas": [
+    {
+      "narracao": "O forno micro-ondas surgiu após um engenheiro notar chocolate derretendo no bolso.",
+      "visual": "imagem",
+      "prompt_imagem": "A vintage 1940s candy bar melting inside a wool suit pocket",
+      "busca": "melted chocolate bar"
+    },
+    {
+      "narracao": "Mas essa descoberta acidental esconde uma história muito mais técnica e interessante.",
+      "visual": "imagem",
+      "prompt_imagem": "Close up of an old magnetron vacuum tube from the 1940s",
+      "busca": "vintage magnetron"
+    },
+    {
+      "narracao": "Percy Spencer trabalhava na Raytheon, desenvolvendo radares avançados para a Segunda Guerra.",
+      "visual": "imagem",
+      "prompt_imagem": "Engineer Percy Spencer standing near a World War II radar equipment",
+      "busca": "1940s radar engineer"
+    },
+    {
+      "narracao": "Ele estava testando um magnetron, a peça que gera as ondas eletromagnéticas.",
+      "visual": "video",
+      "prompt_imagem": "A magnetron emitting electromagnetic waves diagram visualization",
+      "busca": "electromagnetic waves diagram"
+    },
+    {
+      "narracao": "Ao chegar perto do equipamento, sentiu algo estranho acontecendo na sua calça.",
+      "visual": "imagem",
+      "prompt_imagem": "Surprised engineer looking down at his pocket in a laboratory",
+      "busca": "surprised scientist laboratory"
+    },
+    {
+      "narracao": "Sua barra de chocolate favorita tinha virado um líquido pegajoso e quente.",
+      "visual": "imagem",
+      "prompt_imagem": "Melting chocolate bar on a metal surface, macro photography",
+      "busca": "melted chocolate"
+    },
+    {
+      "narracao": "Intrigado, ele decidiu testar o efeito com grãos de milho crus.",
+      "visual": "video",
+      "prompt_imagem": "Unpopped corn kernels being placed near radar equipment in a lab",
+      "busca": "popcorn kernels"
+    },
+    {
+      "narracao": "Para sua surpresa, os grãos estouraram rapidamente, virando pipoca na sua frente.",
+      "visual": "video",
+      "prompt_imagem": "Popcorn popping in a bowl, fast motion",
+      "busca": "popcorn popping"
+    },
+    {
+      "narracao": "O magnetron emitia radiação de alta frequência que agitava as moléculas internas.",
+      "visual": "video",
+      "prompt_imagem": "Animated water molecules vibrating rapidly inside a food container",
+      "busca": "molecules vibrating"
+    },
+    {
+      "narracao": "Essa agitação gera atrito, que por sua vez cria o calor intenso.",
+      "visual": "imagem",
+      "prompt_imagem": "Diagram showing molecular friction creating heat energy",
+      "busca": "molecular heat friction"
+    },
+    {
+      "narracao": "A patente foi registrada em mil novecentos e quarenta e cinco, mudando tudo.",
+      "visual": "imagem",
+      "prompt_imagem": "An original 1945 patent document for a microwave cooking device",
+      "busca": "vintage patent document"
+    },
+    {
+      "narracao": "O primeiro forno pesava quase trezentos quilos e media quase dois metros.",
+      "visual": "imagem",
+      "prompt_imagem": "A massive, room-sized industrial microwave oven from the 1940s",
+      "busca": "first microwave oven"
+    },
+    {
+      "narracao": "O que era um radar de guerra hoje aquece seu lanche diário.",
+      "visual": "video",
+      "prompt_imagem": "Modern kitchen microwave oven door open with food inside",
+      "busca": "modern microwave"
+    }
+  ],
+  "checado_google": 13,
+  "fontes_checagem": [
+    "Wikipédia (pt): Percy Spencer",
+    "Wikipédia (en): Percy Spencer",
+    "Wikipédia (pt): Raytheon",
+    "Wikipédia (en): Raytheon",
+    "Wikipédia (pt): Magnétron",
+    "Wikipédia (en): Cavity magnetron",
+    "Wikipédia (en): Microwave oven",
+    "Percy Spencer (1894–1970) · geboren.am"
+  ],
+  "formato": "ORIGEM",
+  "capa_file_id": "AgACAgEAAxkDAAIB8Gsr3h_ILPxGJrLiAS5eBobRZzkjAAJ5DGsbUntgRUtTxjNe9cyUAQADAgADdwADPQQ"
+}
