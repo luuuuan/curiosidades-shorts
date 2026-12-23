@@ -15,6 +15,9 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
+    # métricas de verdade (retenção, tempo assistido, de onde vêm as views).
+    # Precisa ativar a "YouTube Analytics API" no mesmo projeto do Google Cloud.
+    "https://www.googleapis.com/auth/yt-analytics.readonly",
 ]
 
 flow = InstalledAppFlow.from_client_secrets_file("client_secret.json", SCOPES)
