@@ -8,9 +8,19 @@
    Para o segundo canal (cortes), rode de novo, escolha o outro canal e salve
    o token como YT2_REFRESH_TOKEN.
 """
+import glob
 import json
+import sys
 
 from google_auth_oauthlib.flow import InstalledAppFlow
+
+# aceita qualquer nome que comece com client_secret (ex.: client_secret_curiosidade.json)
+arquivos = sorted(glob.glob("client_secret*.json"))
+if not arquivos:
+    sys.exit("Não achei o client_secret*.json nesta pasta. Baixe no Google Cloud e coloque aqui.")
+if len(arquivos) > 1:
+    print(f"Achei {len(arquivos)} arquivos; usando {arquivos[0]}: {', '.join(arquivos)}")
+ARQUIVO = arquivos[0]
 
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
@@ -20,10 +30,10 @@ SCOPES = [
     "https://www.googleapis.com/auth/yt-analytics.readonly",
 ]
 
-flow = InstalledAppFlow.from_client_secrets_file("client_secret.json", SCOPES)
+flow = InstalledAppFlow.from_client_secrets_file(ARQUIVO, SCOPES)
 creds = flow.run_local_server(port=0, access_type="offline", prompt="consent")
 
-with open("client_secret.json") as f:
+with open(ARQUIVO) as f:
     dados = json.load(f)
     dados = dados.get("installed") or dados.get("web")
 
