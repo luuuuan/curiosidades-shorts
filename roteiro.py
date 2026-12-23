@@ -29,6 +29,9 @@ Regras:
   Antártida), nunca 'um animal', 'um predador', 'um objeto' escondendo o tema. Prefira a
   afirmação concreta e visual ('O coração da baleia azul tem o tamanho de um carro.') ou a
   pergunta 'E se...' com o assunto dentro.
+- ANIMAIS E NATUREZA: o gancho NÃO pode soar como documentário ('A baleia azul é o maior
+  animal...'). Comece pelo detalhe mais absurdo, com uma imagem que dá para ver na cabeça e
+  um choque ou conflito ('Esse coração é tão grande que uma criança nadaria dentro dele.').
 - CENA 2: segura quem passou do gancho. Abra uma dúvida ou uma virada ('Mas o motivo é ainda
   mais estranho.', 'E não é exagero:') e só responda nas cenas seguintes.
 - Cada cena seguinte traz uma informação nova que aumenta a curiosidade; nada de repetir.
@@ -94,12 +97,17 @@ FORMATOS = [
     "'colapso total' ou 'caos imediato'.",
     "ORIGEM: de onde veio algo do dia a dia (palavra, objeto, costume) — história verificada.",
     "COMPARAÇÃO: dois números ou tamanhos reais comparados de um jeito visual e surpreendente.",
+    "HISTÓRIA BIZARRA: um episódio REAL e verificado do passado contado como história, com "
+    "começo, meio e fim: onde e quando foi, quem estava envolvido, o que deu errado ou ficou "
+    "estranho e como terminou. Gancho no estilo 'O dia em que...'.",
 ]
 
-# Pesos pelo desempenho dos 27 primeiros vídeos do canal (views médias: E SE 575, COMPARAÇÃO 495,
-# ORIGEM 344, FATO ÚNICO 183, 3 FATOS 158, MITO OU VERDADE 138). Amostra pequena: por isso os
-# pesos são suaves e nenhum formato some. Mesma ordem da lista FORMATOS.
-PESOS_FORMATOS = [1, 1, 1, 3, 2, 3]
+# Pesos pelo desempenho do canal. Views médias dos 27 primeiros vídeos: E SE 575,
+# COMPARAÇÃO 495, ORIGEM 344, FATO ÚNICO 183, 3 FATOS 158, MITO OU VERDADE 138.
+# Retenção (YouTube Analytics, 28 dias até 23/12/2026): história do talher 80% de 1:11,
+# 'Terra gira mais rápido que o som' 140% (loop), E SE 53%, fatos de animais 35%.
+# Amostra pequena: pesos suaves, nenhum formato some. Mesma ordem da lista FORMATOS.
+PESOS_FORMATOS = [1, 1, 1, 3, 3, 3, 3]
 
 
 def _sortear_formato(excluir: str | None = None) -> str:
