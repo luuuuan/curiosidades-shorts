@@ -1,0 +1,81 @@
+{
+  "tema": "A maior erupção vulcânica da história moderna",
+  "titulo": "A erupção do Krakatoa foi ouvida a milhares de quilômetros",
+  "descricao": "Em 1883, a explosão do vulcão Krakatoa na Indonésia foi o som mais alto já registrado na história da Terra, liberando uma energia equivalente a milhares de bombas atômicas e sendo ouvido a quase cinco mil quilômetros de distância.",
+  "fonte": "Registros históricos da erupção de 1883, Royal Society de Londres",
+  "tags": [
+    "curiosidades",
+    "shorts",
+    "historia",
+    "ciencia",
+    "vulcão"
+  ],
+  "estilo_voz": "dramatic, fast-paced, serious tone, strong emphasis on the shocking scale",
+  "cenas": [
+    {
+      "narracao": "O som mais alto da história da Terra aconteceu em mil oitocentos e oitenta e três.",
+      "visual": "imagem",
+      "prompt_imagem": "Dramatic historical painting of a massive volcanic eruption with dark smoke and glowing lava, vertical",
+      "busca": "Krakatoa volcano eruption"
+    },
+    {
+      "narracao": "Mas o estrondo foi tão absurdo que desafiou completamente a física e a nossa compreensão.",
+      "visual": "imagem",
+      "prompt_imagem": "Vintage map of the Indian Ocean showing distant islands, 19th century style, vertical",
+      "busca": "19th century map"
+    },
+    {
+      "narracao": "A explosão catastrófica do vulcão Krakatoa, na Indonésia, simplesmente apagou dois terços da ilha inteira do mapa.",
+      "visual": "imagem",
+      "prompt_imagem": "Remnants of a destroyed volcanic island in the ocean, dramatic lighting, vertical",
+      "busca": "Krakatoa island aftermath"
+    },
+    {
+      "narracao": "Para se ter uma ideia da magnitude, a energia liberada foi equivalente a mais de duzentas bombas de Hiroshima.",
+      "visual": "imagem",
+      "prompt_imagem": "Massive explosion plume rising into the dark sky, scientific visualization, vertical",
+      "busca": "volcanic explosion scale"
+    },
+    {
+      "narracao": "O barulho ensurdecedor foi ouvido com clareza a quase cinco mil quilômetros de distância.",
+      "visual": "imagem",
+      "prompt_imagem": "People in a 19th century colonial town reacting in shock and covering their ears, vertical",
+      "busca": "19th century town people"
+    },
+    {
+      "narracao": "Na distante ilha de Rodrigues, moradores ouviram o estrondo e pensaram que se tratava de uma batalha naval com tiros de canhão.",
+      "visual": "imagem",
+      "prompt_imagem": "Old historical cannon from the nineteenth century pointing towards the sea, vertical",
+      "busca": "19th century cannon"
+    },
+    {
+      "narracao": "A pressão atmosférica gerada foi tão colossal que barômetros registraram o impacto.",
+      "visual": "imagem",
+      "prompt_imagem": "Antique barometer instrument on a wooden table, 19th century scientific equipment, vertical",
+      "busca": "antique barometer"
+    },
+    {
+      "narracao": "As ondas de choque atmosféricas geradas pela explosão deram sete voltas ao redor do planeta inteiro.",
+      "visual": "imagem",
+      "prompt_imagem": "Earth globe seen from space with faint glowing shockwaves around the atmosphere, vertical",
+      "busca": "Earth globe space"
+    },
+    {
+      "narracao": "Até hoje, em toda a história documentada, nenhum outro evento natural chegou perto desse barulho monstruoso.",
+      "visual": "imagem",
+      "prompt_imagem": "Giant dark ash cloud rising into the stratosphere from a volcanic crater, vertical",
+      "busca": "volcanic ash cloud"
+    }
+  ],
+  "checado_google": 6,
+  "fontes_checagem": [
+    "Wikipédia (pt): Erupção do Krakatoa em 1883",
+    "Wikipédia (en): 1883 eruption of Krakatoa",
+    "1883 eruption of Krakatoa",
+    "Sage Reference - Encyclopedia of Disaster Relief - Krakatoa Eruption (1883)",
+    "Krakatoa's 1883 eruption was so loud it circled the planet",
+    "Krakatoa 1883: The Loudest Sound in History"
+  ],
+  "formato": "HISTÓRIA BIZARRA",
+  "capa_file_id": "AgACAgEAAxkDAAIB_WstiawrkCpsmgnZULh0x1aTlenhAAIvDWsbUntoReFTpk8kPD2kAQADAgADdwADPQQ"
+}
