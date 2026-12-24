@@ -1,0 +1,92 @@
+{
+  "tema": "A origem do primeiro relógio de sol portátil",
+  "titulo": "O relógio de bolso romano de dois mil anos",
+  "descricao": "Um pequeno objeto de bronze em formato de presunto funcionava como um relógio solar portátil na Roma Antiga.",
+  "fonte": "Wikipédia (pt/en) / De Architectura - Vitrúvio",
+  "tags": [
+    "curiosidades",
+    "shorts",
+    "historia",
+    "roma",
+    "arqueologia"
+  ],
+  "estilo_voz": "Enthusiastic, mysterious, and engaging pace for a historical discovery.",
+  "cenas": [
+    {
+      "narracao": "O dia em que os romanos inventaram um relógio em formato de presunto.",
+      "visual": "imagem",
+      "prompt_imagem": "Roman bronze portable sundial shaped like a ham artifact, museum lighting, highly detailed",
+      "busca": "Roman sundial ham"
+    },
+    {
+      "narracao": "Durante o Império Romano, artesãos criavam dispositivos práticos para medir o tempo.",
+      "visual": "imagem",
+      "prompt_imagem": "Archaeologists excavating carefully in an ancient site, dirt and tools, realistic",
+      "busca": "archaeological excavation site"
+    },
+    {
+      "narracao": "Eles encontraram um pedaço de bronze de doze centímetros, enterrado há quase dois mil anos.",
+      "visual": "imagem",
+      "prompt_imagem": "Old green bronze artifact covered in patina, ruler for scale nearby, dark background",
+      "busca": "ancient bronze artifact"
+    },
+    {
+      "narracao": "Para a surpresa de todos, o metal tinha o exato formato de um presunto curado, iguaria da época.",
+      "visual": "imagem",
+      "prompt_imagem": "Detailed close up of an antique cured ham carved in metal, museum display",
+      "busca": "metal ham sculpture"
+    },
+    {
+      "narracao": "O design não era apenas estético: o artefato usava o ângulo do sol para projetar a sombra horária.",
+      "visual": "imagem",
+      "prompt_imagem": "Bronze ham artifact showing the tail hook mechanism, clear details",
+      "busca": "bronze ham artifact"
+    },
+    {
+      "narracao": "As marcações gravadas na carne de metal serviam como um calendário solar portátil e ajustável.",
+      "visual": "imagem",
+      "prompt_imagem": "Roman numerals and hour lines engraved on old bronze surface, macro photography",
+      "busca": "ancient roman numbers"
+    },
+    {
+      "narracao": "Viajantes romanos usavam a sombra do sol para calcular as horas enquanto caminhavam pelo império.",
+      "visual": "imagem",
+      "prompt_imagem": "Roman traveler walking on an old stone road with sunlight casting shadows, historical",
+      "busca": "Roman road traveler"
+    },
+    {
+      "narracao": "Era um acessório de luxo fascinante, que misturava utilidade com um humor surpreendente.",
+      "visual": "imagem",
+      "prompt_imagem": "Rich Roman patrician holding a small luxury item, ancient interior, dramatic lighting",
+      "busca": "Roman patrician luxury"
+    },
+    {
+      "narracao": "Hoje, relógios de sol romanos antigos são preservados em acervos e coleções de história.",
+      "visual": "imagem",
+      "prompt_imagem": "Salzburg Museum interior showcasing ancient artifacts in glass cases, professional exhibition",
+      "busca": "Salzburg Museum interior"
+    },
+    {
+      "narracao": "Fica a prova de que a engenharia romana, capaz de transformar um presunto em tecnologia, não tinha limites.",
+      "visual": "imagem",
+      "prompt_imagem": "Colosseum Rome exterior at sunset, epic cinematic establishing shot",
+      "busca": "Colosseum Rome"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Relógio de sol",
+    "Wikipédia (en): History of sundials",
+    "Wikipédia (pt): Salzburgo",
+    "Wikipédia (en): Salzburg",
+    "Wikipédia (pt): Museu de Salzburgo",
+    "Wikipédia (en): Salzburg Museum",
+    "Roman Sundial",
+    "The sundial of Marcus Novius Tubula - World Archaeology"
+  ],
+  "formato": "HISTÓRIA BIZARRA",
+  "creditos": [
+    "Diliff (CC BY-SA 2.5), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAIB-mstMH64Ln2C91vwAjBlooXHsOT4AALLDGsbUntoRTOZeC0juZ4_AQADAgADdwADPQQ"
+}
