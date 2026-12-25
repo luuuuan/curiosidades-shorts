@@ -1,0 +1,100 @@
+{
+  "tema": "O meteorito que atingiu uma mulher em 1954",
+  "titulo": "O dia em que um meteorito caiu na sala de Ann Hodges",
+  "descricao": "Em 1954, um meteorito de quatro quilos atravessou o telhado de uma casa no Alabama e atingiu Ann Hodges enquanto ela dormia no sofá, tornando-a a única pessoa conhecida na história a ser atingida por uma rocha espacial.",
+  "fonte": "National Geographic e Arquivos do Alabama (1954)",
+  "tags": [
+    "shorts",
+    "curiosidades",
+    "ciencia",
+    "astronomia",
+    "historia"
+  ],
+  "estilo_voz": "Mysterious, engaging, and dramatic tone, pacing steady and intriguing",
+  "cenas": [
+    {
+      "narracao": "O dia em que um meteorito caiu direto na sala de uma mulher.",
+      "visual": "imagem",
+      "prompt_imagem": "Vintage 1950s American living room interior, cinematic lighting, moody atmosphere",
+      "busca": "1950s living room"
+    },
+    {
+      "narracao": "Mas o que aconteceu em seguida desafia qualquer lógica estatística e surpreendeu cientistas do mundo todo.",
+      "visual": "imagem",
+      "prompt_imagem": "Dark starry night sky with a bright shooting star streak, realistic space art",
+      "busca": "meteor shower night"
+    },
+    {
+      "narracao": "Em trinta de novembro de mil novecentos e cinquenta e quatro, em uma pacata cidade no Alabama.",
+      "visual": "imagem",
+      "prompt_imagem": "Historic black and white photo style of a small American town in the 1950s",
+      "busca": "Alabama 1950s town"
+    },
+    {
+      "narracao": "Ann Hodges tirava um cochilo no sofá da sua sala de estar em uma tarde tranquila.",
+      "visual": "imagem",
+      "prompt_imagem": "A vintage 1950s sofa in a modest living room, warm afternoon light",
+      "busca": "vintage sofa"
+    },
+    {
+      "narracao": "De repente, rasgando a atmosfera a alta velocidade, uma rocha espacial de quatro quilos despencou do céu.",
+      "visual": "imagem",
+      "prompt_imagem": "A dark rocky meteorite fragment glowing slightly, studio lighting, detailed texture",
+      "busca": "meteorite rock"
+    },
+    {
+      "narracao": "O objeto cruzou o telhado de amianto, bateu no rádio da sala e ricocheteou.",
+      "visual": "imagem",
+      "prompt_imagem": "A vintage 1950s wooden radio on a table, realistic historical object",
+      "busca": "vintage radio"
+    },
+    {
+      "narracao": "Atingindo diretamente o quadril de Ann enquanto ela dormia profundamente.",
+      "visual": "imagem",
+      "prompt_imagem": "Dramatic silhouette of a person resting on a sofa, soft cinematic shadows",
+      "busca": "resting on sofa"
+    },
+    {
+      "narracao": "Ela acordou atordoada, coberta de poeira, carregando um enorme hematoma roxo.",
+      "visual": "imagem",
+      "prompt_imagem": "Dust particles floating in a sunbeam inside an old room, cinematic shot",
+      "busca": "dust motes light"
+    },
+    {
+      "narracao": "A maioria dos meteoroides se desintegra completamente na atmosfera antes de atingir o solo.",
+      "visual": "imagem",
+      "prompt_imagem": "Close up of mathematical formulas and cosmic calculations on an old chalkboard",
+      "busca": "math formulas chalkboard"
+    },
+    {
+      "narracao": "Ela virou o único ser humano oficialmente registrado a sobreviver a um impacto direto de um meteorito.",
+      "visual": "imagem",
+      "prompt_imagem": "Newspaper clipping style graphic from the 1950s, historical document aesthetic",
+      "busca": "vintage newspaper"
+    },
+    {
+      "narracao": "Hoje, o famoso fragmento da rocha continua em exibição em um museu no Alabama.",
+      "visual": "imagem",
+      "prompt_imagem": "Open sky with dramatic clouds, epic scale, cinematic nature photography",
+      "busca": "dramatic sky clouds"
+    }
+  ],
+  "checado_google": 9,
+  "fontes_checagem": [
+    "Wikipédia (pt): Ann Hodges",
+    "Wikipédia (en): Sylacauga (meteorite)",
+    "Wikipédia (pt): Meteorito",
+    "Ann Hodges",
+    "Ann Hodges",
+    "Meteoritical Bulletin: Entry for Sylacauga",
+    "In 1954, a grapefruit-sized meteorite crashed through a roof in Sylacauga, Alabama, and struck Ann Hodges as she napped on her couch - The Watchers",
+    "Meteorites That Hit Buildings, Cars & People - FossilEra.com"
+  ],
+  "formato": "HISTÓRIA BIZARRA",
+  "creditos": [
+    "Tim Sheerman-Chase (CC BY 2.0), via Wikimedia Commons",
+    "ESO/P. Horalek (CC BY 4.0), via Wikimedia Commons",
+    "Carlos Ebert from São Paulo, BrazilGRU (CC BY 2.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAIB_2sugBu7pkUSpDgDetGtjWykVO5JAAKvDWsbTFxwRYZimUDZQuskAQADAgADdwADPQQ"
+}
