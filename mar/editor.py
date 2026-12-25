@@ -13,6 +13,7 @@ from mar.base import NOME, Reprovado, perguntar_com_imagens
 from video import _rodar, _tempo_ass, duracao, gerar_legenda, tempos_das_cenas
 
 L, A, FPS = 1080, 1920, 30
+ICONE = Path(__file__).with_name("icone.png")
 PASSO = 2       # segundos entre os quadros mostrados ao Gemini
 POR_FOLHA = 20  # quadros por folha (4 colunas x 5 linhas)
 
@@ -201,20 +202,25 @@ def _recorte(c: dict, larg: int, alt: int) -> str:
 
 
 def fazer_capa(video: Path, quadro: dict, texto: str, pasta: Path) -> Path:
-    """Miniatura: o bicho limpo em cima e o texto de abertura, bem grande, embaixo dele."""
+    """Miniatura: o bicho em cima, o texto embaixo dele e o ícone do canal centralizado.
+    Tudo fica longe do rodapé, que o TikTok corta na grade do perfil."""
     linhas = textwrap.wrap(texto.upper(), 11, break_long_words=False)[:3]
-    letra = int(min(190, (L - 120) / (max(map(len, linhas)) * .76)))
-    filtros = [_recorte(quadro, *tamanho(video)), "eq=gamma=1.6:contrast=1.15:saturation=1.3",
-               "unsharp=5:5:0.8"]
+    letra = int(min(170, (L - 120) / (max(map(len, linhas)) * .76), 330 / (len(linhas) * 1.12)))
+    # sobe a imagem para o texto não cobrir o bicho; a faixa que sobra embaixo é espelhada
+    sobe = int(quadro.get("sobe", 160))
+    filtros = [_recorte(quadro, *tamanho(video)), f"crop={L}:{A - sobe}:0:{sobe}", f"pad={L}:{A}",
+               f"fillborders=bottom={sobe}:mode=mirror",
+               f"eq=gamma={float(quadro.get('gama', 1.6))}:contrast=1.15:saturation=1.3", "unsharp=5:5:0.8"]
     for i, linha in enumerate(linhas):
         arquivo = pasta / f"capa_{i}.txt"
         arquivo.write_text(linha, encoding="utf-8")
         cor = "0xFFE500" if i == len(linhas) - 1 else "white"
         filtros.append(f"drawtext=fontfile={FONTE}:textfile={arquivo}:fontsize={letra}:fontcolor={cor}:"
-                       f"borderw=14:bordercolor=black:x=(w-text_w)/2:y={1270 + i * int(letra * 1.12)}")
+                       f"borderw=14:bordercolor=black:x=(w-text_w)/2:y={1115 + i * int(letra * 1.12)}")
     capa = pasta / "capa.jpg"
-    _rodar(["ffmpeg", "-y", "-ss", f"{quadro['inicio']:.2f}", "-i", str(video), "-frames:v", "1",
-            "-vf", ",".join(filtros), "-q:v", "2", str(capa)])
+    _rodar(["ffmpeg", "-y", "-ss", f"{quadro['inicio']:.2f}", "-i", str(video), "-i", str(ICONE),
+            "-filter_complex", f"[0:v]{','.join(filtros)}[f];[f][1:v]overlay=(W-w)/2:1480[v]",
+            "-map", "[v]", "-frames:v", "1", "-q:v", "2", str(capa)])
     return capa
 
 
@@ -315,13 +321,15 @@ def editar(video: dict, roteiro: dict, pasta: Path, escolhas: dict | None = None
     # termina logo depois da última palavra: o fim emenda no começo
     duracoes[-1] = max(palavras[-1][2] + .15 - sum(duracoes[:-1]), .8)
     total = duracao(original)
+    da_fila = bool(escolhas)
     escolhas = escolhas or escolher_cortes(
         original, f"{video['titulo']}. {video['descricao'][:300]}", roteiro["frases"], duracoes, pasta)
     cortes = conferir_cortes(escolhas["cortes"], duracoes, total)
     # sem quadro próprio pra capa, usa o meio da cena de abertura
     quadro = escolhas.get("capa") or {**cortes[0], "inicio": cortes[0]["inicio"] + duracoes[0] / 2}
-    quadro["zoom"] = min(float(quadro.get("zoom", 1)), 1.3)  # bicho inteiro na miniatura
-    capa = fazer_capa(original, conferir_cortes([quadro], [.1], total)[0], roteiro["tela"], pasta)
+    if not da_fila:  # escolha do Gemini: garante o bicho inteiro na miniatura
+        quadro = {**conferir_cortes([quadro], [.1], total)[0], "zoom": min(float(quadro.get("zoom", 1)), 1.3)}
+    capa = fazer_capa(original, quadro, roteiro["tela"], pasta)
     legenda = gerar_legenda(palavras, pasta / "legenda.ass", margem=430)
     _fixos(legenda, roteiro, sum(duracoes), min(duracoes[0] + .3, 3))
     pronto = montar(original, cortes, duracoes, voz, legenda, pasta, sum(map(ord, video["id"])))

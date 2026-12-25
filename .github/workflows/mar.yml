@@ -14,6 +14,10 @@ on:
         description: "Só fazer o vídeo, sem postar (baixe em Artifacts)"
         type: boolean
         default: false
+      so_capas:
+        description: "Só trocar as capas dos vídeos que já subiram (não posta nada)"
+        type: boolean
+        default: false
       privado:
         description: "Subir como privado, para eu conferir antes"
         type: boolean
@@ -82,7 +86,9 @@ jobs:
           MAR_HORA: ${{ vars.MAR_HORA }}
           MAR_PRIVADO: ${{ inputs.privado && '1' || vars.MAR_PRIVADO }}
           SEM_POSTAR: ${{ inputs.sem_postar && '--sem-postar' || '' }}
-        run: python -m mar.main $SEM_POSTAR
+          MODULO: ${{ inputs.so_capas && 'mar.capas' || 'mar.main' }}
+        run: |
+          if [ "$MODULO" = "mar.capas" ]; then python -m mar.capas; else python -m mar.main $SEM_POSTAR; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

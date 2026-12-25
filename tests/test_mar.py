@@ -214,3 +214,9 @@ def test_reserva_nao_repete_nem_com_a_fila_vazia(monkeypatch):
     monkeypatch.setattr(base, "historico", lambda: [{"acervo_id": "x", "fila": False,
                                                      "feito_em": f"{datetime.now():%Y-%m-%d} 10:00"}])
     assert base.ja_saiu_hoje()
+
+
+def test_capa_usa_o_enquadramento_da_fila():
+    # zoom acima do limite do Gemini é escolha conferida à mão e não pode ser cortado
+    olho = next(d for d in _fila() if d["id"] == "cusk-eel-3")["capa"]
+    assert olho["zoom"] > 1.8 and editor.ICONE.exists()
