@@ -207,3 +207,10 @@ def test_agendamento_nao_repete_o_dia(monkeypatch, evento, dia, roda):
     monkeypatch.setattr("sys.argv", ["mar.main"])
     m.main()
     assert bool(chamou) is roda
+
+
+def test_reserva_nao_repete_nem_com_a_fila_vazia(monkeypatch):
+    # vídeo escrito pelo Gemini (fila=False) também conta como o vídeo do dia
+    monkeypatch.setattr(base, "historico", lambda: [{"acervo_id": "x", "fila": False,
+                                                     "feito_em": f"{datetime.now():%Y-%m-%d} 10:00"}])
+    assert base.ja_saiu_hoje()
