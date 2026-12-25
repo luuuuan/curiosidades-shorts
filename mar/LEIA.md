@@ -1,6 +1,6 @@
 # Lá no Fundo: agentes do canal de fundo do mar
 
-Segunda, quarta e sexta, às 12h17, o workflow **Fundo do mar** faz um vídeo sozinho:
+Segunda, quarta e sexta, pela manhã (6h43, com reservas às 9h23 e 12h17), o workflow **Fundo do mar** faz um vídeo sozinho:
 
 1. `pesquisador.py` escolhe um vídeo do acervo da NOAA e escreve o roteiro só com fatos do texto original.
 2. `editor.py` escolhe as cenas e monta o vídeo e a capa.

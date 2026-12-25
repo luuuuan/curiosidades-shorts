@@ -42,7 +42,7 @@ def fila() -> list[dict]:
 def ja_saiu_hoje() -> bool:
     """Alguém rodou à mão antes do agendamento (que o GitHub às vezes atrasa horas)."""
     hoje = f"{datetime.now():%Y-%m-%d}"
-    return any(h.get("fila") and h["feito_em"].startswith(hoje) for h in historico())
+    return any(h["feito_em"].startswith(hoje) for h in historico())
 
 
 def registrar(item: dict) -> None:
