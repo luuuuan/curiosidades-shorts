@@ -1,0 +1,93 @@
+{
+  "tema": "O Sol é branco",
+  "titulo": "O Sol não é amarelo!",
+  "descricao": "Muitas pessoas acreditam que o Sol é amarelo ou laranja, mas na verdade a nossa estrela emite luz branca pura. A cor amarelada que vemos da Terra é apenas um efeito da nossa atmosfera.",
+  "fonte": "NASA Solar Physics, artigo oficial sobre o espectro de luz solar",
+  "tags": [
+    "shorts",
+    "curiosidades",
+    "ciencia",
+    "espastem",
+    "sol"
+  ],
+  "estilo_voz": "enthusiastic, fast-paced, curious and engaging",
+  "cenas": [
+    {
+      "narracao": "Mito ou verdade: o Sol é amarelo?",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical cinematic image of the Sun shining in space, showing solar flares, highly detailed, no text",
+      "busca": "Sun space NASA"
+    },
+    {
+      "narracao": "E a resposta definitiva que a ciência nos dá é: mito total.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical cinematic image of bright white light spectrum in space, no text",
+      "busca": "white light space"
+    },
+    {
+      "narracao": "A nossa estrela parece branca no espaço porque emite em todas as cores visíveis, com pico no verde-amarelo.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical cinematic image of the pure white Sun viewed from outer space, no text",
+      "busca": "Sun outer space"
+    },
+    {
+      "narracao": "Mas se ele é branco, por que nós vemos ele amarelo ou até alaranjado aqui da superfície?",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical cinematic image of planet Earth atmosphere scattering sunlight, no text",
+      "busca": "Earth atmosphere sunset"
+    },
+    {
+      "narracao": "A culpa de tudo isso é da atmosfera da Terra, nossa camada de ar protetora.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical cinematic image of blue sky with clouds and sunlight beams, no text",
+      "busca": "blue sky sunlight"
+    },
+    {
+      "narracao": "Ela funciona como um filtro natural que espalha as cores de menor comprimento de onda, como o azul.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical cinematic image of light scattering physics prism effect, no text",
+      "busca": "light scattering physics"
+    },
+    {
+      "narracao": "Esse fenômeno físico, chamado de espalhamento de Rayleigh, deixa passar mais o tom amarelado até os nossos olhos.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical cinematic image of golden hour sunlight filtering through air, no text",
+      "busca": "golden hour sun"
+    },
+    {
+      "narracao": "Se você perguntar para qualquer astronauta, eles confirmam: lá de cima, no vácuo do espaço, eles veem o Sol perfeitamente branco.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical cinematic image of astronaut looking at white sun from space station, no text",
+      "busca": "astronaut space view"
+    },
+    {
+      "narracao": "Lá em cima, a cerca de quatrocentos quilômetros de altitude na Estação Espacial Internacional, não existe essa interferência gasosa.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical cinematic image of ISS orbiting Earth with bright white sun, no text",
+      "busca": "ISS Earth orbit"
+    },
+    {
+      "narracao": "Portanto, o amarelado que você vê todos os dias não passa de uma ilusão de ótica gigante do nosso próprio planeta.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical cinematic image of Earth globe glowing in the dark void of space, no text",
+      "busca": "Earth from space"
+    }
+  ],
+  "checado_google": 11,
+  "fontes_checagem": [
+    "Wikipédia (pt): Sol",
+    "Wikipédia (pt): Dispersão de Rayleigh",
+    "Wikipédia (en): Rayleigh scattering",
+    "Wikipédia (pt): Estação Espacial Internacional",
+    "Wikipédia (en): International Space Station",
+    "What Is Color Of The Sun Explained Scientifically And Culturally",
+    "What Color Is the Sun? Hint: Not Yellow",
+    "Rayleigh Scattering: Why Short Wavelengths Scatter"
+  ],
+  "formato": "MITO OU VERDADE",
+  "creditos": [
+    "Banashri Sarma (CC BY 4.0), via Wikimedia Commons",
+    "Gaurav Bhandari (CC BY-SA 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAICCWsu3LK_MjOaUR9MYz3I-jiuyzA-AAKIDWsbTFx4RWpw3uN43MW9AQADAgADdwADPQQ"
+}
