@@ -1,0 +1,95 @@
+{
+  "tema": "O dia em que a Torre Eiffel foi vendida por um golpista",
+  "titulo": "O dia em que um golpista vendeu a Torre Eiffel",
+  "descricao": "Em 1925, o vigarista Victor Lustig convenceu empresários do ramo de ferro-velho de que a Torre Eiffel seria desmontada e vendida como sucata, aplicando um golpe histórico em Paris.",
+  "fonte": "Arquivo histórico da polícia de Paris e registros biográficos sobre Victor Lustig",
+  "tags": [
+    "curiosidades",
+    "historia",
+    "franca",
+    "torreeiffel",
+    "shorts"
+  ],
+  "estilo_voz": "Enigmatic, engaging, fast-paced storytelling tone",
+  "cenas": [
+    {
+      "narracao": "O dia em que a Torre Eiffel foi vendida.",
+      "visual": "imagem",
+      "prompt_imagem": "Eiffel Tower Paris vintage 1925 black and white historical photograph",
+      "busca": "Eiffel Tower Paris"
+    },
+    {
+      "narracao": "O astuto golpista Victor Lustig reuniu cinco grandes empresários do setor de metalurgia em um hotel de Paris.",
+      "visual": "imagem",
+      "prompt_imagem": "Victor Lustig con artist historical portrait photo",
+      "busca": "Victor Lustig"
+    },
+    {
+      "narracao": "Ele se apresentou como vice-diretor do Ministério dos Correios e Telégrafos da França.",
+      "visual": "imagem",
+      "prompt_imagem": "French government official 1920s vintage office",
+      "busca": "French official 1920s"
+    },
+    {
+      "narracao": "Afirmou que a estrutura de ferro exigia reformas milionárias e que o governo venderia o monumento como sucata.",
+      "visual": "imagem",
+      "prompt_imagem": "Eiffel Tower rusty metal structure close up vintage",
+      "busca": "Eiffel Tower rusty"
+    },
+    {
+      "narracao": "A transação precisava ser mantida em absoluto sigilo para evitar revoltas populares na cidade.",
+      "visual": "imagem",
+      "prompt_imagem": "Secret meeting in a hotel suite 1920s style",
+      "busca": "secret meeting 1920s"
+    },
+    {
+      "narracao": "Para convencer o grupo, Lustig os levou até a torre em carros alugados para avaliar o material.",
+      "visual": "imagem",
+      "prompt_imagem": "Vintage cars in Paris 1925 in front of Eiffel Tower",
+      "busca": "Paris cars 1925"
+    },
+    {
+      "narracao": "O empresário André Poisson acreditou na mentira e pagou uma fortuna astronômica pelo ferro.",
+      "visual": "imagem",
+      "prompt_imagem": "Counting money vintage 1920s banknotes French franc",
+      "busca": "vintage money 1920s"
+    },
+    {
+      "narracao": "Além disso, o golpista ainda exigiu uma propina para garantir a exclusividade do contrato.",
+      "visual": "imagem",
+      "prompt_imagem": "Briefcase full of cash vintage style",
+      "busca": "cash briefcase"
+    },
+    {
+      "narracao": "Com malas repletas de dinheiro, Lustig fugiu de trem para Viena, na Áustria.",
+      "visual": "imagem",
+      "prompt_imagem": "Vintage train 1920s railway station Europe",
+      "busca": "train 1920s"
+    },
+    {
+      "narracao": "O comprador teve tanta vergonha de admitir que caiu em um golpe tão absurdo que nunca chamou a polícia.",
+      "visual": "imagem",
+      "prompt_imagem": "Embarrassed businessman vintage portrait",
+      "busca": "embarrassed businessman"
+    },
+    {
+      "narracao": "E o golpista teve tanta audácia que voltou a Paris pouco tempo depois para tentar aplicar o golpe de novo.",
+      "visual": "imagem",
+      "prompt_imagem": "Paris street view 1925 vintage photography",
+      "busca": "Paris street 1925"
+    }
+  ],
+  "checado_google": 13,
+  "fontes_checagem": [
+    "Wikipédia (pt): Victor Lustig",
+    "Wikipédia (en): Victor Lustig",
+    "Wikipédia (pt): Torre Eiffel",
+    "Wikipédia (en): Eiffel Tower",
+    "Wikipédia (pt): Siméon Denis Poisson",
+    "Wikipédia (pt): Agência postal",
+    "Wikipédia (en): Minister of Posts, Telegraphs, and Telephones",
+    "Victor Lustig"
+  ],
+  "formato": "HISTÓRIA BIZARRA",
+  "capa_file_id": "AgACAgEAAxkDAAICFWsv7lzYJVcMCtN1b93dLUtp-RLnAAI0DWsb6OiBRfgmbU_XxSFvAQADAgADdwADPQQ"
+}
