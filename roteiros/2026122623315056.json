@@ -1,0 +1,86 @@
+{
+  "tema": "O peso do Sol",
+  "titulo": "O Sol concentra noventa e nove por cento da massa do sistema solar.",
+  "descricao": "O Sol é tão massivo que representa a imensa maioria de toda a matéria do nosso sistema planetário, deixando apenas uma fração minúscula para todos os planetas juntos.",
+  "fonte": "NASA Solar System Exploration",
+  "tags": [
+    "shorts",
+    "curiosidades",
+    "ciencia",
+    "espastem",
+    "sol"
+  ],
+  "estilo_voz": "enthusiastic, deep, fast-paced, documentary style",
+  "cenas": [
+    {
+      "narracao": "O Sol é tão pesado que esmaga qualquer comparação mental.",
+      "visual": "video",
+      "prompt_imagem": "Realistic view of the sun blazing in space, cinematic 4k",
+      "busca": "Sun space NASA"
+    },
+    {
+      "narracao": "Mas o dado real sobre a sua massa absurda simplesmente parece mentira quando a gente olha os números exatos revelados pela ciência moderna.",
+      "visual": "video",
+      "prompt_imagem": "Solar flares erupting from the sun surface, detailed texture",
+      "busca": "solar flare NASA"
+    },
+    {
+      "narracao": "Para você ter uma ideia exata, ele sozinho guarda noventa e nove por cento de toda a matéria existente aqui no nosso sistema.",
+      "visual": "imagem",
+      "prompt_imagem": "Diagram showing the sun compared to all planets in the solar system",
+      "busca": "solar system scale"
+    },
+    {
+      "narracao": "Isso significa que se você juntar a Terra, Júpiter, o gigantesco Saturno, Marte e todos os outros mundos vizinhos...",
+      "visual": "video",
+      "prompt_imagem": "All planets of the solar system aligned in space",
+      "busca": "planets solar system"
+    },
+    {
+      "narracao": "Colocar todos os planetas, asteroides e luas na mesma balança cósmica...",
+      "visual": "video",
+      "prompt_imagem": "Jupiter and Saturn side by side in the dark void of space",
+      "busca": "gas giants planets NASA"
+    },
+    {
+      "narracao": "Eles somam apenas um único por cento da massa total, uma proporção impressionante de trezentos e trinta mil terras juntas.",
+      "visual": "imagem",
+      "prompt_imagem": "Tiny planet Earth next to the massive sun surface",
+      "busca": "Earth and Sun size"
+    },
+    {
+      "narracao": "Para cada um quilo de matéria que forma todos os planetas combinados, o Sol tem cerca de noventa e nove quilos de pura energia e plasma.",
+      "visual": "video",
+      "prompt_imagem": "Abstract scale showing massive weight difference in space",
+      "busca": "solar mass comparison"
+    },
+    {
+      "narracao": "O resto é pura massa solar dominando absolutamente todo o espaço ao seu redor com sua gravidade colossal e implacável.",
+      "visual": "video",
+      "prompt_imagem": "Huge sun glowing brightly against deep dark space",
+      "busca": "Sun in space"
+    },
+    {
+      "narracao": "O nosso planeta é literalmente apenas poeira brilhante perdida bem perto desse gigante insuperável que governa tudo.",
+      "visual": "video",
+      "prompt_imagem": "Planet Earth view from deep space showing vastness",
+      "busca": "Earth from space"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Sol",
+    "Wikipédia (en): Sun",
+    "Wikipédia (pt): Massa solar",
+    "Wikipédia (en): Solar mass",
+    "Wikipédia (pt): Sistema Solar",
+    "Wikipédia (en): Solar System",
+    "Sun",
+    "Sun - Wikipedia"
+  ],
+  "formato": "3 FATOS",
+  "creditos": [
+    "European Space Agency (CC BY-SA 3.0 igo), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAICIGswTmcDy9hutfjcJyUdTnZHJnjCAAJgDWsb6OiBRQGtBlWZoZLIAQADAgADdwADPQQ"
+}
