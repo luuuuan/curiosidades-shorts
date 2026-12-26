@@ -1,0 +1,86 @@
+{
+  "tema": "Comparação de tamanho entre o Monte Everest e a Fossa das Marianas",
+  "titulo": "A Fossa das Marianas é mais funda que o Everest é alto",
+  "descricao": "Uma comparação surpreendente mostrando que o monte Everest caberia inteiro dentro da parte mais profunda do oceano, a Fossa das Marianas, ainda sobrando quilômetros de água acima dele.",
+  "fonte": "National Oceanic and Atmospheric Administration (NOAA)",
+  "tags": [
+    "curiosidades",
+    "shorts",
+    "ciencia",
+    "oceano",
+    "geografia"
+  ],
+  "estilo_voz": "Energetic, dramatic, and captivating narrator voice, medium pace",
+  "cenas": [
+    {
+      "narracao": "O Monte Everest cabe inteiro dentro da Fossa das Marianas.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical comparison graphic showing Mount Everest submerged inside Mariana Trench",
+      "busca": "Mariana trench depth"
+    },
+    {
+      "narracao": "E a diferença de profundidade e escala vai te surpreender ainda mais quando olhamos para os números reais.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical infographic comparing ocean depth and mountain height with dark blue water",
+      "busca": "ocean depth scale"
+    },
+    {
+      "narracao": "O ponto mais alto da Terra, o majestoso Monte Everest, tem exatos oito mil oitocentos e quarenta e oito metros de altitude.",
+      "visual": "imagem",
+      "prompt_imagem": "Cinematic vertical shot of Mount Everest peak covered in snow under clear blue sky",
+      "busca": "Mount Everest peak"
+    },
+    {
+      "narracao": "Já o fundo do oceano, especificamente na depressão conhecida como Challenger Deep, desce a quase onze quilômetros de profundidade.",
+      "visual": "video",
+      "prompt_imagem": "Vertical deep ocean water with dramatic sunlight rays fading into darkness",
+      "busca": "deep ocean water"
+    },
+    {
+      "narracao": "Para você ter uma ideia exata, a pressão ali embaixo é de mais de mil atmosferas, o equivalente a ter um elefante empurrando cada centímetro quadrado do seu corpo.",
+      "visual": "imagem",
+      "prompt_imagem": "Dark deep sea vertical view with abstract deep pressure visualization",
+      "busca": "deep sea pressure"
+    },
+    {
+      "narracao": "Se você pudesse pegar essa imensa montanha e afundá-la inteira lá embaixo no abismo mais escuro do planeta,",
+      "visual": "imagem",
+      "prompt_imagem": "Dark deep sea vertical view with abstract mountain silhouette underwater",
+      "busca": "underwater abyss"
+    },
+    {
+      "narracao": "o pico nevado dela ficaria completamente submerso, coberto por mais de dois quilômetros de água salgada e gélida.",
+      "visual": "video",
+      "prompt_imagem": "Vertical underwater shot looking up towards the ocean surface from the depths",
+      "busca": "ocean surface from below"
+    },
+    {
+      "narracao": "Para preencher esse espaço restante até a superfície, ainda caberia mais do que o equivalente a dois prédios do tamanho do Burj Khalifa um sobre o outro acima do pico.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical conceptual image of huge underwater depth scale with mountain silhouette",
+      "busca": "deep sea trench"
+    },
+    {
+      "narracao": "Isso prova que a imensidão dos oceanos supera absolutamente qualquer relevo da superfície terrestre.",
+      "visual": "video",
+      "prompt_imagem": "Cinematic vertical drone shot of vast deep blue ocean waves",
+      "busca": "ocean waves aerial"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Monte Evereste",
+    "Wikipédia (en): Mount Everest",
+    "Wikipédia (pt): Fossa das Marianas",
+    "Wikipédia (en): Mariana Trench",
+    "Wikipédia (pt): Depressão Challenger",
+    "Wikipédia (en): Challenger Deep",
+    "Mount Everest",
+    "Mount Everest- The World’s Highest Peak in Nepal"
+  ],
+  "formato": "COMPARAÇÃO",
+  "creditos": [
+    "User:Ggia (CC BY-SA 3.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAICDmsvyP8eYmrSbldhhwbA5_aMPS-gAAIrDWsb6OiBRWUhyLhBI-ZKAQADAgADdwADPQQ"
+}
