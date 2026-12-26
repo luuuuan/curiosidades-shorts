@@ -24,10 +24,12 @@ from midia import gerar_narracao
 from roteiro import extrair_regra, gerar_roteiro
 from video import duracao, gerar_legenda, montar_video, tempos_das_cenas
 
-PAUSA_INICIO, PAUSA_FIM = 0.4, 1.0  # respiro antes da 1ª fala e depois da última (s)
+# A fala começa quase no 1º quadro (silêncio no início faz a pessoa arrastar) e o final é seco,
+# pra emendar no começo e incentivar o "assistir de novo".
+PAUSA_INICIO, PAUSA_FIM = 0.1, 0.4  # respiro antes da 1ª fala e depois da última (s)
 DURACAO_MINIMA = 61.0  # o TikTok só paga vídeo com mais de 1 minuto
 VELOCIDADE_MINIMA = 0.92  # o quanto dá pra desacelerar a voz sem soar estranho
-PAUSA_FIM_MAXIMA = 2.5  # nunca mais que isso de silêncio no final
+PAUSA_FIM_MAXIMA = 1.2  # nunca mais que isso de silêncio no final
 
 
 # ------------------------------------------------------------------ produção
@@ -76,8 +78,9 @@ def produzir(pasta: Path, titulos: list[str], anterior: dict | None = None,
     print(f"[main] narração com {total:.1f}s")
 
     duracoes = tempos_das_cenas(cenas, palavras, total)
+    # título na tela desde o 1º quadro: o primeiro frame já diz do que é o vídeo
     legenda = gerar_legenda(palavras, pasta / "legenda.ass", titulo=roteiro["titulo"],
-                            titulo_inicio=PAUSA_INICIO)
+                            titulo_inicio=0.0)
 
     capa = None
     try:
