@@ -220,3 +220,16 @@ def test_capa_usa_o_enquadramento_da_fila():
     # zoom acima do limite do Gemini é escolha conferida à mão e não pode ser cortado
     olho = next(d for d in _fila() if d["id"] == "cusk-eel-3")["capa"]
     assert olho["zoom"] > 1.8 and editor.ICONE.exists()
+
+
+def test_numeros_so_abrem_com_a_chave(tmp_path):
+    import base64
+    import subprocess
+    from mar import numeros
+    k, c, m = tmp_path / "k.pem", tmp_path / "c.der", tmp_path / "m.der"
+    subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", k, "-subj", "/CN=t",
+                    "-outform", "DER", "-out", c], check=True, capture_output=True)
+    m.write_bytes(base64.b64decode(numeros.criptografar("segredo é este", base64.b64encode(c.read_bytes()).decode())))
+    r = subprocess.run(["openssl", "cms", "-decrypt", "-binary", "-inform", "DER", "-in", m, "-inkey", k],
+                       check=True, capture_output=True)
+    assert r.stdout.decode() == "segredo é este"
