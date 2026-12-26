@@ -18,6 +18,14 @@ on:
         description: "Só trocar as capas dos vídeos que já subiram (não posta nada)"
         type: boolean
         default: false
+      so_numeros:
+        description: "Só ler os números dos vídeos (não posta nada)"
+        type: boolean
+        default: false
+      chave:
+        description: "Uso do Claude: certificado para receber os números criptografados"
+        type: string
+        default: ""
       privado:
         description: "Subir como privado, para eu conferir antes"
         type: boolean
@@ -86,9 +94,10 @@ jobs:
           MAR_HORA: ${{ vars.MAR_HORA }}
           MAR_PRIVADO: ${{ inputs.privado && '1' || vars.MAR_PRIVADO }}
           SEM_POSTAR: ${{ inputs.sem_postar && '--sem-postar' || '' }}
-          MODULO: ${{ inputs.so_capas && 'mar.capas' || 'mar.main' }}
+          MAR_CHAVE: ${{ inputs.chave }}
+          MODULO: ${{ inputs.so_numeros && 'mar.numeros' || inputs.so_capas && 'mar.capas' || 'mar.main' }}
         run: |
-          if [ "$MODULO" = "mar.capas" ]; then python -m mar.capas; else python -m mar.main $SEM_POSTAR; fi
+          if [ "$MODULO" != "mar.main" ]; then python -m "$MODULO"; else python -m mar.main $SEM_POSTAR; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
