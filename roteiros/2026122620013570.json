@@ -1,0 +1,87 @@
+{
+  "tema": "A velocidade da rotação da Terra no Equador",
+  "titulo": "A Terra gira mais rápido do que um avião a jato",
+  "descricao": "O planeta Terra possui uma velocidade de rotação na linha do Equador que supera a de muitos aviões comerciais modernos, girando a mais de mil e seiscentos quilômetros por hora.",
+  "fonte": "NASA Science Space Place, artigo oficial sobre a rotação da Terra",
+  "tags": [
+    "curiosidades",
+    "espacio",
+    "terra",
+    "ciencia",
+    "shorts"
+  ],
+  "estilo_voz": "Enthusiastic, fast-paced, and engaging narrator tone with a sense of wonder",
+  "cenas": [
+    {
+      "narracao": "A Terra gira mais rápido que um avião comercial no ar.",
+      "visual": "video",
+      "prompt_imagem": "Planet Earth spinning in space with realistic clouds and atmosphere, cinematic lighting, 4k",
+      "busca": "Earth rotation space"
+    },
+    {
+      "narracao": "Mas o segredo por trás disso está justamente na linha imaginária do Equador, a maior circunferência do nosso globo.",
+      "visual": "imagem",
+      "prompt_imagem": "Globe showing the equator line highlighted in glowing blue light, dark background",
+      "busca": "globe equator line"
+    },
+    {
+      "narracao": "Nesse ponto exato, quanto mais distante do eixo de rotação, maior é o arco que o planeta precisa percorrer em vinte e quatro horas.",
+      "visual": "video",
+      "prompt_imagem": "Close up of Earth rotation showing South America and Africa from space",
+      "busca": "Earth from space"
+    },
+    {
+      "narracao": "Por isso, o planeta alcança uma velocidade incrível de exatamente mil seiscentos e setenta quilômetros por hora sem parar um segundo sequer.",
+      "visual": "imagem",
+      "prompt_imagem": "Digital speedometer graphic overlayed on planet Earth showing high speed",
+      "busca": "Earth speed data"
+    },
+    {
+      "narracao": "Para você ter uma ideia, um Boeing 747 voa em média a novecentos quilômetros por hora, ficando muito abaixo da rotação terrestre.",
+      "visual": "video",
+      "prompt_imagem": "Commercial airplane flying above white clouds during sunset, cinematic shot",
+      "busca": "airplane flying clouds"
+    },
+    {
+      "narracao": "Isso significa que quem está em pé na região equatorial viaja pelo espaço quase duas vezes mais rápido que a velocidade de cruzeiro de um jato.",
+      "visual": "imagem",
+      "prompt_imagem": "Tropical landscape at the equator with stars starting to blur due to fast rotation concept",
+      "busca": "equator landscape"
+    },
+    {
+      "narracao": "E a pergunta que fica é: como conseguimos manter a calma e não sentimos absolutamente nada desse movimento colossal?",
+      "visual": "video",
+      "prompt_imagem": "Calm green field under a clear blue sky, peaceful nature scene",
+      "busca": "calm field sky"
+    },
+    {
+      "narracao": "A resposta é que se movimentamos junto com a atmosfera de forma constante, enquanto a força da gravidade nos puxa para o centro com perfeição.",
+      "visual": "imagem",
+      "prompt_imagem": "Abstract representation of Earth gravity pulling down towards the core",
+      "busca": "gravity force earth"
+    },
+    {
+      "narracao": "Como não há aceleração ou frenagem brusca, a nossa viagem diária pelo cosmos continua sendo um segredo totalmente invisível aos nossos olhos.",
+      "visual": "video",
+      "prompt_imagem": "Starry night sky slowly rotating with the Milky Way visible, timelapse",
+      "busca": "night sky rotation"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Rotação da Terra",
+    "Wikipédia (en): Earth's rotation",
+    "Wikipédia (pt): Equador",
+    "Wikipédia (en): Equator",
+    "Wikipédia (pt): Boeing 747",
+    "Wikipédia (en): Boeing 747",
+    "Earth's rotation · Math 2.0",
+    "What Is the Rotation of the Earth and Its Effects? - Biology Insights"
+  ],
+  "formato": "COMPARAÇÃO",
+  "creditos": [
+    "KPNO/NOIRLab/NSF/AURA (CC BY 4.0), via Wikimedia Commons",
+    "Your aakash (CC BY 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAICG2swHSEZTXfLf4ffDTgdMb8a-5b8AAJKDWsb6OiBRT84GeLFqsf0AQADAgADdwADPQQ"
+}
