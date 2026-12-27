@@ -464,6 +464,10 @@ def _provedores_imagem() -> list:
 
 
 usou_pexels = False
+# True quando alguma cena usou imagem criada por IA (fotorrealista). Decide o selo
+# "conteúdo alterado ou sintético" do YouTube, que é obrigatório nesse caso.
+usou_ia = False
+FONTES_IA = {"openai", "cloudflare", "pollinations"}
 
 
 _esgotadas: set[str] = set()  # fontes cuja cota do dia acabou: nem tenta de novo nesta execução
@@ -477,13 +481,15 @@ def cota_esgotada(erro) -> bool:
 
 def gerar_imagem(prompt: str, destino: Path, busca: str | None = None) -> Path:
     """Tenta cada fonte de imagem em ordem (IMAGE_PROVIDER); se uma falhar, usa a próxima."""
-    global usou_pexels
+    global usou_pexels, usou_ia
     ultimo = None
     for nome, func in _provedores_imagem():
         try:
             resultado = _com_retry(func, prompt, destino, busca, tentativas=2)
             if nome == "pexels":
                 usou_pexels = True
+            if nome in FONTES_IA:
+                usou_ia = True
             return resultado
         except Exception as e:  # noqa: BLE001
             ultimo = e
