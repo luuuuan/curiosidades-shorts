@@ -8,6 +8,7 @@ from pathlib import Path
 LARGURA, ALTURA, FPS = 1080, 1920, 30
 RAIZ = Path(__file__).parent
 LOGO = RAIZ / "assets" / "logo.png"     # marca d'água (PNG com fundo transparente)
+Y_LOGO = 1050  # topo da logo no vídeo; a legenda vem logo abaixo
 PASTA_MUSICA = RAIZ / "musica"           # coloque aqui MP3s sem direitos autorais
 VOLUME_MUSICA = 0.09  # baixinha atrás da narração (0.12 ficou um pouco alto)
 
@@ -98,8 +99,8 @@ def _tempo_ass(s: float) -> str:
 
 
 def gerar_legenda(palavras: list[tuple], destino: Path, max_palavras: int = 3,
-                  margem: int = 660, titulo: str | None = None,
-                  titulo_inicio: float = 0.0) -> Path:
+                  margem: int = 400, titulo: str | None = None,
+                  titulo_inicio: float = 0.0, titulo_segundos: float = 5.0) -> Path:
     """Legenda estilo Shorts: blocos curtos, caixa alta, contorno grosso."""
     cabecalho = f"""[Script Info]
 ScriptType: v4.00+
@@ -145,8 +146,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 f"Dialogue: 0,{_tempo_ass(ini)},{_tempo_ass(fim)},Padrao,,0,0,0,,{texto}"
             )
     if titulo and palavras:
-        fim_video = palavras[-1][2] + 0.5
-        linhas.append(f"Dialogue: 1,{_tempo_ass(titulo_inicio)},{_tempo_ass(fim_video)},Titulo,,0,0,0,,"
+        # faixa roxa só nos primeiros segundos: diz do que é o vídeo e depois libera a tela
+        fim_titulo = min(titulo_inicio + titulo_segundos, palavras[-1][2] + 0.5)
+        linhas.append(f"Dialogue: 1,{_tempo_ass(titulo_inicio)},{_tempo_ass(fim_titulo)},Titulo,,0,0,0,,"
                       f"{limpo(titulo)}")
     destino.write_text(cabecalho + "\n".join(linhas) + "\n", encoding="utf-8")
     return destino
@@ -199,8 +201,9 @@ def montar_video(visuais: list[Path], duracoes: list[float], audio: Path,
     if marca and LOGO.exists():
         entradas += ["-i", str(LOGO)]
         partes.append(f"[{idx}:v]scale=250:-1,format=rgba,colorchannelmixer=aa=0.9[logo]")
-        # centralizada, logo abaixo da legenda e acima da faixa do título/canal do YouTube
-        partes.append(f"{atual_leg}[logo]overlay=(W-w)/2:1290[final]")
+        # centralizada, ACIMA da legenda (que fica embaixo, a 400 px do pé, fora da faixa
+        # do título/canal do YouTube): logo de 250x188 entre y=1050 e 1238
+        partes.append(f"{atual_leg}[logo]overlay=(W-w)/2:{Y_LOGO}[final]")
         idx += 1
     else:
         partes.append(f"{atual_leg}null[final]")

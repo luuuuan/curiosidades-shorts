@@ -666,8 +666,45 @@ def gerar_narracao(texto: str, destino: Path, estilo: str | None = None) -> list
     else:
         palavras = _com_retry(_narracao_edge, texto, destino)
 
-    # usa a grafia do roteiro (com pontuação) quando a contagem bate
-    originais = texto.split()
+    # a legenda usa sempre a grafia do roteiro (com pontuação); o Whisper só dá o tempo
+    return alinhar_ao_roteiro(texto.split(), palavras)
+
+
+def _normal(w: str) -> str:
+    import unicodedata
+    w = unicodedata.normalize("NFKD", w.lower())
+    return "".join(c for c in w if c.isalnum())
+
+
+def alinhar_ao_roteiro(originais: list[str], palavras: list[tuple]) -> list[tuple]:
+    """Troca o que o Whisper ouviu pelas palavras do roteiro, mantendo os tempos.
+
+    Antes só trocava quando a contagem batia certinho; um nome difícil (ex.: 'Poisson'
+    ouvido como 'Poaçon') fazia a legenda inteira sair com o erro do Whisper."""
+    import difflib
+
+    if not palavras:
+        return palavras
     if len(originais) == len(palavras):
-        palavras = [(o, s, e) for o, (_, s, e) in zip(originais, palavras)]
-    return palavras
+        return [(o, s, e) for o, (_, s, e) in zip(originais, palavras)]
+    sm = difflib.SequenceMatcher(None, [_normal(o) for o in originais],
+                                 [_normal(w) for w, _, _ in palavras], autojunk=False)
+    saida: list[tuple] = []
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        n = i2 - i1
+        if tag == "insert":  # o Whisper ouviu algo a mais: some da legenda
+            continue
+        if tag == "equal" or (tag == "replace" and n == j2 - j1):
+            saida += [(originais[i1 + k], palavras[j1 + k][1], palavras[j1 + k][2])
+                      for k in range(n)]
+            continue
+        if tag == "replace":  # contagens diferentes: espalha no mesmo intervalo
+            ini, fim = palavras[j1][1], palavras[j2 - 1][2]
+        else:  # "delete": o Whisper não ouviu; encaixa entre a anterior e a próxima
+            ini = saida[-1][2] if saida else 0.0
+            fim = palavras[j1][1] if j1 < len(palavras) else ini + 0.3 * n
+            fim = max(fim, ini + 0.05 * n)
+        passo = (fim - ini) / n
+        saida += [(originais[i1 + k], ini + k * passo, ini + (k + 1) * passo)
+                  for k in range(n)]
+    return saida

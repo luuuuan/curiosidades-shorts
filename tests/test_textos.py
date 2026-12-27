@@ -86,3 +86,13 @@ def test_resumo_do_gemini_mostra_a_sobrecarga_e_nao_o_modelo_desligado():
     assert "sobrecarregado" in gemini._resumo_dos_erros(erros, erros[-1])
     erros = [gemini.GeminiErro("Gemini erro 429: quota", 429)]
     assert "cota" in gemini._resumo_dos_erros(erros, erros[-1])
+
+
+def test_legenda_usa_grafia_do_roteiro_mesmo_com_contagem_diferente():
+    import midia
+    orig = "Victor Lustig vendeu a torre".split()
+    whisper = [("Vitor", 0, .4), ("Lus", .4, .6), ("tigue", .6, .9), ("vendeu", 1, 1.4),
+               ("a", 1.4, 1.5), ("torre", 1.5, 2)]
+    saida = midia.alinhar_ao_roteiro(orig, whisper)
+    assert [w for w, _, _ in saida] == orig
+    assert saida[-1][1:] == (1.5, 2)
