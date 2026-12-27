@@ -9,6 +9,8 @@ from pathlib import Path
 
 LARGURA, ALTURA = 1080, 1920
 FONTE = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+LOGO = Path(__file__).resolve().parent / "assets" / "logo.png"
+LARGURA_LOGO, Y_LOGO = 380, 1330  # embaixo e centralizada, acima da faixa do YouTube
 AMARELO = "0xFFE500"
 
 
@@ -59,11 +61,16 @@ def gerar_capa(origem: Path, titulo: str, destino: Path) -> Path:
             f"shadowx=0:shadowy=8:shadowcolor=black@0.6:"
             f"x=(w-text_w)/2:y={topo + i * altura_linha}"
         )
-    subprocess.run(
-        ["ffmpeg", "-y", "-v", "error", "-i", str(base), "-vf", ",".join(filtros),
-         "-frames:v", "1", "-q:v", "3", str(destino)],
-        check=True,
-    )
+    if LOGO.exists():
+        # logo do canal na capa (antes a miniatura do YouTube saía sem ela)
+        grafo = (f"[0:v]{','.join(filtros)}[fundo];"
+                 f"[1:v]scale={LARGURA_LOGO}:-1,format=rgba[logo];"
+                 f"[fundo][logo]overlay=(W-w)/2:{Y_LOGO}")
+        comando = ["ffmpeg", "-y", "-v", "error", "-i", str(base), "-i", str(LOGO),
+                   "-filter_complex", grafo]
+    else:
+        comando = ["ffmpeg", "-y", "-v", "error", "-i", str(base), "-vf", ",".join(filtros)]
+    subprocess.run([*comando, "-frames:v", "1", "-q:v", "3", str(destino)], check=True)
     return destino
 
 
