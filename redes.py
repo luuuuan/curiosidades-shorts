@@ -30,11 +30,32 @@ def _credito_curto(credito: str) -> str:
     return credito
 
 
+PERGUNTAS = [
+    "Você já sabia disso? Conta aqui nos comentários 👇",
+    "Qual parte te surpreendeu mais? Comenta aí 👇",
+    "Manda pra alguém que precisa saber disso 👀",
+    "Você acreditava nisso? Responde aqui embaixo 👇",
+    "Qual curiosidade você quer ver no próximo vídeo? 👇",
+]
+
+
+def _pergunta_comentario(dados: dict) -> str:
+    """Pergunta no fim da descrição pra puxar comentário (o algoritmo valoriza).
+    Muda de vídeo pra vídeo, mas fica sempre a mesma pro mesmo vídeo."""
+    if dados.get("tipo") == "corte":
+        return ""
+    chave = sum(map(ord, dados.get("titulo", "")))
+    return PERGUNTAS[chave % len(PERGUNTAS)]
+
+
 def descricao_completa(dados: dict) -> str:
     """Descrição pública (YouTube e Facebook): só o texto e, no fim, uma linha curta de
     créditos das imagens. A fonte do fato fica só no Telegram, pra você conferir; o
     crédito das fotos fica porque as licenças Creative Commons exigem o nome do autor."""
     descricao = dados["descricao"]
+    pergunta = _pergunta_comentario(dados)
+    if pergunta:
+        descricao += "\n\n" + pergunta
     creditos = list(dict.fromkeys(_credito_curto(c) for c in dados.get("creditos", [])))
     if dados.get("credito_pexels"):
         creditos.append("Pexels")
