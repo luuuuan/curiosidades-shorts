@@ -1,0 +1,96 @@
+{
+  "tema": "A cratera de Darvaza",
+  "titulo": "A cratera de gás que queima no deserto há cinquenta anos",
+  "descricao": "Conhecida como 'Porta do Inferno', esta cratera no Turcomenistão foi aberta por geólogos em 1971 e continua em chamas até hoje.",
+  "fonte": "National Geographic e relatos históricos de exploração soviética",
+  "tags": [
+    "curiosidades",
+    "ciencia",
+    "geografia",
+    "turcomenistao",
+    "shorts"
+  ],
+  "estilo_voz": "mysterious, engaging, and fast-paced",
+  "cenas": [
+    {
+      "narracao": "A cratera de Darvaza queima no deserto sem parar há décadas.",
+      "visual": "imagem",
+      "prompt_imagem": "A massive glowing fire pit in the middle of a dark desert at night, cinematic lighting, highly detailed",
+      "busca": "Darvaza gas crater"
+    },
+    {
+      "narracao": "Mas o fogo não começou por um fenômeno natural.",
+      "visual": "imagem",
+      "prompt_imagem": "Soviet geologists in the 1970s working in a desert with drilling equipment, historical photo style",
+      "busca": "Soviet geologists desert"
+    },
+    {
+      "narracao": "Em mil novecentos e setenta e um, cientistas soviéticos perfuravam o solo do deserto de Karakum em busca de petróleo.",
+      "visual": "imagem",
+      "prompt_imagem": "An old drilling rig in a vast arid desert landscape, vintage photography, realistic",
+      "busca": "drilling rig desert"
+    },
+    {
+      "narracao": "De repente, o peso dos equipamentos fez o chão desabar, abrindo uma colossal caverna subterrânea com cerca de sessenta metros de largura.",
+      "visual": "imagem",
+      "prompt_imagem": "A large sinkhole opening up in sandy desert ground, dramatic earth collapse, realistic",
+      "busca": "desert sinkhole"
+    },
+    {
+      "narracao": "O buraco liberou quantidades massivas de gás metano, que podia causar sufocamento e ameaçar a vida nos vilarejos próximos [12].",
+      "visual": "imagem",
+      "prompt_imagem": "Invisible toxic gas rising from a deep crater in the ground, conceptual science art",
+      "busca": "methane gas vent"
+    },
+    {
+      "narracao": "Para evitar uma tragédia ambiental e a propagação do vazaemnto, os especialistas tomaram uma medida drástica: decidiram incendiar o gás [2, 8].",
+      "visual": "imagem",
+      "prompt_imagem": "A scientist throwing a burning torch into a deep crater, dramatic night scene, realistic",
+      "busca": "fire torch crater"
+    },
+    {
+      "narracao": "A expectativa oficial era que o gás se esgotasse rapidamente com a queima e o fogo apagasse em poucos dias [7].",
+      "visual": "imagem",
+      "prompt_imagem": "Flames burning inside a deep circular pit in the ground, desert background",
+      "busca": "flaming pit desert"
+    },
+    {
+      "narracao": "No entanto, eles não sabiam que estavam sobre um dos maiores campos de gás natural do planeta.",
+      "visual": "imagem",
+      "prompt_imagem": "Underground layers of earth and natural gas pockets, geological cross section",
+      "busca": "underground gas layers"
+    },
+    {
+      "narracao": "O suprimento subterrâneo era virtualmente inexgotável, mantendo a fornalha acesa dia após dia, sem trégua.",
+      "visual": "imagem",
+      "prompt_imagem": "A close up of intense natural gas flames roaring inside a rocky cavern",
+      "busca": "natural gas underground fire"
+    },
+    {
+      "narracao": "As chamas continuam alimentadas pelas profundezas da terra até os dias atuais, brilhando intensamente na escuridão.",
+      "visual": "imagem",
+      "prompt_imagem": "Bright orange flames roaring inside a giant crater at night, dark sky",
+      "busca": "Darvaza fire flames"
+    },
+    {
+      "narracao": "Um inferno artificial que desafiou todas as previsões científicas e virou uma impressionante atração no meio do nada.",
+      "visual": "imagem",
+      "prompt_imagem": "Tourists standing safely at the edge of a massive burning crater, wide angle shot",
+      "busca": "tourists Darvaza crater"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Cratera de Darvaza",
+    "Wikipédia (en): Darvaza gas crater",
+    "Wikipédia (pt): Deserto de Caracum",
+    "Wikipédia (en): Karakum Desert",
+    "Wikipédia (pt): Metano",
+    "Wikipédia (en): Methane",
+    "Darvaza gas crater - Doolly",
+    "Darvaza Gas Crater in Darvaza, Turkmenistan"
+  ],
+  "formato": "HISTÓRIA BIZARRA",
+  "imagens_ia": true,
+  "capa_file_id": "AgACAgEAAxkDAAICNWsw3LVbqHfwSKBU4Df7vf6wJhQ6AAIJDWsb6OiJRWLdQC-ITG6PAQADAgADdwADPQQ"
+}
