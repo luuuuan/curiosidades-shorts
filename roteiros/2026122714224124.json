@@ -1,0 +1,83 @@
+{
+  "tema": "E se a atmosfera da Terra dobrasse de pressao?",
+  "titulo": "E se a pressao atmosferica da Terra dobrasse?",
+  "descricao": "O que aconteceria se a pressao do ar na Terra duplicasse de repente? A ciencia explica os efeitos fisicos e biologicos ao longo do tempo.",
+  "fonte": "Fundamentos de Fisica Atmosferica e Barometria",
+  "tags": [
+    "curiosidades",
+    "ciencia",
+    "espaco",
+    "atmosfera",
+    "shorts"
+  ],
+  "estilo_voz": "deep, calm, scientific, and intriguing tone, moderate pace",
+  "cenas": [
+    {
+      "narracao": "E se a pressao atmosferica da Terra dobrasse agora mesmo?",
+      "visual": "video",
+      "prompt_imagem": "Earth atmosphere glowing from space, cinematic view",
+      "busca": "Earth from space"
+    },
+    {
+      "narracao": "A coluna de ar exerceria o equivalente a duas atmosferas ao nivel do mar, o mesmo que submergir dez metros na agua.",
+      "visual": "imagem",
+      "prompt_imagem": "Blue sky with clouds, calm weather, realistic photography",
+      "busca": "blue sky clouds"
+    },
+    {
+      "narracao": "A densidade do ar duplicada exigiria muito mais esforco dos pulmoes, tornando a respiracao comparavel a exercicios intensos em repouso.",
+      "visual": "imagem",
+      "prompt_imagem": "Human lungs medical diagram, scientific illustration, detailed",
+      "busca": "lungs anatomy diagram"
+    },
+    {
+      "narracao": "Com o ar mais denso, a resistencia aerodinamica aumentaria, alterando significativamente a forma como aves e insetos voam.",
+      "visual": "video",
+      "prompt_imagem": "Flock of birds flying through dense foggy atmosphere, realistic",
+      "busca": "birds flying sky"
+    },
+    {
+      "narracao": "A maior quantidade de nitrogenio dissolvido no sangue sob alta pressao exigiria cuidado redobrado para evitar narcose por nitrogenio em mergulhadores.",
+      "visual": "imagem",
+      "prompt_imagem": "Scuba diver underwater exploring coral reef, realistic photography",
+      "busca": "scuba diver coral reef"
+    },
+    {
+      "narracao": "Em seculos, animais terrestres evoluiriam ossos mais densos e robustos para suportar a resistencia mecanica desse novo ar denso.",
+      "visual": "imagem",
+      "prompt_imagem": "Prehistoric mammal skeleton in a museum exhibit, realistic",
+      "busca": "skeleton museum exhibit"
+    },
+    {
+      "narracao": "O clima global mudaria com ventos fortes e tempestades mais energicas, ja que a atmosfera reteria muito mais calor.",
+      "visual": "video",
+      "prompt_imagem": "Strong wind blowing through grass in a vast field, realistic",
+      "busca": "wind blowing grass"
+    },
+    {
+      "narracao": "A fisica mostra que o planeta suportaria essa pressao sem destruir totalmente os ecossistemas estabelecidos.",
+      "visual": "imagem",
+      "prompt_imagem": "Globe showing planet Earth continents, realistic photography",
+      "busca": "Earth globe map"
+    },
+    {
+      "narracao": "A vida simplesmente encontraria um novo caminho para se adaptar, provando a extrema resiliencia da biologia em nosso mundo.",
+      "visual": "video",
+      "prompt_imagem": "Diverse wildlife in a lush natural habitat, cinematic",
+      "busca": "wildlife nature habitat"
+    }
+  ],
+  "checado_google": 3,
+  "fontes_checagem": [
+    "Wikipédia (pt): Areias betuminosas",
+    "https://pellisonblog.files.wordpress.com/2021/04/6-medidores-de-pressao.pdf",
+    "QUAL É A PRESSÃO DA TERRA? - Surgeryzone - медицинский сайт"
+  ],
+  "formato": "E SE...",
+  "imagens_ia": true,
+  "creditos": [
+    "Pedro Ribeiro Simões from Lisboa, Portugal (CC BY 2.0), via Wikimedia Commons",
+    "Awkwafaba (CC BY-SA 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAICOGsxHzkvAsW6INkeg7DH3N4zMjLbAAI0DWsb6OiJRZgUZWd0KlPqAQADAgADdwADPQQ"
+}
