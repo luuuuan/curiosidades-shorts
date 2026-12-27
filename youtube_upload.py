@@ -43,7 +43,11 @@ def titulos_recentes(yt, limite: int = 50) -> list[str]:
 
 
 def enviar(yt, video: Path, titulo: str, descricao: str, tags: list[str],
-           corte: bool = False) -> str:
+           corte: bool = False, sintetico: bool = True) -> str:
+    """sintetico: marca o selo "conteúdo alterado ou sintético". O YouTube exige o selo
+    quando o vídeo tem imagem de IA que parece real (cena que dá pra confundir com foto de
+    verdade); sem ele o canal pode ser punido. Com só fotos reais (NASA, Wikimedia, Pexels,
+    Pixabay) e voz de narrador, não precisa. O selo não muda alcance nem monetização."""
     titulo_final = f"{titulo} #shorts"[:100]
     if not corte and len(f"{titulo} #curiosidades #shorts") <= 100:
         titulo_final = f"{titulo} #curiosidades #shorts"
@@ -51,7 +55,7 @@ def enviar(yt, video: Path, titulo: str, descricao: str, tags: list[str],
         # filmagem real de outra pessoa (Creative Commons), só recortada e legendada
         descricao_final = f"{descricao}\n\n#cortes #shorts"
     else:
-        # o aviso de IA fica só no selo oficial do YouTube (containsSyntheticMedia)
+        # o aviso de IA fica só no selo oficial do YouTube, e só quando exigido
         descricao_final = f"{descricao}\n\n{hashtags(tags)}"
     corpo = {
         "snippet": {
@@ -65,7 +69,7 @@ def enviar(yt, video: Path, titulo: str, descricao: str, tags: list[str],
         "status": {
             "privacyStatus": config.YT_PRIVACY,
             "selfDeclaredMadeForKids": False,
-            "containsSyntheticMedia": not corte,
+            "containsSyntheticMedia": bool(sintetico) and not corte,
         },
     }
     req = yt.videos().insert(
