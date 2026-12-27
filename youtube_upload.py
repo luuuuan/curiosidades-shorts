@@ -43,7 +43,7 @@ def titulos_recentes(yt, limite: int = 50) -> list[str]:
 
 
 def enviar(yt, video: Path, titulo: str, descricao: str, tags: list[str],
-           corte: bool = False, sintetico: bool = True) -> str:
+           corte: bool = False, sintetico: bool = True, publicar_em=None) -> str:
     """sintetico: marca o selo "conteúdo alterado ou sintético". O YouTube exige o selo
     quando o vídeo tem imagem de IA que parece real (cena que dá pra confundir com foto de
     verdade); sem ele o canal pode ser punido. Com só fotos reais (NASA, Wikimedia, Pexels,
@@ -72,6 +72,12 @@ def enviar(yt, video: Path, titulo: str, descricao: str, tags: list[str],
             "containsSyntheticMedia": bool(sintetico) and not corte,
         },
     }
+    if publicar_em is not None:
+        # programado: sobe privado e o próprio YouTube publica no horário
+        from datetime import timezone
+        corpo["status"]["privacyStatus"] = "private"
+        corpo["status"]["publishAt"] = (publicar_em.astimezone(timezone.utc)
+                                        .strftime("%Y-%m-%dT%H:%M:%S.000Z"))
     req = yt.videos().insert(
         part="snippet,status",
         body=corpo,

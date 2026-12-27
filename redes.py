@@ -136,9 +136,10 @@ def _windsor(conector: str, conta: str, acao: str, params: dict) -> dict:
         raise RuntimeError(f"Windsor {e.code}: {detalhe}") from e
 
 
-def postar_facebook(video: Path, dados: dict, vid: str) -> str:
-    """Publica o vídeo como Reel na Página do Facebook. Devolve o resultado do Windsor."""
-    url = link_publico(video, f"short_{vid}.mp4")
+def postar_facebook(video: Path | None, dados: dict, vid: str, url: str | None = None) -> str:
+    """Publica o vídeo como Reel na Página do Facebook. Devolve o resultado do Windsor.
+    url: link público já guardado (postagem programada); senão sobe o vídeo agora."""
+    url = url or link_publico(video, f"short_{vid}.mp4")
     print(f"[redes] vídeo público em {url}")
     texto = (f"{dados['titulo']}\n\n{descricao_completa(dados)}\n\n"
              + _hashtags(dados).replace("#shorts", "#reels"))

@@ -139,6 +139,9 @@ def botoes_postagem(atual: str) -> dict:
     return {"inline_keyboard": [[
         {"text": f"{marca('automatica')}🤖 Automática", "callback_data": "modo:automatica"},
         {"text": f"{marca('manual')}✋ Manual", "callback_data": "modo:manual"},
+    ], [
+        {"text": "🕒 Programar 9h·13h·17h·20h", "callback_data": "horarios:padrao"},
+        {"text": "⏸️ Sem programar", "callback_data": "horarios:off"},
     ]]}
 
 
