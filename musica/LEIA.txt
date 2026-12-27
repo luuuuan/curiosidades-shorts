@@ -1,2 +1,7 @@
-Coloque aqui MP3s de música de fundo SEM direitos autorais (ex.: Biblioteca de Áudio do YouTube, Pixabay Music).
-O robô sorteia uma por vídeo e deixa baixinha atrás da narração. Sem MP3 aqui, o vídeo sai sem música.
+Músicas de fundo: o robô sorteia uma por vídeo e deixa baixinha atrás da narração.
+
+As 4 faixas mundo_curioso_*.mp3 foram criadas por síntese (musica/gerar_musicas.py), então são
+originais e não têm direitos autorais de terceiros: não dão reivindicação no YouTube nem no TikTok.
+
+Pode trocar ou somar outras MP3 SEM direitos autorais (ex.: Biblioteca de Áudio do YouTube,
+na opção "Atribuição não necessária"). Sem nenhuma MP3 aqui, o vídeo sai sem música.

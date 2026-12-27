@@ -9,7 +9,7 @@ LARGURA, ALTURA, FPS = 1080, 1920, 30
 RAIZ = Path(__file__).parent
 LOGO = RAIZ / "assets" / "logo.png"     # marca d'água (PNG com fundo transparente)
 PASTA_MUSICA = RAIZ / "musica"           # coloque aqui MP3s sem direitos autorais
-VOLUME_MUSICA = 0.12
+VOLUME_MUSICA = 0.09  # baixinha atrás da narração (0.12 ficou um pouco alto)
 
 
 def _rodar(cmd: list[str]) -> None:
