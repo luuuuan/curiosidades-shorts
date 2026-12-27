@@ -88,10 +88,12 @@ REGRAS DE FATO
   convite ou frase de ligação sem fato: "sem fato".
 
 REGRAS DE ESCRITA
-- 5 a 7 frases, {minimo} a {maximo} palavras no total. Cada frase vira uma cena.
+- 6 ou 7 frases, {minimo} a {maximo} palavras no total. Cada frase vira uma cena.
 - Escreva pra ser OUVIDO, como quem conta um caso pra um amigo. Uma frase puxa a outra, com
-  "só que", "aí", "enquanto", "porque". Misture frases longas (15 a 22 palavras) com uma ou duas
-  curtas de impacto. Uma lista de frases curtas e soltas soa como robô.
+  "só que", "aí", "enquanto", "porque". Frases de 10 a 16 palavras, com uma ou duas
+  curtas de impacto. Acima de 17 palavras a cena fica longa e as pessoas saem. Uma lista de frases curtas e soltas soa como robô.
+- A 2ª frase já traz outra coisa estranha do bicho. Lugar, data e profundidade só no fim, ou nem
+  entram: contar isso no começo foi onde mais gente saiu.
 - Corte o óbvio ("nadando na água") e o que não ajuda a história (quem achou, como identificou).
 - Confira concordância e leia em voz alta: "bombas verdes", nunca "bombas verde".
 - Exemplo do tom: "Mas experimenta incomodar. Aí ele solta uma dessas bombas, que acende em verde,

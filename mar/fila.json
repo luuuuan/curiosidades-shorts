@@ -167,19 +167,19 @@
    "titulo": "A lula que quase ninguém viu 🦑",
    "tela": "QUASE NINGUÉM VIU",
    "frases": [
-    "Só viram essa lula umas doze vezes.",
-    "Ela vive espalhada pelo oceano profundo do mundo inteiro, mas quase nunca aparece pra uma câmera.",
-    "Essa aqui é adulta, e passou na frente de um robô no Golfo do México, em 2021.",
-    "Estava a mais de dois mil metros, e pra ela isso nem é tão fundo.",
-    "Nenhuma outra lula conhecida vive em lugar tão profundo: o recorde dela passa dos quatro mil e setecentos metros.",
+    "Essa lula quase nunca foi vista.",
+    "E não é porque ela mora num cantinho escondido: ela vive no oceano profundo do mundo inteiro.",
+    "Só que, quando gravaram essa aqui, existiam umas doze aparições confirmadas no planeta.",
+    "E onde ela se esconde tão bem? Nenhuma outra lula conhecida vive tão fundo.",
+    "O recorde dela passa de quatro mil e setecentos metros, quase cinco quilômetros pra baixo.",
     "Por isso, guarda bem essa imagem:"
    ],
    "fontes": [
     "only roughly a dozen sightings have been confirmed worldwide",
     "bigfin squid are widely distributed throughout the world's deep ocean",
-    "we captured an adult bigfin squid on camera during Dive 10 of Windows to the Deep 2021 off the West Florida Escarpment in the Gulf of Mexico",
-    "The squid seen in this video was at 2,385 meters",
-    "bigfin squid can live deeper than any other known squid, and the current depth record for a bigfin squid is 4,735 meters",
+    "only roughly a dozen sightings have been confirmed worldwide",
+    "bigfin squid can live deeper than any other known squid",
+    "the current depth record for a bigfin squid is 4,735 meters",
     "sem fato"
    ],
    "profundidade_m": 2385,
@@ -247,18 +247,18 @@
    "tela": "DE ONDE SAI ISSO?",
    "frases": [
     "Esse bicho enche baldes de gosma.",
-    "É o peixe-bruxa, e está vendo essa fileira de furinhos na lateral do corpo?",
-    "É dali que sai o muco, que ele usa pra se proteger dos predadores.",
-    "E não é pouco: já se sabe de peixe-bruxa que produziu mais de vinte litros, o bastante pra encher dois baldes.",
-    "Esse aqui estava tranquilo, a quase mil metros de profundidade, na costa oeste dos Estados Unidos.",
-    "Mas se um dia for mexer com ele, lembra:"
+    "E o segredo está nessa fileira de furinhos que ele tem na lateral do corpo.",
+    "É dali que sai o muco, que serve de proteção contra os predadores.",
+    "Mas quanto sai dali? Já teve peixe-bruxa que produziu mais de vinte litros.",
+    "Dá pra encher dois baldes só com a gosma de um bicho desses.",
+    "Então, se um dia encostar nele, lembra:"
    ],
    "fontes": [
     "Hagfish have been known to produce as much as six gallons of mucus",
     "The holes running along the side of the hagfish",
     "where it produces mucus as a protection against predators",
     "Hagfish have been known to produce as much as six gallons of mucus",
-    "This hagfish was observed at a depth of 970 meters",
+    "Hagfish have been known to produce as much as six gallons of mucus",
     "sem fato"
    ],
    "profundidade_m": 970,
@@ -300,13 +300,13 @@
     "zoom": 1
    },
    {
-    "inicio": 5.4,
+    "inicio": 7.2,
     "x": 0.72,
-    "y": 0.75,
+    "y": 0.95,
     "zoom": 1.3
    },
    {
-    "inicio": 43.3,
+    "inicio": 43.2,
     "x": 0.6,
     "y": 0.4,
     "zoom": 1.1
@@ -326,16 +326,16 @@
    "tela": "TRANSPARENTE?",
    "frases": [
     "Dá pra ver tudo dentro dela.",
-    "É uma lula de vidro, filmada no Alasca a setecentos metros de profundidade.",
-    "Essa coisa vermelha no meio do corpo é a glândula que faz a digestão, e as duas meias-luas brancas do lado são as brânquias.",
-    "Agora repara embaixo dos olhos, porque ali ficam órgãos que produzem luz.",
-    "E esse movimento esquisito que ela faz com o olho? Os cientistas acham que é ela piscando.",
+    "Essa coisa vermelha no meio do corpo é a glândula que faz a digestão.",
+    "E as duas meias-luas brancas do lado? São as brânquias, por onde ela respira.",
+    "Só que o mais estranho está no rosto: embaixo de cada olho tem órgãos que produzem luz.",
+    "E repara no olho mexendo: os cientistas acham que é ela piscando.",
     "Então não adianta tentar se esconder:"
    ],
    "fontes": [
     "The red organ in the center of the squid is its digestive gland",
-    "Amazing footage of a glass squid, Taonius borealis, seen at a depth of 700 meters",
-    "flanked on either side by two white, crescent-shaped organs that are the squid’s gills",
+    "The red organ in the center of the squid is its digestive gland",
+    "two white, crescent-shaped organs that are the squid’s gills",
     "Also visible below each eye are photophores, which are light-producing organs",
     "The eye movements shown in the video are thought to be the squid blinking",
     "sem fato"
@@ -361,16 +361,16 @@
     "zoom": 1
    },
    {
-    "inicio": 5,
-    "x": 0.515,
-    "y": 0.45,
-    "zoom": 1.2
-   },
-   {
     "inicio": 25.5,
-    "x": 0.51,
+    "x": 0.52,
     "y": 0.5,
     "zoom": 1
+   },
+   {
+    "inicio": 29.9,
+    "x": 0.48,
+    "y": 0.5,
+    "zoom": 1.1
    },
    {
     "inicio": 48,
@@ -405,16 +405,18 @@
    "tela": "ELE TEM UMA VARA",
    "frases": [
     "Esse peixe pesca com a própria cabeça.",
-    "Ele tem duas varinhas compridas que saem do meio dos olhos, e quando bate a fome, balança uma delas, ou as duas, na frente da boca.",
-    "O resto é paciência: parado no chão, todo manchado, ele some no meio dos corais.",
-    "Aí o peixinho chega perto por causa da isca, e dá de cara com centenas de dentes compridos e afiados.",
-    "E quase não dá tempo de fugir, porque o bote dele é um dos mais rápidos entre todos os peixes.",
-    "Então, se vir uma varinha balançando lá embaixo, desconfia:"
+    "Do meio dos olhos saem duas varinhas compridas, e ele balança a isca na frente da boca.",
+    "Enquanto isso, fica parado no fundo, todo manchado, e some no meio dos corais.",
+    "O peixinho vê aquilo, acha que é comida e chega mais perto.",
+    "Só que atrás da isca tem centenas de dentes compridos e afiados.",
+    "E o bote é um dos mais rápidos entre todos os peixes.",
+    "Então, se vir uma varinha balançando, desconfia:"
    ],
    "fontes": [
     "Two very long dorsal fin rays sprout from between its eyes",
     "it dangles one or both of these fishing poles in front of its enormous jaws",
     "the goosefish hides motionless on the seafloor",
+    "it uses a fishing lure to attract fishes and shrimps",
     "equipped with hundreds of long sharp teeth",
     "This deep-sea angler has one of the fastest strike motions of any fish",
     "sem fato"
@@ -458,6 +460,12 @@
     "zoom": 1
    },
    {
+    "inicio": 43.4,
+    "x": 0.75,
+    "y": 0.5,
+    "zoom": 1.2
+   },
+   {
     "inicio": 30,
     "x": 0.76,
     "y": 0.5,
@@ -484,17 +492,19 @@
    "tela": "PEIXE FANTASMA",
    "frases": [
     "Nunca tinham visto um desses vivo.",
-    "Foi em 2016, na região das Marianas, a uns dois mil e quinhentos metros de profundidade.",
-    "Ele tem só uns dez centímetros, a pele é transparente, feito gelatina, e não tem escama nenhuma.",
-    "Os olhos são bem reduzidos e não têm cor, e por isso tudo ele parece um fantasminha.",
-    "Os especialistas já conheciam essa família de peixes, mas era a primeira vez que um deles aparecia nadando na frente de alguém.",
-    "Dá pra imaginar a cara deles na hora:"
+    "A pele dele é transparente, parece gelatina, e não tem uma escama sequer.",
+    "Os olhos são bem reduzidos e não têm cor nenhuma, que nem um fantasma.",
+    "E ele cabe na sua mão: tem só uns dez centímetros.",
+    "Só que a ciência já sabia que essa família de peixes existia.",
+    "O que faltava era encontrar um nadando, e isso aconteceu em 2016, na região das Marianas.",
+    "Imagina a cara de quem viu primeiro:"
    ],
    "fontes": [
     "this is the first time that a fish in the family Aphyonidae has ever been seen alive",
-    "Seen while exploring a ridge feature at a depth of approximately 2,500 meters",
     "With its transparent, gelatinous skin, which lacked scales",
     "its highly reduced eyes that lacked pigment, the fish was truly a remarkable — and ghostly",
+    "the fish measured about 10 centimeters",
+    "belongs to a distinct family",
     "According to the experts, this is the first time that a fish in the family Aphyonidae has ever been seen alive",
     "sem fato"
    ],
@@ -519,12 +529,6 @@
     "zoom": 1.3
    },
    {
-    "inicio": 58.3,
-    "x": 0.65,
-    "y": 0.68,
-    "zoom": 1.2
-   },
-   {
     "inicio": 27.8,
     "x": 0.47,
     "y": 0.78,
@@ -538,9 +542,22 @@
    },
    {
     "inicio": 36,
-    "x": 0.63,
+    "x": 0.62,
     "y": 0.8,
     "zoom": 1.4
+   },
+   {
+    "inicio": 39.8,
+    "x": 0.66,
+    "y": 0.8,
+    "zoom": 1.25
+   },
+   {
+    "inicio": 58.3,
+    "x": 0.66,
+    "y": 0.7,
+    "zoom": 1.1,
+    "lento": 1.5
    },
    {
     "inicio": 45,
@@ -563,18 +580,18 @@
    "tela": "NÃO MEXA COM ELE",
    "frases": [
     "Esse verme anda armado com bombas.",
-    "Ele carrega no corpo uns saquinhos cheios de um líquido que brilha, e segue nadando tranquilo.",
-    "Mas experimenta incomodar.",
-    "Aí ele pode soltar uma dessas bombas, que acende em verde, e enquanto o predador se distrai com o clarão, o verme escapa.",
-    "Os cientistas acham que esse aqui é o bombardeiro-verde, filmado em 2021 no Atlântico Norte.",
-    "Então, se um dia você cruzar com ele, já sabe:"
+    "Ele deve ser o bombardeiro verde, que carrega saquinhos de um líquido que brilha.",
+    "Enquanto ninguém mexe com ele, fica só nadando, tranquilo.",
+    "Mas se alguém incomoda, ele pode soltar uma dessas bombas, que acende em verde.",
+    "O predador se distrai com o clarão, e é aí que o verme escapa.",
+    "Então, se um dia cruzar com ele, já sabe:"
    ],
    "fontes": [
     "it can release a glowing green “bomb.”",
-    "it has sacs of bioluminescent fluid",
-    "when disturbed",
-    "This burst of light distracts potential predators so that the worm can escape",
     "identified the worm as potentially a green bomber worm",
+    "we saw it swimming in the water column",
+    "when disturbed, it can release a glowing green “bomb.”",
+    "This burst of light distracts potential predators so that the worm can escape",
     "sem fato"
    ],
    "profundidade_m": null,
@@ -617,8 +634,8 @@
     "zoom": 1.5
    },
    {
-    "inicio": 35.2,
-    "x": 0.74,
+    "inicio": 36.8,
+    "x": 0.73,
     "y": 0.5,
     "zoom": 1.15
    },
@@ -640,21 +657,21 @@
  {
   "id": "okeanos-explorations-express-ex2301-gallery-media-ex2301-dive01-squid",
   "roteiro": {
-   "titulo": "Essa lula nasceu vesga 👀",
+   "titulo": "Essa lula é vesga mesmo 👀",
    "tela": "REPARA NO OLHO",
    "frases": [
     "Um olho dela é o dobro do outro.",
-    "Por isso o apelido é lula vesga: o olho esquerdo tem pelo menos o dobro do diâmetro do direito.",
-    "E não é defeito dessa aqui, não: todas as espécies da família são assim.",
-    "Ela apareceu a quinhentos e sessenta e um metros de profundidade, logo que o robô chegou no fundo.",
-    "Ficou ali, como quem anda na pontinha do pé, e depois foi embora.",
+    "E não é defeito, não: na família dela, todas as espécies são assim.",
+    "O grandão é sempre o esquerdo, com pelo menos o dobro do diâmetro do direito.",
+    "Por isso ela ganhou o apelido de lula vesga.",
+    "E olha o jeitinho dela, como se andasse no fundo do mar na pontinha do pé.",
     "Agora volta e repara de novo:"
    ],
    "fontes": [
     "the left eye is at least twice the diameter of the right eye",
-    "who have earned the common name “cock-eye squid” because in all species, the left eye is at least twice the diameter of the right eye",
     "in all species, the left eye is at least twice the diameter of the right eye",
-    "Upon reaching the seafloor at a depth of 561 meters",
+    "in all species, the left eye is at least twice the diameter of the right eye",
+    "who have earned the common name “cock-eye squid”",
     "appeared to “tiptoe” across the seafloor before moving along",
     "sem fato"
    ],
@@ -679,16 +696,16 @@
     "zoom": 1.2
    },
    {
-    "inicio": 5,
-    "x": 0.55,
-    "y": 0.42,
-    "zoom": 1.3
-   },
-   {
     "inicio": 12.2,
     "x": 0.5,
     "y": 0.42,
     "zoom": 1.4
+   },
+   {
+    "inicio": 5,
+    "x": 0.55,
+    "y": 0.42,
+    "zoom": 1.3
    },
    {
     "inicio": 20.8,
@@ -722,17 +739,19 @@
    "titulo": "Ele achou um banquete de ovos 🦀",
    "tela": "CENTENAS DE OVOS",
    "frases": [
-    "Esse caranguejo achou um banquete de ovos.",
-    "De longe, era só uma mancha branca na pedra, mas de perto apareceram centenas de ovos, provavelmente de peixe.",
+    "Esse bicho achou um banquete de ovos.",
+    "São centenas de uma vez, grudados na pedra, provavelmente de peixe.",
     "E ele nem disfarça: vai pegando com a garra e levando pra boca.",
-    "Só que ele não come sozinho, porque tem dezenas de bichinhos agarrados na boca dele, andando por cima de tudo.",
-    "Esse tipo de caranguejo come o que encontrar, até outros caranguejos, mas ovo de peixe ainda não estava no cardápio conhecido.",
+    "Agora olha bem pra boca dele, porque tem coisa andando ali.",
+    "São dezenas de bichinhos agarrados, passeando por cima enquanto ele come.",
+    "E ovo de peixe nem estava na lista conhecida do que esse caranguejo come.",
     "Então dá pra entender a pressa:"
    ],
    "fontes": [
     "the crab plucking eggs from the pile",
-    "A closer look revealed the patch to be a cluster of hundreds of eggs",
+    "a cluster of hundreds of eggs, proposed to have been deposited on the rock by a pallid sculpin",
     "with its major chelipeds (clawed legs) and eating them",
+    "crawling over the crab’s mouthparts",
     "we observed dozens of amphipods (distant crustacean relatives of the crab) clinging to and crawling over the crab’s mouthparts",
     "we can now safely add fish eggs to the menu as well",
     "sem fato"
@@ -776,6 +795,12 @@
     "zoom": 1
    },
    {
+    "inicio": 39.6,
+    "x": 0.52,
+    "y": 0.55,
+    "zoom": 1.25
+   },
+   {
     "inicio": 23.6,
     "x": 0.6,
     "y": 0.5,
@@ -802,18 +827,18 @@
    "tela": "ELA TEM BRAÇOS",
    "frases": [
     "Essa água-viva trocou tentáculos por braços.",
-    "As outras usam tentáculos que queimam pra pegar comida, mas ela usa esses braços grossos e carnudos aí embaixo.",
-    "E ela não é pequena, não: pode passar de um metro de diâmetro.",
-    "O apelido dela é grande vermelha, e está até no nome científico, que termina em granrojo.",
-    "Essa foi filmada no Alasca, a novecentos metros de profundidade, boiando devagar no escuro.",
+    "São esses aí embaixo, grossos e carnudos, e é com eles que ela pega comida.",
+    "As outras caçam com tentáculos que queimam, e ela resolve tudo no abraço.",
+    "E não pense que ela é pequena: pode passar de um metro de diâmetro.",
+    "É tão grande e tão vermelha que o apelido dela é justamente grande vermelha.",
     "Agora olha bem pra baixo dela:"
    ],
    "fontes": [
-    "use fleshy \"feeding arms,\" visible in this video, instead of stinging tentacles to capture food",
-    "Unlike other jellies, big red jellies use fleshy \"feeding arms,\"",
+    "instead of stinging tentacles to capture food",
+    "big red jellies use fleshy \"feeding arms,\"",
+    "instead of stinging tentacles to capture food",
     "these jellies can be over one meter",
-    "This “big red jelly,” Tiburonia granrojo",
-    "was observed during the 900-meter",
+    "Living up to their “big red” common name",
     "sem fato"
    ],
    "profundidade_m": 900,
@@ -881,17 +906,19 @@
    "tela": "ISSO É UM POLVO?",
    "frases": [
     "Esse polvo parece uma panqueca.",
-    "O apelido em inglês é esse mesmo, polvo-panqueca, e olhando ele esparramado no chão dá pra entender.",
-    "Mas chega mais perto e repara nesses pontinhos claros, que sobem pelos braços até a cabeça.",
-    "Ninguém sabe ao certo pra que servem, só que existe uma suspeita: talvez eles captem um pouco mais de luz, pra ajudar o bicho a perceber sombras.",
-    "Nesse mergulho, a oitocentos e catorze metros, apareceram logo dois.",
-    "Se alguém te perguntar, pode falar:"
+    "E chegando mais perto, aparecem uns pontinhos claros que sobem dos braços até a cabeça.",
+    "Pra que servem? Ninguém sabe ao certo, mas os cientistas têm uma suspeita.",
+    "Talvez eles captem um pouco mais de luz, naquela escuridão toda.",
+    "Assim o polvo conseguiria perceber uma sombra passando por perto.",
+    "E nesse dia não apareceu só um, não: foram logo dois.",
+    "Se alguém te perguntar o que é isso:"
    ],
    "fontes": [
     "These octopods are commonly referred to as the flapjack octopus",
-    "from this video, the name seems appropriate!",
     "you’ll see white spots running along the arms and up unto the head",
-    "it is suspected that they may gather additional light, allowing the animal to detect shadows",
+    "while the actual function of these is unknown, it is suspected",
+    "they may gather additional light",
+    "allowing the animal to detect shadows",
     "we were treated to sightings of not one but TWO flapjack octopods",
     "sem fato"
    ],
@@ -916,12 +943,6 @@
     "zoom": 1
    },
    {
-    "inicio": 41.3,
-    "x": 0.45,
-    "y": 0.45,
-    "zoom": 1
-   },
-   {
     "inicio": 21,
     "x": 0.5,
     "y": 0.5,
@@ -934,13 +955,25 @@
     "zoom": 1
    },
    {
+    "inicio": 67.3,
+    "x": 0.43,
+    "y": 0.5,
+    "zoom": 1.2
+   },
+   {
+    "inicio": 41.3,
+    "x": 0.45,
+    "y": 0.45,
+    "zoom": 1
+   },
+   {
     "inicio": 33,
     "x": 0.41,
     "y": 0.5,
     "zoom": 1
    },
    {
-    "inicio": 80.8,
+    "inicio": 80.7,
     "x": 0.53,
     "y": 0.5,
     "zoom": 1
