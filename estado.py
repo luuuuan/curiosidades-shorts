@@ -14,6 +14,20 @@ ROTEIROS = PASTA / "roteiros"
 DIRETRIZES = PASTA / "diretrizes.md"
 PENDENTES = PASTA / "pendentes"  # tarefas que falharam e esperam o botão "Tentar de novo"
 AJUSTES = PASTA / "ajustes.json"  # escolhas feitas pelo Telegram (ex.: postagem automática)
+AGENDADOS = PASTA / "agendados.json"  # vídeos programados esperando o horário
+
+
+def agendados() -> list[dict]:
+    try:
+        return json.loads(AGENDADOS.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+
+def salvar_agendados(lista: list[dict]) -> None:
+    PASTA.mkdir(parents=True, exist_ok=True)
+    AGENDADOS.write_text(json.dumps(sorted(lista, key=lambda a: a["quando"]),
+                                    ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def ajuste(chave: str, padrao=None):

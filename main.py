@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import traceback
+from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -120,14 +121,14 @@ def youtube_qualquer():
     return youtube(2) if config.YOUTUBE2_OK else youtube(1)
 
 
-def postar(video: Path, dados: dict, canal: int = 1) -> str:
+def postar(video: Path, dados: dict, canal: int = 1, publicar_em=None) -> str:
     from redes import descricao_completa
     from youtube_upload import definir_capa, enviar
     descricao = descricao_completa(dados)
     yt = youtube(canal)
     video_id = enviar(yt, video, dados["titulo"], descricao, dados["tags"],
                       corte=dados.get("tipo") == "corte",
-                      sintetico=dados.get("imagens_ia", True))
+                      sintetico=dados.get("imagens_ia", True), publicar_em=publicar_em)
     if dados.get("tipo") != "corte" and dados.get("capa_file_id"):
         import telegram_bot as tg
         with tempfile.TemporaryDirectory() as tmp:
@@ -137,6 +138,44 @@ def postar(video: Path, dados: dict, canal: int = 1) -> str:
             except Exception as e:  # noqa: BLE001  (o vídeo já está postado)
                 print(f"[main] não consegui pegar a capa no Telegram: {e}")
     return f"https://youtube.com/shorts/{video_id}"
+
+
+def _publicar(video: Path, dados: dict, vid: str, msg_id: int, file_id: str,
+              canal: int = 1) -> None:
+    """Posta no YouTube agora ou no próximo horário programado. Erro no YouTube sobe
+    (quem chamou devolve os botões de aprovar); o resto só avisa."""
+    import agenda
+    import redes
+    import telegram_bot as tg
+
+    nome = config.CANAL2_NOME if canal == 2 else config.CANAL1_NOME
+    principal = canal == 1 and dados.get("tipo") != "corte"
+    quando = agenda.proximo_horario() if principal else None
+    link = postar(video, dados, canal, publicar_em=quando)
+    if quando is None:
+        tg.enviar_texto(f"✅ Postado em {nome}!\n{link}", reply_to=msg_id)
+        if principal:
+            try:
+                _outras_redes(video, dados, vid, msg_id, file_id)
+            except Exception as e:  # noqa: BLE001
+                traceback.print_exc()
+                tg.enviar_texto(f"⚠️ Postei no YouTube, mas não consegui seguir pras outras "
+                                f"redes: {config.ocultar(e)}", reply_to=msg_id)
+        return
+    # programado: guarda o link público agora (aqui o GitHub deixa subir) pro Facebook depois
+    url = None
+    if redes.facebook_ok():
+        try:
+            url = redes.link_publico(video, f"short_{vid}.mp4")
+        except Exception as e:  # noqa: BLE001
+            print(f"[main] não consegui guardar o vídeo pro Facebook: {config.ocultar(e)}")
+    fila = estado.agendados()
+    fila.append({"vid": vid, "quando": quando.isoformat(), "link": link, "msg_id": msg_id,
+                 "file_id": file_id, "url_facebook": url})
+    estado.salvar_agendados(fila)
+    tg.enviar_texto(f"🗓️ Programado no YouTube pra {agenda.formatar(quando)}.\n{link}\n\n"
+                    "Nesse horário eu posto no Facebook e te mando a legenda do TikTok.",
+                    reply_to=msg_id)
 
 
 def postagem_automatica() -> bool:
@@ -170,20 +209,12 @@ def postar_e_avisar(roteiro: dict, video: Path) -> None:
     msg_id, file_id = msg["message_id"], msg["video"]["file_id"]
     print(f"[main] enviado pro Telegram (id {vid}); postando sozinho")
     try:
-        link = postar(video, roteiro, 1)
+        _publicar(video, roteiro, vid, msg_id, file_id)
     except Exception as e:  # noqa: BLE001
         traceback.print_exc()
         tg.trocar_botoes(msg_id, tg.botoes(vid))
         tg.enviar_texto(f"❌ Não consegui postar sozinho: {config.ocultar(e)}\n"
                         "Use os botões do vídeo pra postar na mão.", reply_to=msg_id)
-        return
-    tg.enviar_texto(f"✅ Postado em {config.CANAL1_NOME}!\n{link}", reply_to=msg_id)
-    try:
-        _outras_redes(video, roteiro, vid, msg_id, file_id)
-    except Exception as e:  # noqa: BLE001
-        traceback.print_exc()
-        tg.enviar_texto(f"⚠️ Postei no YouTube, mas não consegui seguir pras outras redes: "
-                        f"{config.ocultar(e)}", reply_to=msg_id)
 
 
 def mandar_pra_aprovacao(roteiro: dict, video: Path, aviso: str = "") -> None:
@@ -293,6 +324,54 @@ def cmd_gerar() -> int:
     return 1 if falhas == config.VIDEOS_POR_EXECUCAO else 0
 
 
+def cmd_agendados() -> int:
+    """Roda a cada 15 min: o que chegou no horário vai pro Facebook + legenda do TikTok."""
+    import agenda
+    import redes
+    import telegram_bot as tg
+
+    vencidos = agenda.vencidos()
+    if not vencidos:
+        print("[agenda] nada no horário")
+        return 0
+    for a in vencidos:
+        dados = estado.carregar_roteiro(a["vid"]) or {}
+        try:
+            tg.enviar_texto(f"⏰ No ar agora no YouTube!\n{a['link']}", reply_to=a.get("msg_id"))
+        except Exception as e:  # noqa: BLE001
+            print(f"[agenda] aviso não foi: {config.ocultar(e)}")
+        if a.get("url_facebook") and redes.facebook_ok() and dados:
+            try:
+                redes.postar_facebook(None, dados, a["vid"], url=a["url_facebook"])
+                tg.enviar_texto("✅ Reel postado no Facebook!", reply_to=a.get("msg_id"))
+            except Exception as e:  # noqa: BLE001
+                traceback.print_exc()
+                avisar_falha("O vídeo saiu no YouTube, mas o Facebook deu erro", e,
+                             {"acao": "facebook", "vid": a["vid"], "file_id": a.get("file_id")})
+        if dados:
+            try:
+                _legenda_tiktok(dados, a.get("msg_id"))
+            except Exception as e:  # noqa: BLE001
+                print(f"[agenda] legenda do TikTok não foi: {config.ocultar(e)}")
+        # sai da fila mesmo com erro: o vídeo já está no ar e o erro foi avisado
+        estado.salvar_agendados([x for x in estado.agendados() if x["vid"] != a["vid"]])
+    return 0
+
+
+def _texto_horarios() -> str:
+    import agenda
+    hs = agenda.horarios()
+    if not hs:
+        return "🕒 Programação DESLIGADA: aprovou, já vai ao ar."
+    fila = estado.agendados()
+    texto = ("🕒 Programação LIGADA: cada vídeo aprovado vai pro próximo horário livre: "
+             + ", ".join(hs) + ".")
+    if fila:
+        texto += "\n\nNa fila:\n" + "\n".join(
+            f"• {agenda.formatar(datetime.fromisoformat(a['quando']))}" for a in fila)
+    return texto
+
+
 def _texto_postagem(modo: str) -> str:
     if modo == "automatica":
         return ("⚙️ Postagem AUTOMÁTICA: cada vídeo novo é postado sozinho no YouTube (e no "
@@ -308,30 +387,16 @@ def _aprovar(cq: dict, vid: str, canal: int = 1) -> None:
     nome = config.CANAL2_NOME if canal == 2 else config.CANAL1_NOME
     tg.responder_clique(cq["id"], f"Postando em {nome}...")
     tg.trocar_botoes(msg["message_id"], None)
-    youtube_ok, dados = False, {}
     try:
         dados = estado.carregar_roteiro(vid) or tg.ler_legenda(msg.get("caption", ""))
         with tempfile.TemporaryDirectory() as tmp:
             video = tg.baixar(msg["video"]["file_id"], Path(tmp) / "short.mp4")
-            link = postar(video, dados, canal)
-            tg.enviar_texto(f"✅ Postado em {nome}!\n{link}", reply_to=msg["message_id"])
-            youtube_ok = True
+            _publicar(video, dados, vid, msg["message_id"], msg["video"]["file_id"], canal)
     except Exception as e:  # noqa: BLE001
         traceback.print_exc()
         tg.trocar_botoes(msg["message_id"], tg.botoes(vid))
         tg.enviar_texto(f"❌ Erro ao postar: {config.ocultar(e)}\nPode tentar Aprovar de novo.",
                         reply_to=msg["message_id"])
-        return
-    # já está no YouTube: daqui pra frente nenhum erro volta os botões de aprovar
-    if youtube_ok and canal == 1 and dados.get("tipo") != "corte":
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                video = tg.baixar(msg["video"]["file_id"], Path(tmp) / "short.mp4")
-                _outras_redes(video, dados, vid, msg["message_id"], msg["video"]["file_id"])
-        except Exception as e:  # noqa: BLE001
-            traceback.print_exc()
-            tg.enviar_texto(f"⚠️ Postei no YouTube, mas não consegui seguir pras outras redes: "
-                            f"{config.ocultar(e)}", reply_to=msg["message_id"])
 
 
 def _outras_redes(video: Path, dados: dict, vid: str, msg_id: int, file_id: str) -> None:
@@ -348,6 +413,13 @@ def _outras_redes(video: Path, dados: dict, vid: str, msg_id: int, file_id: str)
             traceback.print_exc()
             avisar_falha("Postei no YouTube, mas o Facebook deu erro", e,
                          {"acao": "facebook", "vid": vid, "file_id": file_id})
+    _legenda_tiktok(dados, msg_id)
+
+
+def _legenda_tiktok(dados: dict, msg_id: int) -> None:
+    import redes
+    import telegram_bot as tg
+
     # botão de copiar do Telegram aceita até 256 caracteres
     legenda = redes.texto_tiktok(dados, limite=256)
     tg.enviar_texto("📱 Legenda pro TikTok (toque em Copiar e cole ao postar o vídeo "
@@ -481,6 +553,11 @@ def cmd_revisar() -> int:
                     _pedir_ajuste(cq, vid)
                 elif acao == "tentar":
                     _tentar_de_novo(cq, vid)
+                elif acao == "horarios":
+                    import agenda
+                    estado.salvar_ajuste("horarios", agenda.PRESET if vid == "padrao" else [])
+                    tg.responder_clique(cq["id"], "Pronto!")
+                    tg.enviar_texto(_texto_horarios(), markup=tg.teclado())
                 elif acao == "modo" and vid in ("automatica", "manual"):
                     estado.salvar_ajuste("postagem", vid)
                     tg.responder_clique(cq["id"], "Pronto!")
@@ -506,8 +583,24 @@ def cmd_revisar() -> int:
                     cmd_cortes(link)
                 elif texto.lower() in ("/postagem", tg.BOTAO_POSTAGEM.lower()):
                     atual = "automatica" if postagem_automatica() else "manual"
-                    tg.enviar_texto(_texto_postagem(atual) + "\n\nQuer trocar?",
-                                    markup=tg.botoes_postagem(atual))
+                    tg.enviar_texto(
+                        _texto_postagem(atual) + "\n\n" + _texto_horarios()
+                        + "\n\nPra escolher outros horários: /horarios 10 15 19:30",
+                        markup=tg.botoes_postagem(atual))
+                elif texto.lower().startswith("/horarios") or texto.lower().startswith("/horários"):
+                    import agenda
+                    resto = texto.split(maxsplit=1)[1] if " " in texto else ""
+                    if resto.strip().lower() in ("off", "desligar", "nao", "não", "0"):
+                        estado.salvar_ajuste("horarios", [])
+                    elif resto.strip():
+                        hs = agenda.ler_horarios(resto)
+                        if hs:
+                            estado.salvar_ajuste("horarios", hs)
+                        else:
+                            tg.enviar_texto("Não entendi os horários. Ex.: /horarios 9 13 17:30")
+                            continue
+                    tg.enviar_texto(_texto_horarios() + "\n\nTrocar: /horarios 10 15 19:30 · "
+                                    "Desligar: /horarios off", markup=tg.teclado())
                 elif texto.lower() in ("/metricas", "/métricas", tg.BOTAO_METRICAS.lower()):
                     import metricas
                     try:
@@ -528,7 +621,8 @@ def cmd_revisar() -> int:
                         f"• {tg.BOTAO_NOVO}: gera um vídeo agora\n"
                         f"• {tg.BOTAO_CORTES}: procura um vídeo Creative Commons e faz cortes\n"
                         f"• {tg.BOTAO_METRICAS}: resumo dos últimos 28 dias do canal\n"
-                        f"• {tg.BOTAO_POSTAGEM}: postar sozinho ou esperar seu ✅\n"
+                        f"• {tg.BOTAO_POSTAGEM}: postar sozinho ou esperar seu ✅, e programar "
+                        "horários (/horarios 9 13 17)\n"
                         "Nos vídeos, use ✅ pra postar e ✏️ pra pedir ajuste (responda a mensagem "
                         "'✏️ O que precisa melhorar').\n"
                         "Pra cortar um vídeo específico: /corte <link do YouTube>.",
@@ -548,6 +642,8 @@ if __name__ == "__main__":
     comando = sys.argv[1] if len(sys.argv) > 1 else "gerar"
     if comando == "revisar":
         sys.exit(cmd_revisar())
+    if comando == "agendados":
+        sys.exit(cmd_agendados())
     if comando == "cortes":
         sys.exit(cmd_cortes(sys.argv[2] if len(sys.argv) > 2 else None,
                             sys.argv[3] if len(sys.argv) > 3 else None))

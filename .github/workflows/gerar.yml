@@ -90,6 +90,10 @@ jobs:
           CORTES_TEMAS: ${{ vars.CORTES_TEMAS }}
           YT_PRIVACY: public
           VIDEOS_POR_EXECUCAO: "1"
+          # postagem automática: Facebook (Windsor) e link público do vídeo (Release)
+          WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
+          WINDSOR_FACEBOOK_ID: ${{ vars.WINDSOR_FACEBOOK_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python main.py gerar
 
       # Salva o estado no branch "estado". O commit também evita que o GitHub pause o
