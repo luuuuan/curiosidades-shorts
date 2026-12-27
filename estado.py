@@ -13,6 +13,24 @@ PASTA = Path(__file__).with_name("estado")
 ROTEIROS = PASTA / "roteiros"
 DIRETRIZES = PASTA / "diretrizes.md"
 PENDENTES = PASTA / "pendentes"  # tarefas que falharam e esperam o botão "Tentar de novo"
+AJUSTES = PASTA / "ajustes.json"  # escolhas feitas pelo Telegram (ex.: postagem automática)
+
+
+def ajuste(chave: str, padrao=None):
+    try:
+        return json.loads(AJUSTES.read_text(encoding="utf-8")).get(chave, padrao)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return padrao
+
+
+def salvar_ajuste(chave: str, valor) -> None:
+    try:
+        dados = json.loads(AJUSTES.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        dados = {}
+    dados[chave] = valor
+    PASTA.mkdir(parents=True, exist_ok=True)
+    AJUSTES.write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def novo_id() -> str:

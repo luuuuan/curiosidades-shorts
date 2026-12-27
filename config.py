@@ -158,6 +158,9 @@ CORTES_POR_VIDEO = int(_env("CORTES_POR_VIDEO", "2"))
 TELEGRAM_BOT_TOKEN = _env("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = _env("TELEGRAM_CHAT_ID", "")
 APROVACAO = bool(TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID)
+# "manual" (espera o ✅ no Telegram) ou "automatica" (posta sozinho e só avisa).
+# Dá pra trocar pelo botão ⚙️ Postagem no Telegram; isto aqui é só o valor inicial.
+POSTAGEM_PADRAO = os.getenv("POSTAGEM", "manual").strip().lower() or "manual"
 
 # Quantos vídeos cada execução do cron produz
 VIDEOS_POR_EXECUCAO = int(_env("VIDEOS_POR_EXECUCAO", "1"))
