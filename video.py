@@ -8,7 +8,7 @@ from pathlib import Path
 LARGURA, ALTURA, FPS = 1080, 1920, 30
 RAIZ = Path(__file__).parent
 LOGO = RAIZ / "assets" / "logo.png"     # marca d'água (PNG com fundo transparente)
-Y_LOGO = 1050  # topo da logo no vídeo; a legenda vem logo abaixo
+Y_LOGO = 1140  # topo da logo no vídeo; a legenda vem logo abaixo
 PASTA_MUSICA = RAIZ / "musica"           # coloque aqui MP3s sem direitos autorais
 VOLUME_MUSICA = 0.09  # baixinha atrás da narração (0.12 ficou um pouco alto)
 
@@ -99,7 +99,7 @@ def _tempo_ass(s: float) -> str:
 
 
 def gerar_legenda(palavras: list[tuple], destino: Path, max_palavras: int = 3,
-                  margem: int = 400, titulo: str | None = None,
+                  margem: int = 310, titulo: str | None = None,
                   titulo_inicio: float = 0.0, titulo_segundos: float = 5.0) -> Path:
     """Legenda estilo Shorts: blocos curtos, caixa alta, contorno grosso."""
     cabecalho = f"""[Script Info]
@@ -201,8 +201,8 @@ def montar_video(visuais: list[Path], duracoes: list[float], audio: Path,
     if marca and LOGO.exists():
         entradas += ["-i", str(LOGO)]
         partes.append(f"[{idx}:v]scale=250:-1,format=rgba,colorchannelmixer=aa=0.9[logo]")
-        # centralizada, ACIMA da legenda (que fica embaixo, a 400 px do pé, fora da faixa
-        # do título/canal do YouTube): logo de 250x188 entre y=1050 e 1238
+        # centralizada, ACIMA da legenda (que fica embaixo, a 310 px do pé, fora da faixa
+        # do título/canal do YouTube): logo de 250x188 entre y=1140 e 1328
         partes.append(f"{atual_leg}[logo]overlay=(W-w)/2:{Y_LOGO}[final]")
         idx += 1
     else:
