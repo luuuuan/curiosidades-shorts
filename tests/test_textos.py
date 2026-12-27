@@ -26,11 +26,20 @@ def test_descricao_completa_sem_fonte_e_com_creditos_numa_linha():
     dados = {"descricao": "Texto.", "fonte": "Australian Museum",
              "creditos": ["A (CC BY 4.0), via Wikimedia Commons", "A (CC BY 4.0)"],
              "credito_pexels": True}
-    assert redes.descricao_completa(dados) == "Texto.\n\n📷 A (CC BY 4.0), Pexels"
+    p = redes._pergunta_comentario(dados)
+    assert redes.descricao_completa(dados) == f"Texto.\n\n{p}\n\n📷 A (CC BY 4.0), Pexels"
 
 
 def test_descricao_sem_creditos():
-    assert redes.descricao_completa({"descricao": "Só isso."}) == "Só isso."
+    dados = {"descricao": "Só isso.", "titulo": "Um título"}
+    assert redes.descricao_completa(dados) == "Só isso.\n\n" + redes._pergunta_comentario(dados)
+
+
+def test_pergunta_fixa_por_video_e_sem_pergunta_em_corte():
+    a = {"descricao": "x", "titulo": "O ouro da Terra"}
+    assert redes._pergunta_comentario(a) == redes._pergunta_comentario(dict(a))
+    assert redes._pergunta_comentario(a) in redes.PERGUNTAS
+    assert redes._pergunta_comentario({"tipo": "corte", "titulo": "x"}) == ""
 
 
 def test_texto_tiktok_troca_shorts_por_fyp_e_cabe_no_limite():

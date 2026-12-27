@@ -21,6 +21,7 @@ Regras:
   rejeitado. Para render 1 minuto sem enrolar, aprofunde: o porquê, um número concreto, uma
   comparação do dia a dia e um detalhe que quase ninguém conhece.
 - FORMATO deste vídeo: {formato}
+- ASSUNTO deste vídeo: {assunto}
 - GANCHO (cena 1): no máximo 12 palavras, já com a parte mais chocante do fato. Proibido
   começar com 'Você sabia', 'Olá', 'Hoje', 'Neste vídeo', 'Vamos' ou qualquer apresentação.
   Bons exemplos: 'Existe um animal que nunca morre de velhice.' / 'O Brasil já teve dois
@@ -108,6 +109,22 @@ FORMATOS = [
 # 'Terra gira mais rápido que o som' 140% (loop), E SE 53%, fatos de animais 35%.
 # Amostra pequena: pesos suaves, nenhum formato some. Mesma ordem da lista FORMATOS.
 PESOS_FORMATOS = [1, 1, 1, 3, 3, 3, 3]
+
+
+# Espaço e planeta Terra puxam o topo nas duas redes (Facebook: 'O ouro da Terra veio de
+# uma colisão de estrelas?' 1,4 mil views e metade dos seguidores do mês; YouTube: 'E se a
+# Terra dobrasse', 'A Terra gira mais rápido que o som'). Cerca de metade dos vídeos sai
+# nesse assunto; o resto fica livre pra não cansar o público.
+ASSUNTO_FORTE = ("ESPAÇO, UNIVERSO OU PLANETA TERRA (estrelas, Sol, Lua, planetas, buracos "
+                 "negros, origem dos elementos, oceanos, continentes, atmosfera, clima "
+                 "extremo). Prefira o que parece impossível ou desmente uma crença comum.")
+ASSUNTO_LIVRE = ("livre (história, animais, corpo humano, objetos do dia a dia, ciência...). "
+                 "Varie em relação aos títulos já feitos.")
+CHANCE_ASSUNTO_FORTE = 0.5
+
+
+def _sortear_assunto() -> str:
+    return ASSUNTO_FORTE if random.random() < CHANCE_ASSUNTO_FORTE else ASSUNTO_LIVRE
 
 
 def _sortear_formato(excluir: str | None = None) -> str:
@@ -489,7 +506,9 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
     formato = _sortear_formato()
     if anterior and anterior.get("formato"):
         formato = next((f for f in FORMATOS if f.startswith(anterior["formato"].upper())), formato)
-    print(f"[roteiro] formato: {formato.split(':')[0]}")
+    assunto = ASSUNTO_LIVRE if anterior else _sortear_assunto()
+    print(f"[roteiro] formato: {formato.split(':')[0]} · assunto: "
+          f"{'espaço/Terra' if assunto == ASSUNTO_FORTE else 'livre'}")
     ultimo_erro = None
     correcao = ""
     reprovacoes = 0
@@ -502,7 +521,8 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
             reprovacoes = 0
         try:
             roteiro = _perguntar(
-                PROMPT_ROTEIRO.format(anteriores=anteriores, extras=extras, formato=formato) + correcao
+                PROMPT_ROTEIRO.format(anteriores=anteriores, extras=extras, formato=formato,
+                                      assunto=assunto) + correcao
             )
             roteiro = _completar_se_curto(_encurtar_se_longo(_completar_se_curto(roteiro)))
             _validar(roteiro)
