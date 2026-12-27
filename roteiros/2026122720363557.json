@@ -1,0 +1,88 @@
+{
+  "tema": "Velocidade da luz comparada com a Terra",
+  "titulo": "A luz daria sete voltas na Terra num segundo",
+  "descricao": "A luz viaja a cerca de trezentos mil quilômetros por segundo, uma velocidade tão absurda que ela conseguiria dar sete voltas completas ao redor do nosso planeta em apenas um único segundo. Para entender melhor, a circunferência da Terra na linha do equador é de aproximadamente quarenta mil quilômetros, o que torna essa façanha cósmica ainda mais impressionante.",
+  "fonte": "NASA Science, Light Speed Measurements",
+  "tags": [
+    "shorts",
+    "curiosidades",
+    "ciencia",
+    "espacio",
+    "fisica"
+  ],
+  "estilo_voz": "Enthusiastic, fast-paced, and mind-blown tone in Brazilian Portuguese",
+  "cenas": [
+    {
+      "narracao": "A luz daria sete voltas na Terra num segundo.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical cinematic view of Planet Earth from space with a bright beam of light circling it rapidly, dark space background, highly detailed",
+      "busca": "Earth from space"
+    },
+    {
+      "narracao": "Para você ter uma ideia exata, a circunferência da Terra na linha do equador mede cerca de quarenta mil quilômetros.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical 3D map of Planet Earth showing the equator line glowing with data points, dark background, highly detailed",
+      "busca": "Earth equator map"
+    },
+    {
+      "narracao": "Mas o motivo dessa velocidade é ainda mais impressionante para a física moderna.",
+      "visual": "imagem",
+      "prompt_imagem": "Abstract visualization of light particles moving at extreme speed in the universe, vibrant colors, vertical format, highly detailed",
+      "busca": "speed of light"
+    },
+    {
+      "narracao": "Ela viaja a trezentos mil quilômetros por cada segundo contado no relógio.",
+      "visual": "video",
+      "prompt_imagem": "Cinematic vertical shot of deep space with glowing stars and glowing light streaks, highly detailed",
+      "busca": "deep space stars"
+    },
+    {
+      "narracao": "Isso significa que a luz cruza oceanos inteiros num piscar de olhos, percorrendo distâncias gigantescas em frações de segundo.",
+      "visual": "video",
+      "prompt_imagem": "Vertical drone shot of the blue Atlantic ocean waves crashing, sunny day, realistic and clear",
+      "busca": "ocean waves aerial"
+    },
+    {
+      "narracao": "Para ir do Sol até aqui, numa distância de cento e cinquenta milhões de quilômetros, ela gasta apenas oito minutos.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical shot of the Sun burning in space with solar flares, highly detailed",
+      "busca": "Sun space"
+    },
+    {
+      "narracao": "Nenhum objeto criado pelo homem na história chega perto disso, já que a espaçonave mais rápida viaja a frações minúsculas dessa marca.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical futuristic rocket launching into the dark night sky, bright fire, cinematic shot",
+      "busca": "rocket launch"
+    },
+    {
+      "narracao": "É a velocidade limite imposta pelas leis da física do próprio universo que habitamos.",
+      "visual": "imagem",
+      "prompt_imagem": "Abstract vertical glowing cosmic grid representing physics laws in the universe, dark background",
+      "busca": "cosmos galaxy"
+    },
+    {
+      "narracao": "Nenhuma matéria ou informação consegue viajar pelo espaço mais rápido do que a própria luz.",
+      "visual": "video",
+      "prompt_imagem": "Vertical cinematic shot of glowing nebula in deep space, purple and blue colors, highly detailed",
+      "busca": "nebula space"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Velocidade da luz",
+    "Wikipédia (en): Speed of light",
+    "Wikipédia (pt): Eratóstenes",
+    "Wikipédia (en): Earth's circumference",
+    "Wikipédia (pt): Unidade astronômica",
+    "Wikipédia (en): Astronomical unit",
+    "Speed_of_light",
+    "What Is the Speed of Light? Exact Value, Formula & Facts"
+  ],
+  "formato": "COMPARAÇÃO",
+  "imagens_ia": true,
+  "creditos": [
+    "Ken Crawford (CC BY-SA 3.0), via Wikimedia Commons",
+    "commons.wikimedia.org/wiki/File%3ACone_Nebula_%28NGC_2264%29_Star-Forming_Pillar_of_Gas_and_Dust.jpg (CC BY 4.0)"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAICP2sxdtRztcQIR4nuXgmABZOKD_erAAJpDWsb6OiJRSqHnmmgJwvJAQADAgADdwADPQQ"
+}
