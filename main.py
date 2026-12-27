@@ -136,10 +136,13 @@ def postar(video: Path, dados: dict, canal: int = 1) -> str:
     return f"https://youtube.com/shorts/{video_id}"
 
 
-def mandar_pra_aprovacao(roteiro: dict, video: Path, aviso: str = "") -> None:
+def postagem_automatica() -> bool:
+    return estado.ajuste("postagem", config.POSTAGEM_PADRAO) == "automatica"
+
+
+def _enviar_capa(roteiro: dict, video: Path, vid: str) -> None:
     import telegram_bot as tg
 
-    vid = estado.novo_id()
     capa = video.parent / "capa.jpg"
     if roteiro.get("tipo") != "corte" and capa.exists():
         try:
@@ -147,6 +150,44 @@ def mandar_pra_aprovacao(roteiro: dict, video: Path, aviso: str = "") -> None:
             roteiro["capa_file_id"] = foto["photo"][-1]["file_id"]
         except Exception as e:  # noqa: BLE001
             print(f"[main] não consegui mandar a capa: {e}")
+
+
+def postar_e_avisar(roteiro: dict, video: Path) -> None:
+    """Postagem automática: manda o vídeo pro Telegram (sem esperar aprovação), posta no
+    YouTube e nas outras redes e avisa. Se o YouTube falhar, o vídeo ganha os botões de
+    aprovar pra você postar na mão."""
+    import telegram_bot as tg
+
+    vid = estado.novo_id()
+    _enviar_capa(roteiro, video, vid)
+    estado.salvar_roteiro(vid, roteiro)
+    legenda = ("🤖 Postagem automática ligada: postando agora.\n\n"
+               + tg.montar_legenda(roteiro, vid))
+    msg = tg.enviar_video(video, legenda)
+    msg_id, file_id = msg["message_id"], msg["video"]["file_id"]
+    print(f"[main] enviado pro Telegram (id {vid}); postando sozinho")
+    try:
+        link = postar(video, roteiro, 1)
+    except Exception as e:  # noqa: BLE001
+        traceback.print_exc()
+        tg.trocar_botoes(msg_id, tg.botoes(vid))
+        tg.enviar_texto(f"❌ Não consegui postar sozinho: {config.ocultar(e)}\n"
+                        "Use os botões do vídeo pra postar na mão.", reply_to=msg_id)
+        return
+    tg.enviar_texto(f"✅ Postado em {config.CANAL1_NOME}!\n{link}", reply_to=msg_id)
+    try:
+        _outras_redes(video, roteiro, vid, msg_id, file_id)
+    except Exception as e:  # noqa: BLE001
+        traceback.print_exc()
+        tg.enviar_texto(f"⚠️ Postei no YouTube, mas não consegui seguir pras outras redes: "
+                        f"{config.ocultar(e)}", reply_to=msg_id)
+
+
+def mandar_pra_aprovacao(roteiro: dict, video: Path, aviso: str = "") -> None:
+    import telegram_bot as tg
+
+    vid = estado.novo_id()
+    _enviar_capa(roteiro, video, vid)
     estado.salvar_roteiro(vid, roteiro)
     legenda = (aviso + "\n\n" if aviso else "") + tg.montar_legenda(roteiro, vid)
     tg.enviar_video(video, legenda, tg.botoes(vid))
@@ -234,6 +275,8 @@ def cmd_gerar() -> int:
                     destino = saida / f"{estado.novo_id()}.mp4"
                     shutil.copy(video, destino)
                     print(f"[main] DRY_RUN: vídeo salvo em {destino}")
+                elif config.APROVACAO and postagem_automatica():
+                    postar_e_avisar(roteiro, video)
                 elif config.APROVACAO:
                     mandar_pra_aprovacao(roteiro, video)
                 else:
@@ -245,6 +288,14 @@ def cmd_gerar() -> int:
             if config.APROVACAO and not config.DRY_RUN:
                 avisar_falha("Não consegui gerar o vídeo", e, {"acao": "gerar"})
     return 1 if falhas == config.VIDEOS_POR_EXECUCAO else 0
+
+
+def _texto_postagem(modo: str) -> str:
+    if modo == "automatica":
+        return ("⚙️ Postagem AUTOMÁTICA: cada vídeo novo é postado sozinho no YouTube (e no "
+                "Facebook) e chega aqui com o link e a legenda do TikTok.")
+    return ("⚙️ Postagem MANUAL: cada vídeo novo chega aqui e só é postado quando você "
+            "toca em ✅.")
 
 
 def _aprovar(cq: dict, vid: str, canal: int = 1) -> None:
@@ -427,6 +478,11 @@ def cmd_revisar() -> int:
                     _pedir_ajuste(cq, vid)
                 elif acao == "tentar":
                     _tentar_de_novo(cq, vid)
+                elif acao == "modo" and vid in ("automatica", "manual"):
+                    estado.salvar_ajuste("postagem", vid)
+                    tg.responder_clique(cq["id"], "Pronto!")
+                    tg.trocar_botoes(cq["message"]["message_id"], tg.botoes_postagem(vid))
+                    tg.enviar_texto(_texto_postagem(vid), markup=tg.teclado())
 
             elif msg and msg.get("text"):
                 texto = msg["text"].strip()
@@ -445,6 +501,10 @@ def cmd_revisar() -> int:
                                     " num vídeo Creative Commons") + ". Pode levar uns 10 min.",
                                     markup=tg.teclado())
                     cmd_cortes(link)
+                elif texto.lower() in ("/postagem", tg.BOTAO_POSTAGEM.lower()):
+                    atual = "automatica" if postagem_automatica() else "manual"
+                    tg.enviar_texto(_texto_postagem(atual) + "\n\nQuer trocar?",
+                                    markup=tg.botoes_postagem(atual))
                 elif texto.lower() in ("/metricas", "/métricas", tg.BOTAO_METRICAS.lower()):
                     import metricas
                     try:
@@ -465,6 +525,7 @@ def cmd_revisar() -> int:
                         f"• {tg.BOTAO_NOVO}: gera um vídeo agora\n"
                         f"• {tg.BOTAO_CORTES}: procura um vídeo Creative Commons e faz cortes\n"
                         f"• {tg.BOTAO_METRICAS}: resumo dos últimos 28 dias do canal\n"
+                        f"• {tg.BOTAO_POSTAGEM}: postar sozinho ou esperar seu ✅\n"
                         "Nos vídeos, use ✅ pra postar e ✏️ pra pedir ajuste (responda a mensagem "
                         "'✏️ O que precisa melhorar').\n"
                         "Pra cortar um vídeo específico: /corte <link do YouTube>.",
