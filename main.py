@@ -40,6 +40,7 @@ def produzir(pasta: Path, titulos: list[str], anterior: dict | None = None,
 
     print(f"[main] gerando {len(cenas)} cenas (clipes e imagens)...")
     midia.usou_pexels = False
+    midia.usou_ia = False
     midia.creditos.clear()
     with ThreadPoolExecutor(max_workers=3) as ex:
         imagens = list(ex.map(
@@ -47,6 +48,7 @@ def produzir(pasta: Path, titulos: list[str], anterior: dict | None = None,
         ))
     if midia.usou_pexels:
         roteiro["credito_pexels"] = True
+    roteiro["imagens_ia"] = midia.usou_ia
     if midia.creditos:
         roteiro["creditos"] = list(dict.fromkeys(midia.creditos))
 
@@ -124,7 +126,8 @@ def postar(video: Path, dados: dict, canal: int = 1) -> str:
     descricao = descricao_completa(dados)
     yt = youtube(canal)
     video_id = enviar(yt, video, dados["titulo"], descricao, dados["tags"],
-                      corte=dados.get("tipo") == "corte")
+                      corte=dados.get("tipo") == "corte",
+                      sintetico=dados.get("imagens_ia", True))
     if dados.get("tipo") != "corte" and dados.get("capa_file_id"):
         import telegram_bot as tg
         with tempfile.TemporaryDirectory() as tmp:
