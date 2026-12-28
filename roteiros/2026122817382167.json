@@ -1,0 +1,105 @@
+{
+  "tema": "A resistência dos tardígrados",
+  "titulo": "O tardígrado sobrevive ao vácuo do espaço",
+  "descricao": "Os tardígrados, também conhecidos como ursos-d'água, são os animais mais resistentes da Terra. Eles conseguem sobreviver a temperaturas extremas, radiação letal e até ao vácuo do espaço sideral.",
+  "fonte": "Estudo da European Space Agency (TARDIS experiment, 2007) e enciclopédia Britannica",
+  "tags": [
+    "curiosidades",
+    "shorts",
+    "ciencia",
+    "tardigrado",
+    "biologia"
+  ],
+  "estilo_voz": "Curious, fast-paced, engaging, slightly dramatic tone",
+  "cenas": [
+    {
+      "narracao": "O tardígrado consegue sobreviver ao vácuo mortal do espaço sideral.",
+      "visual": "imagem",
+      "prompt_imagem": "microscopic view of a tardigrade walking on moss",
+      "busca": "tardigrade microscopic"
+    },
+    {
+      "narracao": "Mas esse animal minúsculo esconde segredos muito mais perturbadores e impressionantes.",
+      "visual": "imagem",
+      "prompt_imagem": "close up of moss forest in forest floor",
+      "busca": "moss forest background"
+    },
+    {
+      "narracao": "Primeiro, eles existem em quase todo lugar, desde o Everest até profundezas abissais.",
+      "visual": "imagem",
+      "prompt_imagem": "majestic mountain peaks and deep ocean trench combined",
+      "busca": "mount everest ocean"
+    },
+    {
+      "narracao": "Eles estão no topo das montanhas mais altas e nos oceanos mais fundos.",
+      "visual": "imagem",
+      "prompt_imagem": "ice cold water environment with microscopic creatures",
+      "busca": "arctic ice water"
+    },
+    {
+      "narracao": "Eles não apenas sobrevivem, mas prosperam em pressões esmagadoras que destruiriam qualquer humano.",
+      "visual": "imagem",
+      "prompt_imagem": "deep sea pressurized environment with bioluminescent life",
+      "busca": "deep sea trench"
+    },
+    {
+      "narracao": "Segundo, eles entram num estado de hibernação profunda chamado criptobiose para enganar a morte.",
+      "visual": "imagem",
+      "prompt_imagem": "shriveled dried out tardigrade in suspended animation",
+      "busca": "tardigrade tun state"
+    },
+    {
+      "narracao": "Nesse estado, eles expulsam quase toda a água do corpo e param o metabolismo.",
+      "visual": "imagem",
+      "prompt_imagem": "drying out moss under hot sun",
+      "busca": "dried moss texture"
+    },
+    {
+      "narracao": "Ficam como estátuas secas por décadas, esperando apenas uma gota de água.",
+      "visual": "imagem",
+      "prompt_imagem": "water drop falling on dry soil macro",
+      "busca": "water drop splash macro"
+    },
+    {
+      "narracao": "Terceiro, e o mais chocante, eles suportam doses de radiação mil vezes maiores que nós.",
+      "visual": "imagem",
+      "prompt_imagem": "glowing radioactive hazard abstract visualization",
+      "busca": "radiation abstract background"
+    },
+    {
+      "narracao": "Proteínas especiais protegem seu DNA contra os danos causados pela radiação.",
+      "visual": "imagem",
+      "prompt_imagem": "DNA helix structure glowing in dark",
+      "busca": "dna strand science"
+    },
+    {
+      "narracao": "São praticamente imortais contra os maiores perigos que a natureza consegue criar hoje.",
+      "visual": "imagem",
+      "prompt_imagem": "tardigrade swimming gracefully in water",
+      "busca": "tardigrade swimming"
+    },
+    {
+      "narracao": "Esses invisíveis e resistentes ursos d'água vão herdar o planeta quando tudo acabar.",
+      "visual": "imagem",
+      "prompt_imagem": "planet earth view from space sunset",
+      "busca": "earth from space"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Tardigrada",
+    "Wikipédia (en): Tardigrade",
+    "Wikipédia (pt): Criptobiose",
+    "Wikipédia (en): Cryptobiosis",
+    "Wikipédia (pt): Tardígrados no espaço",
+    "Wikipédia (en): Tardigrades in space",
+    "Tardigrades (Water Bears)",
+    "Tardigrade | Facts & Lifespan | Britannica"
+  ],
+  "formato": "3 FATOS",
+  "imagens_ia": true,
+  "creditos": [
+    "DSparrow14 (CC BY-SA 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAICSmsyno9N0C_jUVH4aR2LQPpIUYzVAAIPDmsbfCGZRY543AAB4_cacAEAAwIAA3cAAz0E"
+}
