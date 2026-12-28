@@ -1,0 +1,96 @@
+{
+  "tema": "origem da borracha de apagar",
+  "titulo": "A borracha de apagar substituiu o miolo de pão",
+  "descricao": "Antes da invenção da borracha moderna, estudantes e artistas usavam miolo de pão amassado para apagar traços de grafite. O químico Joseph Priestley percebeu que o látex removia as marcas de lápis em mil setecentos e setenta.",
+  "fonte": "Enciclopédia Britânica e Royal Society",
+  "tags": [
+    "curiosidades",
+    "shorts",
+    "historia",
+    "ciencia",
+    "fatos"
+  ],
+  "estilo_voz": "curious, upbeat, engaging, clear Brazilian Portuguese pronunciation",
+  "cenas": [
+    {
+      "narracao": "Antigamente as pessoas usavam miolo de pão para apagar marcas de lápis.",
+      "visual": "imagem",
+      "prompt_imagem": "Old wooden desk with a piece of stale bread and a graphite pencil on vintage paper, cinematic lighting, historical look",
+      "busca": "vintage bread pencil"
+    },
+    {
+      "narracao": "Mas o miolo estragava rápido, mofava em poucos dias e ainda atraía formigas e insetos para o papel.",
+      "visual": "imagem",
+      "prompt_imagem": "Close up of stale bread showing mold and texture on an old wooden table, soft dramatic lighting",
+      "busca": "old stale bread"
+    },
+    {
+      "narracao": "E não é exagero: cadernos inteiros daquela época sofriam com manchas e migalhas grudadas.",
+      "visual": "imagem",
+      "prompt_imagem": "An old manuscript with smudged pencil marks and crumbs, macro shot, museum lighting",
+      "busca": "smudged pencil manuscript"
+    },
+    {
+      "narracao": "Foi então que, em mil setecentos e setenta, o prestigiado cientista britânico Joseph Priestley fez uma grande descoberta.",
+      "visual": "imagem",
+      "prompt_imagem": "Portrait painting style of an eighteenth century scientist in a dimly lit laboratory with glassware",
+      "busca": "eighteenth century laboratory"
+    },
+    {
+      "narracao": "Ele percebeu por acaso que um pedaço daquela borracha vegetal importada conseguia apagar o grafite perfeitamente.",
+      "visual": "video",
+      "prompt_imagem": "Hand using a rubber eraser on pencil marks on white paper, macro shot, clean background",
+      "busca": "eraser pencil paper"
+    },
+    {
+      "narracao": "A substância elástica vinha do látex extraído das árvores da floresta tropical das Américas.",
+      "visual": "video",
+      "prompt_imagem": "Rubber tree trunk with a collection cup harvesting white latex sap, tropical forest background",
+      "busca": "rubber tree tapping"
+    },
+    {
+      "narracao": "Antes disso, o material era tão raro que custava o equivalente a mais de trinta reais atuais por um pequeno cubo.",
+      "visual": "imagem",
+      "prompt_imagem": "Old vintage cube of raw natural rubber on a wooden counter with old coins, macro shot",
+      "busca": "raw rubber cube vintage"
+    },
+    {
+      "narracao": "Com a facilidade de produção, a novidade rapidamente substituiu os velhos pedaços de pão nas escolas de todo o mundo.",
+      "visual": "imagem",
+      "prompt_imagem": "Nineteenth century school desk with old stationery and notebooks, soft warm lighting",
+      "busca": "vintage school desk"
+    },
+    {
+      "narracao": "Mais tarde, em mil oitocentos e trinta e nove, Charles Goodyear inventou a vulcanização adicionando enxofre para dar durabilidade.",
+      "visual": "video",
+      "prompt_imagem": "Industrial machinery processing rubber with steam and heat, historical factory setting",
+      "busca": "rubber vulcanization history"
+    },
+    {
+      "narracao": "Hoje o material é fabricado em larga escala para durar muito mais tempo nas mãos dos estudantes.",
+      "visual": "video",
+      "prompt_imagem": "Modern pink rubber erasers lined up in a factory production line, macro shot",
+      "busca": "rubber erasers factory"
+    },
+    {
+      "narracao": "Uma invenção simples que mudou para sempre a forma como erramos e recomeçamos a escrever.",
+      "visual": "video",
+      "prompt_imagem": "Pencil writing and erasing cleanly on a clean sheet of paper, close up",
+      "busca": "pencil writing paper"
+    }
+  ],
+  "checado_google": 14,
+  "fontes_checagem": [
+    "Wikipédia (pt): Borracha escolar",
+    "Wikipédia (pt): Joseph Priestley",
+    "Wikipédia (en): Joseph Priestley",
+    "Wikipédia (pt): Látex",
+    "Wikipédia (en): Latex",
+    "Wikipédia (pt): Charles Goodyear",
+    "Wikipédia (en): Charles Goodyear",
+    "Wikipédia (pt): Vulcanização"
+  ],
+  "formato": "ORIGEM",
+  "imagens_ia": true,
+  "capa_file_id": "AgACAgEAAxkDAAICR2syeqI4PnuVfb_-iOhK-9iL-j3MAALTDWsbfCGZRf_NsN8N-Dk1AQADAgADdwADPQQ"
+}
