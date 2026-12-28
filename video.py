@@ -8,7 +8,7 @@ from pathlib import Path
 LARGURA, ALTURA, FPS = 1080, 1920, 30
 RAIZ = Path(__file__).parent
 LOGO = RAIZ / "assets" / "logo.png"     # marca d'água (PNG com fundo transparente)
-X_LOGO, Y_LOGO, LARGURA_LOGO = 40, 70, 190  # logo pequena no canto superior esquerdo
+X_LOGO, Y_LOGO, LARGURA_LOGO = 40, 85, 190  # logo pequena no canto superior esquerdo
 PASTA_MUSICA = RAIZ / "musica"           # coloque aqui MP3s sem direitos autorais
 VOLUME_MUSICA = 0.09  # baixinha atrás da narração (0.12 ficou um pouco alto)
 
