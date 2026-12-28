@@ -105,3 +105,13 @@ def test_legenda_usa_grafia_do_roteiro_mesmo_com_contagem_diferente():
     saida = midia.alinhar_ao_roteiro(orig, whisper)
     assert [w for w, _, _ in saida] == orig
     assert saida[-1][1:] == (1.5, 2)
+
+
+def test_tema_repetido():
+    import roteiro
+    feitos = ["A luz é tão rápida que daria sete voltas na Terra num piscar de olhos",
+              "E se a atmosfera da Terra dobrasse de espessura?", "E se a Terra dobrasse de tamanho?"]
+    assert roteiro.tema_repetido({"titulo": "A luz daria sete voltas na Terra num segundo"}, feitos)
+    assert roteiro.tema_repetido({"titulo": "E se a pressao atmosferica da Terra dobrasse?"}, feitos)
+    assert roteiro.tema_repetido({"titulo": "O dia em que um golpista vendeu a Torre Eiffel"}, feitos) is None
+    assert roteiro.tema_repetido({"titulo": "E se a Lua desaparecesse?"}, feitos) is None
