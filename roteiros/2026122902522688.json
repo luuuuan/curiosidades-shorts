@@ -1,0 +1,105 @@
+{
+  "tema": "A vastidão do Monte Everest comparada ao Monte Mauna Kea",
+  "titulo": "O Monte Everest não é a maior montanha do mundo",
+  "descricao": "Embora o Everest seja o ponto mais alto em relação ao nível do mar, o vulcão Mauna Kea supera sua altura real desde a base submersa. Uma comparação visual entre altitude e altura total.",
+  "fonte": "Serviço Geológico dos Estados Unidos (USGS), 'Mauna Kea is the tallest mountain in the world'",
+  "tags": [
+    "curiosidades",
+    "geografia",
+    "natureza",
+    "everest",
+    "montanhas"
+  ],
+  "estilo_voz": "Engaging, informative, slightly dramatic tone, clear pronunciation, paced for discovery.",
+  "cenas": [
+    {
+      "narracao": "O Monte Everest não é, na verdade, a montanha mais alta do nosso planeta.",
+      "visual": "imagem",
+      "prompt_imagem": "wide angle view of Mount Everest peaks with clouds, high quality photography",
+      "busca": "Mount Everest peak"
+    },
+    {
+      "narracao": "Mas como isso é possível se ele detém todos os recordes de altitude?",
+      "visual": "imagem",
+      "prompt_imagem": "climbers on a snowy ridge of Everest looking at distant mountains, cinematic lighting",
+      "busca": "mountaineers Everest summit"
+    },
+    {
+      "narracao": "A resposta muda completamente quando paramos de medir a partir do nível mar.",
+      "visual": "video",
+      "prompt_imagem": "ocean waves crashing against a rocky coastline during sunset, wide shot",
+      "busca": "ocean waves crashing"
+    },
+    {
+      "narracao": "O verdadeiro gigante desta história é um vulcão adormecido chamado Monte Mauna Kea.",
+      "visual": "imagem",
+      "prompt_imagem": "scenic view of Mauna Kea volcano in Hawaii with observatories on top",
+      "busca": "Mauna Kea volcano"
+    },
+    {
+      "narracao": "Enquanto o Everest atinge oito mil oitocentos e quarenta e oito metros de altitude.",
+      "visual": "imagem",
+      "prompt_imagem": "snowy peak of Mount Everest, very high altitude aerial view",
+      "busca": "Mount Everest aerial"
+    },
+    {
+      "narracao": "O Mauna Kea tem a maior parte de sua estrutura escondida sob o oceano.",
+      "visual": "video",
+      "prompt_imagem": "underwater footage of a dark steep underwater mountain slope, deep blue sea",
+      "busca": "underwater mountain slope"
+    },
+    {
+      "narracao": "Se medirmos da base no fundo do mar até o topo, ele é maior.",
+      "visual": "imagem",
+      "prompt_imagem": "diagram showing comparison between Everest and Mauna Kea heights from seafloor",
+      "busca": "mountain height comparison diagram"
+    },
+    {
+      "narracao": "O Mauna Kea totaliza mais de dez mil metros de altura da base.",
+      "visual": "imagem",
+      "prompt_imagem": "side profile of Mauna Kea volcano rising from the blue ocean",
+      "busca": "Mauna Kea profile"
+    },
+    {
+      "narracao": "Isso significa que o Everest é superado por quase dois mil metros totais.",
+      "visual": "imagem",
+      "prompt_imagem": "two mountains side by side illustration showing relative height from seafloor",
+      "busca": "mountain scale comparison"
+    },
+    {
+      "narracao": "Uma montanha inteira está literalmente submersa, invisível para quem olha da costa havaiana.",
+      "visual": "video",
+      "prompt_imagem": "waves washing over black volcanic rocks on a tropical beach in Hawaii",
+      "busca": "Hawaii beach volcanic rocks"
+    },
+    {
+      "narracao": "O Everest ganha apenas na altura em relação à superfície do mar, apenas isso.",
+      "visual": "imagem",
+      "prompt_imagem": "view of Everest summit with flags, high altitude",
+      "busca": "Everest summit flag"
+    },
+    {
+      "narracao": "A natureza esconde segredos monumentais embaixo de ondas que parecem simples e calmas.",
+      "visual": "video",
+      "prompt_imagem": "calm ocean water at sunset, aerial view, cinematic ripple effect",
+      "busca": "ocean surface calm"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Monte Evereste",
+    "Wikipédia (en): Mount Everest",
+    "Wikipédia (pt): Mauna Kea",
+    "Wikipédia (en): Mauna Kea",
+    "Wikipédia (pt): Altitude",
+    "Wikipédia (en): Height",
+    "Mount Everest- The World’s Highest Peak in Nepal",
+    "Mount Everest: Height, Location, Facts And More"
+  ],
+  "formato": "COMPARAÇÃO",
+  "imagens_ia": true,
+  "creditos": [
+    "Thomas Fuhrmann (CC BY-SA 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAICW2szIGualqx6gG3cw7CEV-dQQBsgAALLDGsbfCGhReMkB_kzGNurAQADAgADdwADPQQ"
+}
