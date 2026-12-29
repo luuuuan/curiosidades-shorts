@@ -56,7 +56,7 @@ def main() -> int:
         print("Falta YT3_REFRESH_TOKEN ou o Telegram. Use --sem-postar para testar.")
         return 1
     if postar and os.getenv("GITHUB_EVENT_NAME") == "schedule" and base.ja_saiu_hoje():
-        print("[main] o vídeo de hoje já saiu; o agendamento não faz outro")
+        print("[main] hoje não é dia de vídeo ou ele já saiu; o agendamento não faz outro")
         return 0
     try:
         if postar:
@@ -85,7 +85,7 @@ def main() -> int:
             # registra antes do Telegram: se o aviso falhar, o vídeo não é postado de novo
             base.registrar({"acervo_id": video["id"], "video_id": vid, "titulo": t["titulo"],
                             "fila": bool(espera),
-                            "feito_em": f"{datetime.now():%Y-%m-%d %H:%M}"})
+                            "feito_em": f"{datetime.now(base.BRASILIA):%Y-%m-%d %H:%M}"})
             com_capa = publicador.por_capa(vid, capa)
             publicador.pedir_tiktok(arquivo, capa, t, vid, quando, com_capa, privado)
             if len(espera) <= 4:

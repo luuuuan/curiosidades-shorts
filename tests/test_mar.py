@@ -191,8 +191,9 @@ def test_fila_pula_o_que_ja_saiu(monkeypatch):
 @pytest.mark.parametrize("evento, dia, roda", [("schedule", None, False), ("schedule", "2020-01-01", True),
                                                ("workflow_dispatch", None, True)])
 def test_agendamento_nao_repete_o_dia(monkeypatch, evento, dia, roda):
+    relogio(monkeypatch, 2026, 12, 28, 15)
     from mar import main as m
-    dia = dia or f"{datetime.now():%Y-%m-%d}"
+    dia = dia or "2026-12-28"
     chamou = []
 
     def login():
@@ -210,9 +211,10 @@ def test_agendamento_nao_repete_o_dia(monkeypatch, evento, dia, roda):
 
 
 def test_reserva_nao_repete_nem_com_a_fila_vazia(monkeypatch):
+    relogio(monkeypatch, 2026, 12, 28, 15)
     # vídeo escrito pelo Gemini (fila=False) também conta como o vídeo do dia
     monkeypatch.setattr(base, "historico", lambda: [{"acervo_id": "x", "fila": False,
-                                                     "feito_em": f"{datetime.now():%Y-%m-%d} 10:00"}])
+                                                     "feito_em": "2026-12-28 10:00"}])
     assert base.ja_saiu_hoje()
 
 
@@ -233,3 +235,24 @@ def test_numeros_so_abrem_com_a_chave(tmp_path):
     r = subprocess.run(["openssl", "cms", "-decrypt", "-binary", "-inform", "DER", "-in", m, "-inkey", k],
                        check=True, capture_output=True)
     assert r.stdout.decode() == "segredo é este"
+
+
+def relogio(monkeypatch, *utc):
+    from datetime import timezone
+    fixo = datetime(*utc, tzinfo=timezone.utc)
+
+    class Relogio(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return fixo.astimezone(tz)
+    monkeypatch.setattr(base, "datetime", Relogio)
+
+
+@pytest.mark.parametrize("utc, feito, para", [
+    ((2026, 12, 29, 0, 11), "2026-12-28 17:19", True),   # 21h11 de segunda: já saiu às 17h19 (caso real)
+    ((2026, 12, 29, 4, 0), "2026-12-27 10:00", True),    # 1h de terça: não é dia de vídeo
+    ((2026, 12, 30, 9, 43), "2026-12-28 17:19", False)])  # quarta cedo: faz o vídeo
+def test_dia_e_contado_no_horario_de_brasilia(monkeypatch, utc, feito, para):
+    relogio(monkeypatch, *utc)
+    monkeypatch.setattr(base, "historico", lambda: [{"acervo_id": "x", "fila": True, "feito_em": feito}])
+    assert base.ja_saiu_hoje() is para
