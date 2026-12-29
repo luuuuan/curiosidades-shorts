@@ -1,0 +1,88 @@
+{
+  "tema": "A temperatura real do Sol",
+  "titulo": "A temperatura real do Sol vai te chocar",
+  "descricao": "Descubra três fatos impressionantes sobre a temperatura das camadas do Sol, incluindo a diferença chocante entre a superfície e a atmosfera externa.",
+  "fonte": "NASA Solar Science, Parker Solar Probe data",
+  "tags": [
+    "shorts",
+    "curiosidades",
+    "ciencia",
+    "espaco",
+    "sol"
+  ],
+  "estilo_voz": "Enthusiastic, fast-paced, and captivating",
+  "cenas": [
+    {
+      "narracao": "O Sol é muito mais quente do que você imagina.",
+      "visual": "video",
+      "prompt_imagem": "Vertical realistic video of the Sun surface with solar flares, 4k",
+      "busca": "Sun solar flare"
+    },
+    {
+      "narracao": "Mas a superfície dele é a parte mais fria se comparada à sua atmosfera.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical detailed space image of the Sun photosphere, highly detailed",
+      "busca": "Sun photosphere"
+    },
+    {
+      "narracao": "E para você entender o tamanho dessa reviravolta térmica, pense nisso:",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical digital art showing layers of the Sun, educational graphic",
+      "busca": "Sun layers infographic"
+    },
+    {
+      "narracao": "Enquanto a superfície chega a seis mil graus Celsius, uma temperatura capaz de derreter qualquer metal conhecido na Terra,",
+      "visual": "video",
+      "prompt_imagem": "Vertical video of glowing plasma on the Sun surface, realistic",
+      "busca": "Sun plasma surface"
+    },
+    {
+      "narracao": "a atmosfera externa, conhecida como coroa solar, atinge quase três milhões de graus.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical space telescope image of the Sun corona, vibrant colors",
+      "busca": "Sun corona"
+    },
+    {
+      "narracao": "Para colocar em perspectiva, isso é equivalente a colocar um objeto a milhares de quilômetros de uma fogueira e notar que o ar distante está centenas de vezes mais quente que as brasas.",
+      "visual": "video",
+      "prompt_imagem": "Vertical animation showing heat radiation in space, scientific infographic",
+      "busca": "solar heat radiation animation"
+    },
+    {
+      "narracao": "Isso deixa a coroa solar de 150 a 450 vezes mais quente que a própria superfície visível.",
+      "visual": "video",
+      "prompt_imagem": "Vertical time-lapse video of solar wind and corona eruptions, realistic",
+      "busca": "solar corona eruption"
+    },
+    {
+      "narracao": "Missões modernas como a sonda Parker da NASA continuam voando perto da estrela para decifrar esse mistério solar.",
+      "visual": "video",
+      "prompt_imagem": "Vertical 3D render of Parker Solar Probe flying close to the Sun, realistic",
+      "busca": "Parker Solar Probe near Sun"
+    },
+    {
+      "narracao": "A ciência ainda tenta explicar por que o Sol se comporta assim.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical modern space laboratory with scientists looking at screens, realistic",
+      "busca": "astronomers looking at screens"
+    }
+  ],
+  "checado_google": 13,
+  "fontes_checagem": [
+    "Wikipédia (pt): Sol",
+    "Wikipédia (en): Sun",
+    "Wikipédia (pt): Coroa estelar",
+    "Wikipédia (en): Stellar corona",
+    "Wikipédia (pt): Parker Solar Probe",
+    "Wikipédia (en): Parker Solar Probe",
+    "Wikipédia (en): Solar corona",
+    "Sun"
+  ],
+  "formato": "3 FATOS",
+  "imagens_ia": true,
+  "creditos": [
+    "Kevin Reardon (CC BY-SA 4.0), via Wikimedia Commons",
+    "European Space Agency (CC BY-SA 3.0 igo), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAICYWsz1WIX_zITSFsAAdcvu7p9T1ZUBwAC1QxrGwwLoUWKSgWAPPUwPQEAAwIAA3cAAz0E"
+}
