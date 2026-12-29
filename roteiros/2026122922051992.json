@@ -1,0 +1,102 @@
+{
+  "tema": "A atmosfera da Terra se estende alem da Lua",
+  "titulo": "A atmosfera da Terra envolve ate a Lua",
+  "descricao": "Estudos baseados em dados da sonda SOHO revelam que a camada gasosa da Terra, chamada geocoroa, se estende muito alem da orbita lunar, alcancando mais de seiscentes mil quilometros de distancia.",
+  "fonte": "Estudo da ESA com dados da sonda SOHO (2019), publicado na revista Journal of Geophysical Research",
+  "tags": [
+    "curiosidades",
+    "shorts",
+    "espaco",
+    "terra",
+    "lua"
+  ],
+  "estilo_voz": "enthusiastic, fast-paced, and mysterious tone in Brazilian Portuguese",
+  "cenas": [
+    {
+      "narracao": "A atmosfera da Terra chega muito alem da nossa Lua.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical cinematic view of planet Earth with a faint blue glow stretching far into space towards the Moon",
+      "busca": "Earth space view"
+    },
+    {
+      "narracao": "Mas o que parece impossivel esconde uma camada invisivel gigantesca, composta principalmente por atomos de hidrogenio que formam a chamada geocoroa.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical scientific visualization of Earth surrounded by an invisible extended hydrogen gas envelope reaching lunar orbit",
+      "busca": "geocorona Earth"
+    },
+    {
+      "narracao": "E nao e so um detalhe pequeno no vacuo do espaco.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cosmic view showing the immense distance between planet Earth and the glowing lunar orbit",
+      "busca": "Earth and Moon"
+    },
+    {
+      "narracao": "Para voce ter ideia, a distancia media ate a Lua e de cerca de trezentos e oitenta mil quilometros.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical infographic style image showing distance markers from Earth to the Moon in deep space",
+      "busca": "Earth to Moon distance"
+    },
+    {
+      "narracao": "Essa regiao gasosa chamada geocoroa vai muito além disso, atingindo impressionantes seiscentos mil quilometros de extensao.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical diagram style image of Earth atmosphere extending far past the Moon in deep space",
+      "busca": "space atmosphere"
+    },
+    {
+      "narracao": "Isso significa que, tecnicamente, a Lua orbita dentro dos limites externos da atmosfera terrestre.",
+      "video": "video",
+      "prompt_imagem": "Vertical real footage style of the Moon shining brightly in the dark night sky surrounded by stars",
+      "busca": "Moon night sky"
+    },
+    {
+      "narracao": "A luz solar interage constantemente, refletindo nos atomos de hidrogenio dessa camada exterior e criando um brilho ultravioleta unico.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical close up of hydrogen gas glowing softly under intense solar radiation in dark space",
+      "busca": "hydrogen gas"
+    },
+    {
+      "narracao": "A sonda SOHO, uma missao conjunta da agencia espacial europeia e da NASA, conseguiu registrar esse brilho difuso.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical realistic rendering of a deep space scientific satellite orbiting and observing planet Earth",
+      "busca": "SOHO satellite"
+    },
+    {
+      "narracao": "O gas ali e extremamente ralo e rarefeito: estamos falando de apenas setenta atomos por centimetro cubico perto da Lua.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical view of tenuous gas particles scattered across the dark vacuum of outer space near the Moon",
+      "busca": "space gas"
+    },
+    {
+      "narracao": "Por isso nenhum astronauta das missoes Apollo conseguiu notar essa nevoa sutil no passado.",
+      "video": "video",
+      "prompt_imagem": "Vertical archival footage of an astronaut looking out of a spacecraft window at planet Earth",
+      "busca": "astronaut Earth"
+    },
+    {
+      "narracao": "A nossa casa e muito maior do que os livros tradicionais costumam mostrar.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical epic view of planet Earth glowing majestically against the endless field of stars",
+      "busca": "planet Earth"
+    },
+    {
+      "narracao": "Ate o nosso ceu abrange o espaco profundo de formas surpreendentes.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic shot of starry night sky blending into the outer space horizon of the world",
+      "busca": "night sky stars"
+    }
+  ],
+  "checado_google": 14,
+  "fontes_checagem": [
+    "Wikipédia (pt): Origem da água na Terra",
+    "Wikipédia (en): Carruthers Geocorona Observatory",
+    "Wikipédia (pt): Sonda espacial",
+    "Wikipédia (en): Solar and Heliospheric Observatory",
+    "Wikipédia (pt): Atmosfera da Terra",
+    "Wikipédia (en): Atmosphere of Earth",
+    "Wikipédia (pt): Journal of Geophysical Research",
+    "Wikipédia (en): Journal of Geophysical Research"
+  ],
+  "formato": "ORIGEM",
+  "imagens_ia": true,
+  "capa_file_id": "AgACAgEAAxkDAAICaGs0LqRAN1wAAUCMa90bHexz_0iGEAAC8wxrGwwLoUWx4QOicTNnSgEAAwIAA3cAAz0E"
+}
