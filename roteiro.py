@@ -365,6 +365,44 @@ def _perguntar(prompt: str, checagem: dict | None = None) -> dict:
     return _extrair_json(texto)
 
 
+_PALAVRAS_VAZIAS = set("""a o as os um uma uns umas de da do das dos em na no nas nos por
+pela pelo pelas pelos para pra com sem que se e é ou mais menos muito muita como quando
+onde qual quais quem seu sua seus suas isso esse essa este esta ele ela eles elas foi era
+ser são está estão tem têm ter dia vez anos ano mesmo ainda já não nunca sempre todo toda
+todos todas sobre entre até depois antes realmente verdade verdadeira bizarra bizarro
+incrível curiosidade origem fato fatos mito chocante segredo shorts curiosidades""".split())
+
+
+def _radicais(texto: str) -> set[str]:
+    import unicodedata
+    texto = unicodedata.normalize("NFKD", texto.lower())
+    texto = "".join(c if c.isalnum() else " " for c in texto if not unicodedata.combining(c))
+    return {p[:6] for p in texto.split() if len(p) >= 3 and p not in _PALAVRAS_VAZIAS}
+
+
+def tema_repetido(roteiro: dict, titulos: list[str]) -> str | None:
+    """Título já feito que é parecido demais com o novo (ou None).
+
+    O Gemini recebe a lista de títulos, mas às vezes repete o tema assim mesmo (ex.: 'A luz
+    daria sete voltas na Terra num segundo' duas vezes, 'atmosfera dobrasse' e depois
+    'pressão atmosférica dobrasse'). Aqui o robô confere sozinho, pelas palavras principais."""
+    import difflib
+
+    novo = roteiro.get("titulo", "")
+    r_novo = _radicais(novo) | _radicais(roteiro.get("tema", ""))
+    r_titulo = _radicais(novo)
+    for t in titulos:
+        if not t:
+            continue
+        r_t = _radicais(t)
+        comuns = r_titulo & r_t
+        jaccard = len(comuns) / max(1, len(r_titulo | r_t))
+        if (difflib.SequenceMatcher(None, novo.lower(), t.lower()).ratio() >= 0.85
+                or len(r_novo & r_t) >= 3 or (len(comuns) >= 2 and jaccard >= 0.6)):
+            return t
+    return None
+
+
 def _validar(r: dict) -> None:
     for campo in ("tema", "titulo", "descricao", "fonte", "tags", "cenas"):
         if campo not in r:
@@ -526,6 +564,10 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
             )
             roteiro = _completar_se_curto(_encurtar_se_longo(_completar_se_curto(roteiro)))
             _validar(roteiro)
+            if not anterior:
+                parecido = tema_repetido(roteiro, titulos_anteriores)
+                if parecido:
+                    raise ValueError(f"Tema repetido: parecido com '{parecido}'")
             checagem = _perguntar(
                 PROMPT_CHECAGEM.format(roteiro=json.dumps(roteiro, ensure_ascii=False)),
                 checagem=roteiro,
@@ -574,6 +616,12 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
                     "palavras, para o vídeo passar de 1 minuto. Mantenha o gancho curto, mas "
                     "escreva 9 a 12 cenas depois dele com 11 a 15 palavras CADA, em 10 a 13 "
                     "cenas no total.\n"
+                )
+            elif ultimo_erro.startswith("Tema repetido"):
+                correcao = (
+                    f"\n\nATENÇÃO: a versão anterior foi descartada: {ultimo_erro}. Esse "
+                    "assunto JÁ VIROU VÍDEO. Escolha um tema totalmente diferente, que não "
+                    "apareça na lista de títulos já feitos, nem com outras palavras.\n"
                 )
             elif "cenas (esperado" in ultimo_erro:
                 correcao = (

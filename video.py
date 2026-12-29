@@ -8,7 +8,7 @@ from pathlib import Path
 LARGURA, ALTURA, FPS = 1080, 1920, 30
 RAIZ = Path(__file__).parent
 LOGO = RAIZ / "assets" / "logo.png"     # marca d'água (PNG com fundo transparente)
-Y_LOGO = 1220  # topo da logo no vídeo; a legenda vem logo abaixo
+X_LOGO, Y_LOGO, LARGURA_LOGO = 40, 105, 190  # logo pequena no canto superior esquerdo
 PASTA_MUSICA = RAIZ / "musica"           # coloque aqui MP3s sem direitos autorais
 VOLUME_MUSICA = 0.09  # baixinha atrás da narração (0.12 ficou um pouco alto)
 
@@ -200,10 +200,9 @@ def montar_video(visuais: list[Path], duracoes: list[float], audio: Path,
         atual_leg = "[leg]"
     if marca and LOGO.exists():
         entradas += ["-i", str(LOGO)]
-        partes.append(f"[{idx}:v]scale=250:-1,format=rgba,colorchannelmixer=aa=0.9[logo]")
-        # centralizada, ACIMA da legenda (que fica embaixo, a 230 px do pé, fora da faixa
-        # do título/canal do YouTube): logo de 250x188 entre y=1220 e 1408
-        partes.append(f"{atual_leg}[logo]overlay=(W-w)/2:{Y_LOGO}[final]")
+        partes.append(f"[{idx}:v]scale={LARGURA_LOGO}:-1,format=rgba,colorchannelmixer=aa=0.95[logo]")
+        # canto superior esquerdo: ali o YouTube e o Facebook não põem botão nenhum
+        partes.append(f"{atual_leg}[logo]overlay={X_LOGO}:{Y_LOGO}[final]")
         idx += 1
     else:
         partes.append(f"{atual_leg}null[final]")
