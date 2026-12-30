@@ -1,0 +1,99 @@
+{
+  "tema": "A idade da estrela mais antiga conhecida",
+  "titulo": "A estrela Matusalém é quase mais velha que o próprio universo",
+  "descricao": "A estrela HD 140283, conhecida como estrela Matusalém, tem idade estimada em cerca de 14,46 bilhões de anos, desafiando os modelos sobre a formação do cosmos [1].",
+  "fonte": "Estudo da NASA e ESA com telescópio Hubble (2013)",
+  "tags": [
+    "curiosidades",
+    "shorts",
+    "astronomia",
+    "ciencia",
+    "espaco"
+  ],
+  "estilo_voz": "enthusiastic, fast-paced, and mysterious tone in Brazilian Portuguese",
+  "cenas": [
+    {
+      "narracao": "A estrela Matusalém tem quase a idade exata do universo inteiro.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical image of ancient bright star HD 140283 shining brightly in deep dark space surrounded by distant galaxies",
+      "busca": "HD 140283 star"
+    },
+    {
+      "narracao": "Mas como os astrônomos conseguiram calcular esse verdadeiro absurdo cósmico com tanta precisão?",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical image of Hubble Space Telescope floating in orbit above planet Earth looking into deep cosmos",
+      "busca": "Hubble Space Telescope"
+    },
+    {
+      "narracao": "Ela brilha a duzentos anos-luz da Terra na constelação de Libra, se movendo rapidamente pelo nosso setor galáctico.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical astrophotography of Libra constellation night sky with glowing stars",
+      "busca": "Libra constellation"
+    },
+    {
+      "narracao": "Para você ter uma ideia, a luz dela viaja pelo espaço a trezentos mil quilômetros por segundo, cruzando distâncias inimagináveis.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical conceptual image of light speed traveling through deep space grid",
+      "busca": "speed of light space"
+    },
+    {
+      "narracao": "Sua jornada começou muito antes das primeiras galáxias modernas se formarem no universo primitivo.",
+      "visual": "video",
+      "prompt_imagem": "Realistic vertical video of glowing star clusters and cosmic nebula gas clouds in deep space",
+      "busca": "deep space nebula"
+    },
+    {
+      "narracao": "A composição química dela revela uma pureza impressionante, contendo quase apenas hidrogênio e hélio puro.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical scientific diagram showing hydrogen emission spectrum of stars",
+      "busca": "hydrogen spectrum"
+    },
+    {
+      "narracao": "Isso é fascinante porque ela possui menos de um por cento de elementos pesados em comparação com o nosso Sol.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical scientific comparison of old and new star elemental composition",
+      "busca": "stellar metalicity"
+    },
+    {
+      "narracao": "Isso acontece porque ela se formou logo após o Big Bang, contendo metais e testemunhando a aurora cósmica, embora não seja da primeira geração de estrelas [9].",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical conceptual image of the Big Bang cosmic explosion and early universe formation",
+      "busca": "Big Bang universe"
+    },
+    {
+      "narracao": "Isso criou um enorme dilema na ciência moderna, pois inicialmente ela parecia ser mais antiga do que o próprio cosmos.",
+      "visual": "video",
+      "prompt_imagem": "Realistic vertical video zooming through dense star fields in the Milky Way galaxy",
+      "busca": "milky way stars"
+    },
+    {
+      "narracao": "Após revisões precisas feitas pelo telescópio Hubble, as novas medições apontaram cerca de quatorze bilhões e quatrocentos milhões de anos [1].",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical infographic style cosmic timeline showing the age of the universe",
+      "busca": "universe timeline"
+    },
+    {
+      "narracao": "Um verdadeiro fóssil vivo vagando silenciosamente e há tanto tempo pela imensidão da nossa galáxia.",
+      "visual": "video",
+      "prompt_imagem": "Realistic vertical video of a bright lonely star shining intensely in the night sky",
+      "busca": "lone star sky"
+    }
+  ],
+  "checado_google": 14,
+  "fontes_checagem": [
+    "Wikipédia (pt): HD 140283",
+    "Wikipédia (en): HD 140283",
+    "Wikipédia (pt): Idade do Universo",
+    "Wikipédia (en): Age of the universe",
+    "Wikipédia (pt): Libra (constelação)",
+    "Wikipédia (en): Libra (constellation)",
+    "Wikipédia (pt): Telescópio espacial Hubble",
+    "Wikipédia (en): Hubble Space Telescope"
+  ],
+  "formato": "COMPARAÇÃO",
+  "imagens_ia": true,
+  "creditos": [
+    "commons.wikimedia.org/wiki/File%3AOldest_star_in_solar_neighbourhood.jpg (CC BY 4.0)"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAICfGs1faSeAAHe4-lhcn3aBIQT0ndIYQACywxrGwwLqUW9D_Ex_ZhHtgEAAwIAA3cAAz0E"
+}
