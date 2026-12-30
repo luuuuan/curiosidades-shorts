@@ -25,9 +25,9 @@ from midia import gerar_narracao
 from roteiro import extrair_regra, gerar_roteiro
 from video import duracao, gerar_legenda, montar_video, tempos_das_cenas
 
-# A fala começa quase no 1º quadro (silêncio no início faz a pessoa arrastar) e o final é seco,
-# pra emendar no começo e incentivar o "assistir de novo".
-PAUSA_INICIO, PAUSA_FIM = 0.1, 0.4  # respiro antes da 1ª fala e depois da última (s)
+# A fala começa 1,5 s depois do início (o título roxo e a música entram antes, pra quem
+# chega no vídeo ver do que se trata) e o final é seco, pra emendar no começo.
+PAUSA_INICIO, PAUSA_FIM = 1.5, 0.4  # respiro antes da 1ª fala e depois da última (s)
 DURACAO_MINIMA = 61.0  # o TikTok só paga vídeo com mais de 1 minuto
 VELOCIDADE_MINIMA = 0.92  # o quanto dá pra desacelerar a voz sem soar estranho
 PAUSA_FIM_MAXIMA = 1.2  # nunca mais que isso de silêncio no final
