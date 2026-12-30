@@ -115,3 +115,16 @@ def test_tema_repetido():
     assert roteiro.tema_repetido({"titulo": "E se a pressao atmosferica da Terra dobrasse?"}, feitos)
     assert roteiro.tema_repetido({"titulo": "O dia em que um golpista vendeu a Torre Eiffel"}, feitos) is None
     assert roteiro.tema_repetido({"titulo": "E se a Lua desaparecesse?"}, feitos) is None
+
+
+def test_legenda_nao_desloca_quando_contagem_empata_por_acaso():
+    import midia
+    # roteiro: 'cerca de trezentos e oitenta mil km. Essa geocoroa vai' (9 palavras)
+    orig = "cerca de trezentos e oitenta mil km. Essa geocoroa vai".split()
+    # Whisper: '380' vira uma palavra e 'geocoroa' vira duas -> também 9 palavras
+    whisper = [("cerca", 0, .3), ("de", .3, .4), ("380", .4, 1.4), ("mil", 1.4, 1.7),
+               ("km.", 1.7, 2.0), ("Essa", 2.2, 2.4), ("Geo", 2.4, 2.6), ("-coroa", 2.6, 3.0),
+               ("vai", 3.1, 3.3)]
+    t = {w: s for w, s, _ in midia.alinhar_ao_roteiro(orig, whisper)}
+    assert t["mil"] == 1.4 and t["Essa"] == 2.2 and t["vai"] == 3.1
+    assert 0.4 <= t["trezentos"] < t["oitenta"] < 1.4
