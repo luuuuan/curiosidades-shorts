@@ -142,6 +142,10 @@ def botoes_postagem(atual: str) -> dict:
     ], [
         {"text": "🕒 Programar 9h·13h·17h·20h", "callback_data": "horarios:padrao"},
         {"text": "⏸️ Sem programar", "callback_data": "horarios:off"},
+    ], [
+        {"text": "📅 Todo dia", "callback_data": "dias:1"},
+        {"text": "📅 A cada 2 dias", "callback_data": "dias:2"},
+        {"text": "📅 A cada 3 dias", "callback_data": "dias:3"},
     ]]}
 
 

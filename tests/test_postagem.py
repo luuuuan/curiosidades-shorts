@@ -104,3 +104,18 @@ def test_programado_entra_na_fila_e_nao_posta_facebook_agora(tmp_path, monkeypat
     fb.assert_called_once()
     assert fb.call_args.kwargs["url"] == "https://x/v.mp4"
     assert estado.agendados() == []
+
+
+def test_intervalo_de_dias(tmp_path, monkeypatch):
+    from datetime import date, datetime
+    import agenda
+    _estado_temp(tmp_path, monkeypatch)
+    estado.salvar_ajuste("horarios", ["17:00"])
+    agenda.definir_intervalo(3, hoje=date(2026, 12, 29))
+    agora = datetime(2026, 12, 29, 18, 0, tzinfo=agenda.FUSO)  # 17h de hoje já passou
+    q = agenda.proximo_horario(agora)
+    assert (q.month, q.day, q.hour) == (1, 1, 17)  # 29/12 + 3 dias
+    estado.salvar_agendados([{"vid": "a", "quando": q.isoformat()}])
+    q2 = agenda.proximo_horario(agora)
+    assert (q2.month, q2.day) == (1, 4)
+    assert agenda.descrever_intervalo() == "a cada 3 dias"

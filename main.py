@@ -28,6 +28,7 @@ from video import duracao, gerar_legenda, montar_video, tempos_das_cenas
 # A fala começa 1,5 s depois do início (o título roxo e a música entram antes, pra quem
 # chega no vídeo ver do que se trata) e o final é seco, pra emendar no começo.
 PAUSA_INICIO, PAUSA_FIM = 1.5, 0.4  # respiro antes da 1ª fala e depois da última (s)
+FILA_MAXIMA = 8  # com a programação ligada, não gera mais sozinho se já tiver isso na fila
 DURACAO_MINIMA = 61.0  # o TikTok só paga vídeo com mais de 1 minuto
 VELOCIDADE_MINIMA = 0.92  # o quanto dá pra desacelerar a voz sem soar estranho
 PAUSA_FIM_MAXIMA = 1.2  # nunca mais que isso de silêncio no final
@@ -296,6 +297,12 @@ def cmd_gerar() -> int:
             tg.enviar_texto("🎬 Gerando um vídeo novo, já te mando (leva uns 5 minutos).")
         except Exception as e:  # noqa: BLE001
             print(f"[main] não consegui avisar no Telegram: {e}")
+    # programação ligada e fila cheia: a geração automática espera (o /novo continua valendo)
+    if os.getenv("GITHUB_EVENT_NAME") == "schedule":
+        import agenda
+        if agenda.horarios() and len(estado.agendados()) >= FILA_MAXIMA:
+            print(f"[main] já tem {len(estado.agendados())} vídeos programados; não gero agora")
+            return 0
     yt = youtube() if config.YOUTUBE_OK and not config.DRY_RUN else None
     falhas = 0
     for i in range(config.VIDEOS_POR_EXECUCAO):
@@ -365,7 +372,7 @@ def _texto_horarios() -> str:
         return "🕒 Programação DESLIGADA: aprovou, já vai ao ar."
     fila = estado.agendados()
     texto = ("🕒 Programação LIGADA: cada vídeo aprovado vai pro próximo horário livre: "
-             + ", ".join(hs) + ".")
+             + ", ".join(hs) + f", {agenda.descrever_intervalo()}.")
     if fila:
         texto += "\n\nNa fila:\n" + "\n".join(
             f"• {agenda.formatar(datetime.fromisoformat(a['quando']))}" for a in fila)
@@ -553,6 +560,14 @@ def cmd_revisar() -> int:
                     _pedir_ajuste(cq, vid)
                 elif acao == "tentar":
                     _tentar_de_novo(cq, vid)
+                elif acao == "dias" and vid.isdigit():
+                    import agenda
+                    agenda.definir_intervalo(int(vid))
+                    tg.responder_clique(cq["id"], "Pronto!")
+                    aviso = ("" if agenda.horarios() else
+                             "\n\n(A frequência vale quando a programação está ligada: toque "
+                             "em 🕒 Programar ou mande /horarios 9 13 17.)")
+                    tg.enviar_texto(_texto_horarios() + aviso, markup=tg.teclado())
                 elif acao == "horarios":
                     import agenda
                     estado.salvar_ajuste("horarios", agenda.PRESET if vid == "padrao" else [])
@@ -585,8 +600,17 @@ def cmd_revisar() -> int:
                     atual = "automatica" if postagem_automatica() else "manual"
                     tg.enviar_texto(
                         _texto_postagem(atual) + "\n\n" + _texto_horarios()
-                        + "\n\nPra escolher outros horários: /horarios 10 15 19:30",
+                        + "\n\nOutros horários: /horarios 10 15 19:30 · Frequência: /dias 2",
                         markup=tg.botoes_postagem(atual))
+                elif texto.lower().startswith("/dias"):
+                    import agenda
+                    resto = texto.split(maxsplit=1)[1].strip() if " " in texto else ""
+                    if resto.isdigit() and int(resto) >= 1:
+                        agenda.definir_intervalo(int(resto))
+                        tg.enviar_texto(_texto_horarios(), markup=tg.teclado())
+                    else:
+                        tg.enviar_texto("Mande quantos dias entre as postagens. Ex.: /dias 1 "
+                                        "(todo dia), /dias 2 (dia sim, dia não), /dias 3.")
                 elif texto.lower().startswith("/horarios") or texto.lower().startswith("/horários"):
                     import agenda
                     resto = texto.split(maxsplit=1)[1] if " " in texto else ""
