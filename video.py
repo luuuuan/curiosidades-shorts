@@ -8,7 +8,8 @@ from pathlib import Path
 LARGURA, ALTURA, FPS = 1080, 1920, 30
 RAIZ = Path(__file__).parent
 LOGO = RAIZ / "assets" / "logo.png"     # marca d'água (PNG com fundo transparente)
-X_LOGO, Y_LOGO, LARGURA_LOGO = 40, 105, 190  # logo pequena no canto superior esquerdo
+# logo pequena no canto superior esquerdo, abaixo da fileira de ícones do topo do app
+X_LOGO, Y_LOGO, LARGURA_LOGO = 40, 250, 190
 PASTA_MUSICA = RAIZ / "musica"           # coloque aqui MP3s sem direitos autorais
 VOLUME_MUSICA = 0.09  # baixinha atrás da narração (0.12 ficou um pouco alto)
 
@@ -99,7 +100,7 @@ def _tempo_ass(s: float) -> str:
 
 
 def gerar_legenda(palavras: list[tuple], destino: Path, max_palavras: int = 3,
-                  margem: int = 230, titulo: str | None = None,
+                  margem: int = 480, titulo: str | None = None,
                   titulo_inicio: float = 0.0, titulo_segundos: float = 5.0) -> Path:
     """Legenda estilo Shorts: blocos curtos, caixa alta, contorno grosso."""
     cabecalho = f"""[Script Info]
@@ -110,8 +111,8 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Padrao,DejaVu Sans,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,8,3,2,70,70,{margem},1
-Style: Titulo,DejaVu Sans,66,&H00FFFFFF,&H00FFFFFF,&H28F65C8B,&H00000000,-1,0,0,0,100,100,0,0,3,16,0,8,90,90,330,1
+Style: Padrao,DejaVu Sans,100,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,8,3,2,150,150,{margem},1
+Style: Titulo,DejaVu Sans,66,&H00FFFFFF,&H00FFFFFF,&H28F65C8B,&H00000000,-1,0,0,0,100,100,0,0,3,16,0,8,90,90,420,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
