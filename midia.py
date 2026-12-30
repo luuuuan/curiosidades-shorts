@@ -685,8 +685,9 @@ def alinhar_ao_roteiro(originais: list[str], palavras: list[tuple]) -> list[tupl
 
     if not palavras:
         return palavras
-    if len(originais) == len(palavras):
-        return [(o, s, e) for o, (_, s, e) in zip(originais, palavras)]
+    # Sempre alinha palavra a palavra. (Antes, quando a CONTAGEM batia, pareava pela posição:
+    # se o Whisper juntava '380' numa palavra só e partia 'geo-coroa' em duas, a contagem
+    # empatava e a legenda inteira do meio ficava deslocada até 2 s da fala.)
     sm = difflib.SequenceMatcher(None, [_normal(o) for o in originais],
                                  [_normal(w) for w, _, _ in palavras], autojunk=False)
     saida: list[tuple] = []
