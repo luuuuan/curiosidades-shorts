@@ -1,0 +1,90 @@
+{
+  "tema": "origem do dardo",
+  "titulo": "O dardo nasceu como arma de guerra e virou esporte",
+  "descricao": "Descubra como o jogo de dardos surgiu nos acampamentos militares, quando os soldados arremessavam pedaços de flechas em troncos de árvores durante o descanso.",
+  "fonte": "Wikipédia (Dardos e British Darts Organisation)",
+  "tags": [
+    "curiosidades",
+    "shorts",
+    "historia",
+    "esportes",
+    "origem"
+  ],
+  "estilo_voz": "engaging, fast-paced, curious, conversational",
+  "cenas": [
+    {
+      "narracao": "O jogo de dardos nasceu de flechas cortadas em acampamentos de guerra.",
+      "visual": "imagem",
+      "prompt_imagem": "medieval military camp arrows on a wooden table, cinematic lighting, vertical",
+      "busca": "medieval arrows camp"
+    },
+    {
+      "narracao": "Mas a forma como isso virou um esporte famoso é ainda mais curiosa e envolve muita precisão.",
+      "visual": "imagem",
+      "prompt_imagem": "old medieval tavern interior, wooden furniture, moody atmosphere, vertical",
+      "busca": "medieval tavern old"
+    },
+    {
+      "narracao": "Na Inglaterra antiga, soldados entediados precisavam de diversão rápida entre uma batalha e outra.",
+      "visual": "imagem",
+      "prompt_imagem": "english medieval soldiers resting in a camp, historical illustration, vertical",
+      "busca": "medieval soldiers resting"
+    },
+    {
+      "narracao": "Eles usavam troncos de árvores como alvos improvisados para treinar a mira e a agilidade.",
+      "visual": "imagem",
+      "prompt_imagem": "tree trunk with knife marks and targets, forest background, vertical",
+      "busca": "tree trunk target"
+    },
+    {
+      "narracao": "Os soldados arremessavam pedaços de flechas ou facas nos troncos a pedido dos generais para melhorar a pontaria.",
+      "visual": "imagem",
+      "prompt_imagem": "cut tree trunk wood section, target practice, historical illustration, vertical",
+      "busca": "cut tree trunk wood"
+    },
+    {
+      "narracao": "Foi esse treino militar em troncos cortados ao meio que deu origem ao formato e desenho do alvo moderno.",
+      "visual": "imagem",
+      "prompt_imagem": "vintage dartboard hanging on a rustic wooden wall, vertical",
+      "busca": "vintage dartboard wood"
+    },
+    {
+      "narracao": "Com o passar do tempo, o jogo cresceu e evoluiu de uma prática tradicional de bar para um esporte organizado.",
+      "visual": "imagem",
+      "prompt_imagem": "dart player throwing a dart in a pub, blurred background, vertical",
+      "busca": "dart player pub"
+    },
+    {
+      "narracao": "Em 1973, a fundação da British Darts Organisation ajudou a oficializar os campeonatos mundiais da modalidade.",
+      "visual": "imagem",
+      "prompt_imagem": "historic sports championship trophy, vintage lighting, vertical",
+      "busca": "vintage sports trophy"
+    },
+    {
+      "narracao": "Assim, o passatempo dos quartéis deixou os acampamentos militares e virou febre absoluta nos tradicionais pubs britânicos.",
+      "visual": "imagem",
+      "prompt_imagem": "traditional british pub interior with warm lighting, vertical",
+      "busca": "british pub interior"
+    },
+    {
+      "narracao": "Uma simples brincadeira de soldados que resistiu ao teste do tempo e conquistou o mundo.",
+      "visual": "imagem",
+      "prompt_imagem": "classic dartboard close up with steel tip darts, vertical",
+      "busca": "dartboard close up"
+    }
+  ],
+  "checado_google": 8,
+  "fontes_checagem": [
+    "Wikipédia (pt): Dardos",
+    "Wikipédia (en): Darts",
+    "Wikipédia (pt): Inglaterra",
+    "Wikipédia (en): British Darts Organisation",
+    "Darts: history, equipment, rules and variations",
+    "Instagram",
+    "British Darts Organisation Information",
+    "British Darts Organisation — Edgepedia"
+  ],
+  "formato": "ORIGEM",
+  "imagens_ia": true,
+  "capa_file_id": "AgACAgEAAxkDAAICdms1HKu_zsAM6VPyZM3wUzC3vG_hAAKUDGsbDAupRSW2L3vGp8OoAQADAgADdwADPQQ"
+}
