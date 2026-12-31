@@ -1,0 +1,102 @@
+{
+  "tema": "Pressão atmosférica de Vênus",
+  "titulo": "A extrema pressão da atmosfera de Vênus",
+  "descricao": "Vênus possui uma atmosfera tão densa que sua pressão na superfície equivale a estar a cerca de novecentos metros de profundidade no oceano da Terra, desafiando a resistência das sondas espaciais.",
+  "fonte": "Dados do programa Venera da Academia Soviética de Ciências e NASA",
+  "tags": [
+    "curiosidades",
+    "espacio",
+    "venus",
+    "astronomia",
+    "shorts"
+  ],
+  "estilo_voz": "deep, dramatic, steady, and captivating pace",
+  "cenas": [
+    {
+      "narracao": "A atmosfera de Vênus esmaga qualquer coisa.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic cinematic view of Venus orange cloudy toxic atmosphere and rocky surface, highly detailed",
+      "busca": "Venus surface space"
+    },
+    {
+      "narracao": "Mas o motivo exato dessa força extrema é simplesmente assustador para qualquer cientista que ousa estudar o planeta.",
+      "visual": "imagem",
+      "prompt_imagem": "Cinematic dark abstract depiction of extreme atmospheric pressure and crushing heavy air, realistic",
+      "busca": "heavy pressure physics"
+    },
+    {
+      "narracao": "O ar é composto quase totalmente de dióxido de carbono acumulado ao longo de bilhões de anos, tornando-se extremamente pesado e denso ali.",
+      "visual": "imagem",
+      "prompt_imagem": "Dense thick yellow clouds of sulfuric acid swirling rapidly over a volcanic planet surface",
+      "busca": "Venus clouds atmosphere"
+    },
+    {
+      "narracao": "Que cada centímetro quadrado sofre com uma pressão equivalente a noventa vezes a da Terra.",
+      "visual": "imagem",
+      "prompt_imagem": "Detailed graphic representation of crushing weight on rocky terrain, realistic science visualization",
+      "busca": "crushing weight pressure"
+    },
+    {
+      "narracao": "Para se ter uma ideia exata, essa força equivale a cerca de noventa e três quilogramas pressionando cada centímetro quadrado.",
+      "visual": "imagem",
+      "prompt_imagem": "Scientific visualization showing massive weight concentrated on a tiny square centimeter surface, realistic cinematic shot",
+      "busca": "pressure force physics"
+    },
+    {
+      "narracao": "Equivale exatamente a estar a novecentos metros no fundo do mar, suportando todo aquele peso colossal de água invisível.",
+      "visual": "imagem",
+      "prompt_imagem": "Deep dark ocean trench water pressure visualization with dim light, realistic scientific illustration",
+      "busca": "deep ocean pressure"
+    },
+    {
+      "narracao": "Mas sem nenhuma gota de água por perto, apenas um deserto seco, rochoso e implacavelmente escaldante.",
+      "visual": "imagem",
+      "prompt_imagem": "Barren scorched rocky landscape of Venus under heavy glowing orange skies, highly detailed",
+      "busca": "Venus landscape rocks"
+    },
+    {
+      "narracao": "Sondas espaciais russas do programa Venera duravam apenas alguns minutos preciosos antes de cederem totalmente.",
+      "visual": "imagem",
+      "prompt_imagem": "Vintage Soviet Venera space probe resting on hot rocky planetary ground, realistic historical scene",
+      "busca": "Venera space probe"
+    },
+    {
+      "narracao": "Mesmo com blindagens altamente reforçadas, os componentes eletrônicos acabavam sucumbindo rapidamente ao calor extremo.",
+      "visual": "imagem",
+      "prompt_imagem": "Soviet Venera reinforced lander probe enduring intense heat and atmosphere on Venus, realistic historical simulation",
+      "busca": "Venera lander Venus"
+    },
+    {
+      "narracao": "Como se não bastasse, a temperatura de quatrocentos e setenta graus derrete chumbo com facilidade na superfície.",
+      "visual": "imagem",
+      "prompt_imagem": "Molten lead glowing bright orange on hot dark volcanic stones, realistic close up",
+      "busca": "molten lead rocks"
+    },
+    {
+      "narracao": "Tornando o planeta um verdadeiro inferno químico, térmico e mecânico.",
+      "visual": "imagem",
+      "prompt_imagem": "Wide cinematic shot of glowing volcanic landscape on Venus at sunset, ultra realistic",
+      "busca": "Venus volcanic landscape"
+    },
+    {
+      "narracao": "Um mundo vizinho totalmente hostil, mortal e completamente implacável.",
+      "visual": "imagem",
+      "prompt_imagem": "Planet Venus seen from deep space with sun glowing behind thick atmosphere, NASA style",
+      "busca": "Planet Venus space"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Atmosfera de Vênus",
+    "Wikipédia (en): Atmosphere of Venus",
+    "Wikipédia (pt): Programa Venera",
+    "Wikipédia (en): Venera program",
+    "Wikipédia (pt): Pressão atmosférica",
+    "Wikipédia (en): Atmospheric pressure",
+    "Venus - Wikipedia",
+    "What is the atmosphere of Venus like? | Cool Cosmos"
+  ],
+  "formato": "COMPARAÇÃO",
+  "imagens_ia": true,
+  "capa_file_id": "AgACAgEAAxkDAAIChWs2cL83FwS9stdAI2zswIq6GUdrAAJpDGsb0iO5RaE7YX9qff84AQADAgADdwADPQQ"
+}
