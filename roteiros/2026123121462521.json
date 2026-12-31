@@ -1,0 +1,99 @@
+{
+  "tema": "O diamante no centro de Júpiter",
+  "titulo": "Chovem diamantes gigantes em Júpiter?",
+  "descricao": "Explorando a fascinante teoria científica de que a atmosfera extrema de planetas gigantes pode transformar metano em diamantes sólidos.",
+  "fonte": "Wikipédia: Diamante e Extraterrestrial diamonds; KaiserScience e Robinson's Jewelers",
+  "tags": [
+    "curiosidades",
+    "shorts",
+    "espaco",
+    "jupiter",
+    "ciencia"
+  ],
+  "estilo_voz": "Enthusiastic, mysterious, fast-paced, curious Brazilian Portuguese narrator",
+  "cenas": [
+    {
+      "narracao": "Mito ou verdade: chovem diamantes gigantes no planeta Júpiter?",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic cinematic vertical view of planet Jupiter in space with swirling colorful storms",
+      "busca": "Jupiter planet"
+    },
+    {
+      "narracao": "A ciência estuda essa hipótese, mas as maiores evidências experimentais apontam para Urano e Netuno.",
+      "visual": "imagem",
+      "prompt_imagem": "Cinematic vertical space view showing glowing diamonds falling inside a gas giant planet",
+      "busca": "space diamonds"
+    },
+    {
+      "narracao": "Tudo começa nas violentas tempestades atmosféricas, onde raios frequentes destroem o gás metano.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic vertical storm clouds on a giant gas planet with lightning bolts",
+      "busca": "storm clouds"
+    },
+    {
+      "narracao": "Esse processo liberta átomos de carbono puro, criando uma verdadeira névoa de fuligem escura.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical abstract representation of dark carbon soot floating in gas atmosphere",
+      "busca": "carbon soot"
+    },
+    {
+      "narracao": "Conforme a fuligem afunda na atmosfera, a enorme pressão do planeta esmaga o carbono rapidamente.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical abstract representation of extreme atmospheric pressure crushing carbon elements",
+      "busca": "pressure science"
+    },
+    {
+      "narracao": "O material se compacta e vira grafite antes de continuar sua longa descida rumo ao interior.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical glowing graphite chunks floating in a dark atmospheric layer",
+      "busca": "graphite rock"
+    },
+    {
+      "narracao": "Mais abaixo, a pressão atmosférica multiplica-se por milhões, transformando o grafite em pedras preciosas sólidas.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical shiny solid diamond stones falling through extreme atmospheric layers",
+      "busca": "falling diamonds"
+    },
+    {
+      "narracao": "Em profundidades ainda maiores, o calor infernal derrete tudo, criando oceanos de carbono líquido incandescente.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical glowing liquid carbon ocean deep inside a gas giant planet core",
+      "busca": "liquid core"
+    },
+    {
+      "narracao": "Experimentos mostram que o metano sob alta pressão se condensa em diamantes nos gigantes gelados.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical scientific infographic style view of diamond rain accumulation inside a gas giant",
+      "busca": "diamond rain stats"
+    },
+    {
+      "narracao": "Pedras preciosas gigantes formam esses oceanos líquidos profundos, longe do alcance de qualquer missão espacial.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical glowing diamond crystals forming a shiny liquid layer deep inside a planet",
+      "busca": "diamond crystals"
+    },
+    {
+      "narracao": "Um tesouro absolutamente inalcançável escondido bem no coração do nosso sistema solar.",
+      "visual": "imagem",
+      "prompt_imagem": "Vertical cinematic shot of Saturn and Jupiter glowing brightly in the deep dark space",
+      "busca": "solar system"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Júpiter (planeta)",
+    "Wikipédia (en): Jupiter",
+    "Wikipédia (pt): Saturno (planeta)",
+    "Wikipédia (en): Saturn",
+    "Wikipédia (pt): Diamante",
+    "Wikipédia (en): Extraterrestrial diamonds",
+    "Jupiter and it’s moons – KaiserScience",
+    "Facts about Jupiter"
+  ],
+  "formato": "MITO OU VERDADE",
+  "imagens_ia": true,
+  "creditos": [
+    "Franz van Duns (CC BY-SA 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAICiWs2zTKHtRO8f1939Dxk7Nx1LGCiAAKjDGsb0iO5RQQrtdaya6RsAQADAgADdwADPQQ"
+}
