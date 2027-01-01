@@ -128,3 +128,20 @@ def test_legenda_nao_desloca_quando_contagem_empata_por_acaso():
     t = {w: s for w, s, _ in midia.alinhar_ao_roteiro(orig, whisper)}
     assert t["mil"] == 1.4 and t["Essa"] == 2.2 and t["vai"] == 3.1
     assert 0.4 <= t["trezentos"] < t["oitenta"] < 1.4
+
+
+def test_acentua_roteiro_sem_acentos(monkeypatch):
+    import roteiro
+    r = {"titulo": "A atmosfera vai ate a Lua", "descricao": "d",
+         "cenas": [{"narracao": "Voce nao sabia que ela vai alem da Lua"}]}
+    monkeypatch.setattr(roteiro, "_perguntar", lambda p, **k: {
+        "titulo": "A atmosfera vai até a Lua", "descricao": "d",
+        "cenas": [{"narracao": "Você não sabia que ela vai além da Lua"}]})
+    saida = roteiro._acentuar_se_precisar(r)
+    assert saida["cenas"][0]["narracao"] == "Você não sabia que ela vai além da Lua"
+    assert saida["titulo"].endswith("até a Lua")
+    # se a "correção" mudar as palavras, mantém o original
+    monkeypatch.setattr(roteiro, "_perguntar", lambda p, **k: {
+        "titulo": "x", "descricao": "d", "cenas": [{"narracao": "Outra frase"}]})
+    r2 = {"titulo": "t", "descricao": "d", "cenas": [{"narracao": "Voce nao sabia"}]}
+    assert roteiro._acentuar_se_precisar(r2)["cenas"][0]["narracao"] == "Voce nao sabia"

@@ -210,7 +210,15 @@ def montar_video(visuais: list[Path], duracoes: list[float], audio: Path,
 
     musicas = sorted(PASTA_MUSICA.glob("*.mp3")) if PASTA_MUSICA.exists() else []
     if musicas:
-        musica = random.choice(musicas)
+        # sorteia, mas nunca a mesma do vídeo anterior
+        try:
+            import estado
+            ultima = estado.ajuste("ultima_musica")
+            opcoes = [m for m in musicas if m.name != ultima] or musicas
+            musica = random.choice(opcoes)
+            estado.salvar_ajuste("ultima_musica", musica.name)
+        except Exception:  # noqa: BLE001
+            musica = random.choice(musicas)
         print(f"[video] música de fundo: {musica.name}")
         entradas += ["-stream_loop", "-1", "-i", str(musica)]
         partes.append(f"[{idx}:a]volume={VOLUME_MUSICA}[mus]")

@@ -480,6 +480,47 @@ def _encurtar_se_longo(roteiro: dict) -> dict:
     return _manter_base(roteiro, menor)
 
 
+PROMPT_ACENTOS = """O roteiro abaixo (JSON) saiu SEM ACENTOS (ex.: "voce", "alem",
+"impossivel", "regiao"). Reescreva o MESMO JSON corrigindo só a acentuação e o cedilha do
+português do Brasil nos campos titulo, descricao e narracao de cada cena. Não troque, não
+acrescente e não tire nenhuma palavra; não mexa nos outros campos.
+
+Roteiro:
+{roteiro}
+
+Responda SOMENTE com o JSON completo."""
+
+_ACENTUADAS = set("áéíóúâêôãõàçÁÉÍÓÚÂÊÔÃÕÀÇ")
+
+
+def _acentos(roteiro: dict) -> int:
+    texto = roteiro.get("titulo", "") + " " + " ".join(c.get("narracao", "") for c in roteiro.get("cenas", []))
+    return sum(ch in _ACENTUADAS for ch in texto)
+
+
+def _acentuar_se_precisar(roteiro: dict) -> dict:
+    """Às vezes o Gemini devolve o roteiro inteiro sem acento, e a legenda sai assim
+    ("alem", "voce"). Um texto de ~150 palavras em português sempre tem vários acentos;
+    com quase nenhum, pede a correção e só aceita se as palavras continuarem as mesmas."""
+    if _acentos(roteiro) >= 4:
+        return roteiro
+    print("[roteiro] roteiro sem acentos: pedindo a correção da acentuação")
+    try:
+        novo = _perguntar(PROMPT_ACENTOS.format(roteiro=json.dumps(roteiro, ensure_ascii=False)))
+        antes = [c["narracao"].split() for c in roteiro["cenas"]]
+        depois = [c["narracao"].split() for c in novo["cenas"]]
+        if ([len(x) for x in antes] != [len(x) for x in depois]
+                or _acentos(novo) <= _acentos(roteiro)):
+            raise ValueError("a correção mudou o texto ou não pôs acentos")
+        for c_antigo, c_novo in zip(roteiro["cenas"], novo["cenas"]):
+            c_antigo["narracao"] = c_novo["narracao"]
+        roteiro["titulo"] = novo.get("titulo") or roteiro["titulo"]
+        roteiro["descricao"] = novo.get("descricao") or roteiro["descricao"]
+    except Exception as e:  # noqa: BLE001
+        print(f"[roteiro] não consegui acentuar ({e}); segue como está")
+    return roteiro
+
+
 def _completar_se_curto(roteiro: dict) -> dict:
     """Se faltou pouco texto, pede para aumentar este roteiro em vez de jogar fora e
     escrever outro do zero (é o que mais falhava)."""
@@ -599,6 +640,7 @@ def gerar_roteiro(titulos_anteriores: list[str], diretrizes: str = "",
                 if _checar_pesquisando.nomes:
                     roteiro["fontes_checagem"] = _checar_pesquisando.nomes[:8]
                 roteiro["formato"] = formato.split(":")[0]
+                roteiro = _acentuar_se_precisar(roteiro)
                 print(f"[roteiro] aprovado: {roteiro['titulo']}")
                 return roteiro
             reprovacoes += 1
