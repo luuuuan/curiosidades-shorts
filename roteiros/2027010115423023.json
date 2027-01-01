@@ -1,0 +1,106 @@
+{
+  "tema": "A chuva de meteoros Perseidas e o cometa Swift-Tuttle",
+  "titulo": "O cometa Swift-Tuttle pode atingir a Terra em 2126",
+  "descricao": "O cometa Swift-Tuttle é o maior objeto conhecido que passa repetidamente perto da Terra. Seu rastro de detritos cria a chuva de meteoros Perseidas, mas sua órbita impõe um risco real de colisão futura.",
+  "fonte": "NASA Jet Propulsion Laboratory, Small-Body Database Browser, Cometa 109P/Swift-Tuttle",
+  "tags": [
+    "espaco",
+    "astronomia",
+    "ciencia",
+    "curiosidades",
+    "meteoritos"
+  ],
+  "estilo_voz": "A slightly urgent, authoritative, and awe-inspiring tone. Narrated with a steady pace that builds suspense.",
+  "cenas": [
+    {
+      "narracao": "O cometa Swift-Tuttle pode atingir a Terra daqui a pouco mais de cem anos.",
+      "visual": "imagem",
+      "prompt_imagem": "cinematic realistic artistic illustration of a large comet approaching a glowing planet Earth, dark space background, detailed icy comet tail",
+      "busca": "comet in space"
+    },
+    {
+      "narracao": "Mas o motivo desse encontro perigoso é muito mais estranho do que você imagina.",
+      "visual": "imagem",
+      "prompt_imagem": "mysterious dark cosmic space background with subtle starry nebula, dramatic lighting, high contrast, cinematic atmosphere",
+      "busca": "deep space nebula"
+    },
+    {
+      "narracao": "Em mil oitocentos e sessenta e dois, Lewis Swift e Horace Tuttle viram algo.",
+      "visual": "imagem",
+      "prompt_imagem": "vintage illustration of 19th century astronomers looking through an old brass telescope, historical setting, sepia tones",
+      "busca": "astronomers vintage telescope"
+    },
+    {
+      "narracao": "Eles descobriram um visitante gelado com cerca de vinte e seis quilômetros de largura.",
+      "visual": "imagem",
+      "prompt_imagem": "astronomical scale comparison showing a giant comet nucleus relative to a small mountain, dark background, icy texture",
+      "busca": "comet nucleus size"
+    },
+    {
+      "narracao": "Esse é um objeto gigantesco, muito maior que o asteroide que extinguiu os dinossauros.",
+      "visual": "imagem",
+      "prompt_imagem": "asteroid impact conceptual art showing Earth from space, dramatic crater impact, fiery atmosphere, scientific illustration",
+      "busca": "asteroid impact earth"
+    },
+    {
+      "narracao": "A cada ano, a Terra cruza a órbita deixada por esse gigante de gelo.",
+      "visual": "video",
+      "prompt_imagem": "cinematic shot of Earth orbiting the sun, glowing trail of debris particles, space vacuum, high resolution",
+      "busca": "earth orbit space"
+    },
+    {
+      "narracao": "Nós vemos os restos desse cometa queimando como as lindas luzes das Perseidas anuais.",
+      "visual": "video",
+      "prompt_imagem": "time lapse of meteor shower, multiple bright shooting stars streaking across a dark night sky, beautiful nature landscape",
+      "busca": "perseids meteor shower"
+    },
+    {
+      "narracao": "E não é exagero, o Swift-Tuttle passa perigosamente perto da gente toda vez.",
+      "visual": "video",
+      "prompt_imagem": "close up of a comet traveling through space, ice and rocks, cosmic dust, realistic 3d render",
+      "busca": "comet ice travel"
+    },
+    {
+      "narracao": "Em agosto de dois mil cento e vinte e seis, ele voltará ao nosso sistema.",
+      "visual": "imagem",
+      "prompt_imagem": "astronomical calendar showing date and planetary alignment, futuristic space chart, glowing orbits, detailed graphics",
+      "busca": "planetary alignment chart"
+    },
+    {
+      "narracao": "Cálculos matemáticos indicam que o risco de um impacto direto é extremamente baixo, felizmente.",
+      "visual": "imagem",
+      "prompt_imagem": "astrophysicists looking at complex orbital calculations on screen, scientific research laboratory, professional atmosphere",
+      "busca": "astrophysics data"
+    },
+    {
+      "narracao": "Mesmo assim, ele permanece catalogado como o objeto mais perigoso conhecido pelo ser humano.",
+      "visual": "imagem",
+      "prompt_imagem": "NASA logo, deep space exploration command center, control room, scientific monitors, cinematic lighting",
+      "busca": "nasa mission control"
+    },
+    {
+      "narracao": "Um lembrete constante de que o nosso planeta orbita um espaço selvagem e imprevisível.",
+      "visual": "video",
+      "prompt_imagem": "beautiful view of Earth from the International Space Station, glowing horizon, vast black space surrounding planet",
+      "busca": "earth from space"
+    }
+  ],
+  "checado_google": 14,
+  "fontes_checagem": [
+    "Wikipédia (pt): 109P/Swift-Tuttle",
+    "Wikipédia (en): Comet Swift–Tuttle",
+    "Wikipédia (pt): Perseidas",
+    "Wikipédia (en): Perseids",
+    "Wikipédia (pt): Lewis A. Swift",
+    "Wikipédia (en): Lewis A. Swift",
+    "Wikipédia (pt): Horace Parnell Tuttle",
+    "Wikipédia (en): Horace Parnell Tuttle"
+  ],
+  "formato": "HISTÓRIA BIZARRA",
+  "imagens_ia": true,
+  "creditos": [
+    "Astrodevaranda (CC BY-SA 4.0), via Wikimedia Commons",
+    "Stephan Sprinz (CC BY 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAICjms3yWfTuwusICYtJnUBvAg5ZdLzAAJGDWsbI_q5RRsvHsLztMrgAQADAgADdwADPQQ"
+}
