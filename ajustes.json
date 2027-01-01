@@ -1,10 +1,8 @@
 {
   "postagem": "automatica",
   "horarios": [
-    "09:00",
-    "13:00",
-    "17:00",
-    "20:00"
+    "11:00",
+    "17:00"
   ],
   "intervalo_dias": 2,
   "intervalo_base": "2026-12-30"
