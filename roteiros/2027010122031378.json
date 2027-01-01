@@ -1,0 +1,99 @@
+{
+  "tema": "O mel não estraga",
+  "titulo": "O mel nunca estraga e pode durar milênios",
+  "descricao": "Descubra por que o mel encontrado em tumbas do Antigo Egito ainda continua perfeitamente comestível após milhares de anos.",
+  "fonte": "Smithsonian Magazine / Livro 'The Science of Honey'",
+  "tags": [
+    "curiosidades",
+    "shorts",
+    "ciencia",
+    "egito",
+    "comida"
+  ],
+  "estilo_voz": "Curious, engaging, and fast-paced narrator with a touch of surprise",
+  "cenas": [
+    {
+      "narracao": "O mel puro nunca estraga e pode durar milhares de anos.",
+      "visual": "imagem",
+      "prompt_imagem": "Realistic cinematic shot of an ancient Egyptian clay jar filled with golden honey inside a dark tomb, detailed, 8k",
+      "busca": "ancient honey jar"
+    },
+    {
+      "narracao": "Mas o motivo exato para essa super durabilidade é fascinante e envolve pura química natural que desafia o tempo.",
+      "visual": "imagem",
+      "prompt_imagem": "Macro close-up shot of golden viscous honey dripping slowly, dramatic studio lighting, dark background",
+      "busca": "honey drop macro"
+    },
+    {
+      "narracao": "Para começar, ele tem apenas cerca de dezessete a dezoito por cento de água em sua composição natural.",
+      "visual": "imagem",
+      "prompt_imagem": "Scientific laboratory beaker with golden honey being analyzed under warm soft lighting, highly detailed",
+      "busca": "honey laboratory"
+    },
+    {
+      "narracao": "Essa quantidade minúscula de umidade é simplesmente insuficiente para qualquer micro-organismo ou bactéria conseguir sobreviver.",
+      "visual": "imagem",
+      "prompt_imagem": "Close up of measuring instruments and water droplets evaporating near golden honey, scientific style",
+      "busca": "honey moisture science"
+    },
+    {
+      "narracao": "Além disso, o pH do mel varia entre três e quatro e meio, o que o torna extremamente ácido.",
+      "visual": "imagem",
+      "prompt_imagem": "Microscopic view of clean golden honey texture, abstract scientific visualization, cinematic lighting",
+      "busca": "honey texture"
+    },
+    {
+      "narracao": "Para efeito de comparação, essa acidez é semelhante à do suco de tomate, criando um ambiente totalmente inóspito para invasores.",
+      "visual": "imagem",
+      "prompt_imagem": "Fresh ripe tomatoes next to a bowl of golden honey on a rustic wooden table, bright natural lighting",
+      "busca": "honey and tomatoes"
+    },
+    {
+      "narracao": "Essa acidez elevada funciona como uma barreira química implacável que impede totalmente a proliferação de fungos.",
+      "visual": "imagem",
+      "prompt_imagem": "Abstract glowing scientific barrier protecting golden honey from bacteria, 3d render",
+      "busca": "honey antibacterial science"
+    },
+    {
+      "narracao": "Como se não bastasse, as abelhas adicionam uma enzima chamada glicose oxidase, que produz peróxido de hidrogênio em pequenas doses.",
+      "visual": "imagem",
+      "prompt_imagem": "Scientific illustration of enzyme molecules interacting with honey, glowing blue and gold particles",
+      "busca": "glucose oxidase honey"
+    },
+    {
+      "narracao": "Por isso arqueólogos já acharam potes com mais de três mil anos perfeitamente intactos em escavações no Egito.",
+      "visual": "imagem",
+      "prompt_imagem": "Archaeologist hands holding an ancient Egyptian ceramic artifact in a museum exhibition, realistic",
+      "busca": "archaeologist artifact"
+    },
+    {
+      "narracao": "Para se ter uma ideia, o alimento continuava totalmente comestível e pronto para consumo após todo esse tempo guardado.",
+      "visual": "imagem",
+      "prompt_imagem": "A wooden honey dipper taking fresh golden honey from a glass jar, warm rustic kitchen background",
+      "busca": "honey dipper jar"
+    },
+    {
+      "narracao": "Uma verdadeira cápsula do tempo natural produzida pelo trabalho incansável das abelhas.",
+      "visual": "video",
+      "prompt_imagem": "Close up of honey bees working on a honeycomb frame in a wooden beehive, sunny day, cinematic",
+      "busca": "honey bees honeycomb"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Mel",
+    "Wikipédia (en): Honey",
+    "Wikipédia (pt): Glicose oxidase",
+    "Wikipédia (en): Glucose oxidase",
+    "Wikipédia (pt): Egito",
+    "Wikipédia (en): Ancient Egypt",
+    "What does HONEY mean?",
+    "What is Honey? Exploring the Sweet Nectar's Origins and Uses"
+  ],
+  "formato": "MITO OU VERDADE",
+  "imagens_ia": true,
+  "creditos": [
+    "Skander zarrad (CC BY-SA 4.0), via Wikimedia Commons"
+  ],
+  "capa_file_id": "AgACAgEAAxkDAAICn2s4IqKMfkUvJk5pBQ9-88GA93U7AALGDWsbI_rBRfgpUDfdcF5dAQADAgADdwADPQQ"
+}

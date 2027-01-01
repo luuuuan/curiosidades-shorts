@@ -5,5 +5,6 @@
     "17:00"
   ],
   "intervalo_dias": 2,
-  "intervalo_base": "2026-12-30"
+  "intervalo_base": "2026-12-30",
+  "ultima_musica": "mc_espacial.mp3"
 }
