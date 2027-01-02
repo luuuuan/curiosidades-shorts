@@ -1,0 +1,108 @@
+{
+  "tema": "Densidade extrema de uma estrela de nêutrons",
+  "titulo": "Uma estrela de nêutrons cabe inteira dentro de uma cidade",
+  "descricao": "Uma estrela de nêutrons possui uma densidade inimaginável, concentrando a massa de um sol em uma esfera do tamanho de uma cidade. Uma colher de chá de sua matéria pesaria bilhões de toneladas.",
+  "fonte": "NASA (Imagine the Universe! - Neutron Stars, 2023) e Caltech (Physics of Neutron Stars)",
+  "tags": [
+    "espaco",
+    "astronomia",
+    "ciencia",
+    "curiosidades",
+    "fisica"
+  ],
+  "estilo_voz": "Calm, deep, authoritative, and slowly building suspense",
+  "cenas": [
+    {
+      "narracao": "Uma estrela de nêutrons cabe inteira dentro dos limites de uma cidade.",
+      "visual": "imagem",
+      "prompt_imagem": "cinematic wide shot of a glowing neutron star floating above a realistic city skyline at night, space background, highly detailed",
+      "busca": "neutron star city"
+    },
+    {
+      "narracao": "Parece impossível, mas a matemática e a física explicam esse fenômeno muito absurdo.",
+      "visual": "imagem",
+      "prompt_imagem": "abstract representation of physics equations floating in space, golden ratio glowing lines, dark background",
+      "busca": "physics math abstract"
+    },
+    {
+      "narracao": "Imagine uma estrela enorme, muito maior que o nosso Sol, explodindo no fim da vida.",
+      "visual": "imagem",
+      "prompt_imagem": "supernova explosion of a giant star, vibrant colors, cosmic dust and gas clouds, high resolution",
+      "busca": "supernova explosion"
+    },
+    {
+      "narracao": "O núcleo colapsa tanto que os átomos são esmagados numa densidade muito inacreditável.",
+      "visual": "imagem",
+      "prompt_imagem": "collapsing star core, glowing center, intense gravity pulling everything inward, deep space",
+      "busca": "star core collapsing"
+    },
+    {
+      "narracao": "O resultado é uma esfera compacta, com apenas vinte quilômetros de diâmetro total.",
+      "visual": "imagem",
+      "prompt_imagem": "small glowing sphere of a neutron star against the vast dark emptiness of space",
+      "busca": "neutron star sphere"
+    },
+    {
+      "narracao": "Mas não se engane pelo tamanho reduzido, o peso é o grande segredo.",
+      "visual": "imagem",
+      "prompt_imagem": "scale comparison conceptual art showing a massive mountain balance on a tiny glowing ball",
+      "busca": "gravity scale concept"
+    },
+    {
+      "narracao": "Uma única colher de chá desse material pesaria bilhões de toneladas aqui embaixo.",
+      "visual": "imagem",
+      "prompt_imagem": "a silver spoon holding a tiny glowing intense particle, dramatic lighting, scientific atmosphere",
+      "busca": "spoon heavy matter"
+    },
+    {
+      "narracao": "Isso equivale ao peso de toda a população humana somada várias vezes seguidas.",
+      "visual": "imagem",
+      "prompt_imagem": "large crowd of people viewed from above, silhouette, scale comparison with a cosmic object",
+      "busca": "crowd of people"
+    },
+    {
+      "narracao": "A gravidade na superfície é tão intensa que distorce a luz das estrelas.",
+      "visual": "imagem",
+      "prompt_imagem": "light bending around a dark object in space, gravitational lensing effect, cinematic",
+      "busca": "gravitational lensing"
+    },
+    {
+      "narracao": "Se você tentasse pousar ali, seria transformado em átomos antes mesmo de tocar.",
+      "visual": "imagem",
+      "prompt_imagem": "conceptual view of a spacecraft approaching a dense glowing star, danger, cinematic, sci-fi",
+      "busca": "spacecraft neutron star"
+    },
+    {
+      "narracao": "O universo guarda monstros silenciosos, invisíveis a olho nu, mas com massa colossal.",
+      "visual": "imagem",
+      "prompt_imagem": "mysterious dark space with glowing orbital debris, wide angle, deep space, high quality",
+      "busca": "deep space dark"
+    },
+    {
+      "narracao": "A física extrema ignora nosso senso comum de proporção e escala para tudo.",
+      "visual": "imagem",
+      "prompt_imagem": "abstract visualization of space-time fabric bending, cosmic web patterns, artistic, glowing lines",
+      "busca": "spacetime fabric"
+    },
+    {
+      "narracao": "A densidade é tão brutal que só perde para a dos buracos negros.",
+      "visual": "imagem",
+      "prompt_imagem": "a bright beam of light struggling to escape a dark sphere, dramatic cosmic scene",
+      "busca": "light bending space"
+    }
+  ],
+  "checado_google": 12,
+  "fontes_checagem": [
+    "Wikipédia (pt): Estrela de nêutrons",
+    "Wikipédia (en): Neutron star",
+    "Wikipédia (pt): Colapso gravitacional",
+    "Wikipédia (en): Gravitational collapse",
+    "Wikipédia (pt): Supernova",
+    "Wikipédia (en): Supernova",
+    "Neutron Star - Definition, Formation, Structure",
+    "Neutron star - New World Encyclopedia"
+  ],
+  "formato": "COMPARAÇÃO",
+  "imagens_ia": true,
+  "capa_file_id": "AgACAgEAAxkDAAICpWs5B8rocVfGY5R-jiAN6HsB78qIAAItEGsbI_rJRfqMGB3hP6NgAQADAgADdwADPQQ"
+}
